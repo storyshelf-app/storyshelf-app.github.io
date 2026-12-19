@@ -1,9 +1,18 @@
-"""Build the Story Shelf website: the product page and the documentation.
+"""Build the Story Shelf website, in every language the app has: the product page and the documentation.
 
-    python build.py                       # docs from ../audio-library/docs, help pages from a demo server
+    python build.py
 
-The member help pages are taken from the app itself, so they stay the same as what members see. Run the demo
-first (in the app's folder):
+English is at the root (/, /docs/...), every other language under its code (/de/, /de/docs/...). The
+languages and their writing direction come from the app's app/locales/*.json.
+
+Translations kept here:
+    i18n/ui.json                 short texts of the site (menu, footer, documentation index), per language
+    i18n/home/<lang>.html        the product page (home.html is the English one)
+    i18n/docs/<lang>/<doc>.md    the administrator documentation (the English source is the app's docs/)
+A page without a translation is shown in English, with a note.
+
+The member help pages are taken from the app itself, in each language, so they stay the same as what members
+see. Run the demo first (in the app's folder):
 
     DEV_MODE=1 DATA_DIR=./sitedata python tools/demo_data.py --help-states
     DEV_MODE=1 DATA_DIR=./sitedata YOTO_CLIENT_ID=demo YOTO_UPLOAD_ORIGIN=https://upload.example.com \
@@ -13,6 +22,7 @@ Only documentation for using and running a library is published; installing, dev
 stay with the code. Links to code files become plain text.
 """
 import html
+import json
 import os
 import re
 import shutil
@@ -24,172 +34,242 @@ import markdown
 HERE = Path(__file__).parent
 APP = Path(os.environ.get("APP_DIR", HERE.parent / "audio-library"))
 DEMO = os.environ.get("DEMO", "http://127.0.0.1:8766")
-OUT_DOCS = HERE / "docs"
+SITE = "https://storyshelf-app.github.io"
+I18N = HERE / "i18n"
 
-ADMIN_DOCS = [("admin-guide", "Admin guide", "Members, books, uploads, requests and maintenance."),
-              ("telegram", "Telegram setup", "The channel, the bot and how books come in."),
-              ("configuration", "Configuration", "Every setting, metadata sources and Yoto."),
-              ("security", "Security", "How the library and its members are kept safe."),
-              ("operations", "Operations", "Backups, updates and keeping an eye on things.")]
-HELP = [("start", "Getting started", "Your children, the app on your phone, favourites and requests."),
-        ("yoto", "Putting a book on your Yoto", "From the library to a Yoto card in a few taps."),
-        ("cards", "Several books on one card", "A whole series, or a few short stories, on one card."),
-        ("problems", "Something is not working", "The most common questions, with what to do.")]
+ADMIN_DOCS = ["admin-guide", "telegram", "configuration", "security", "operations"]
+HELP = ["start", "yoto", "cards", "problems"]
 DOC_SHOTS = {"admin.png": "doc-admin.webp", "admin-books.png": "doc-admin-books.webp",
              "admin-upload.png": "doc-admin-upload.webp", "admin-import.png": "doc-admin-import.webp"}
 
-ICON = '<img src="{root}img/icon.svg" alt="" width="34" height="34">'
+
+def languages() -> list[dict]:
+    out = [{"code": "en", "name": "English", "dir": "ltr"}]
+    for p in sorted((APP / "app" / "locales").glob("*.json")):
+        if re.fullmatch(r"[a-z]{2,3}", p.stem):
+            d = json.loads(p.read_text(encoding="utf-8"))
+            out.append({"code": p.stem, "name": d.get("_language", p.stem), "dir": d.get("_direction", "ltr")})
+    return out
 
 
-def page(title: str, body: str, root: str, current: str = "", desc: str = "", wide: bool = False) -> str:
-    nav = [("Features", f"{root}index.html#features", "features", True), ("How it works", f"{root}index.html#how", "how", True),
-           ("Documentation", f"{root}docs/index.html", "docs", False)]
-    links = "".join(f'<a href="{h}"{" class=opt" if opt else ""}{" aria-current=page" if k == current else ""}>{t}</a>'
-                    for t, h, k, opt in nav)
+LANGS = languages()
+UI = json.loads((I18N / "ui.json").read_text(encoding="utf-8"))
+APP_TR = {lg["code"]: (json.loads((APP / "app" / "locales" / f"{lg['code']}.json").read_text(encoding="utf-8"))
+                       if lg["code"] != "en" else {}) for lg in LANGS}
+
+
+def t(lang: str, key: str) -> str:
+    return UI.get(lang, {}).get(key) or UI["en"][key]
+
+
+def app_t(lang: str, text: str) -> str:
+    return APP_TR.get(lang, {}).get(text) or text
+
+
+def help_title(lang: str, key: str) -> str:
+    return app_t(lang, UI["en"][f"help_{key}"])
+
+
+def prefix(lang: str) -> str:
+    """The path of a language's pages from the site root."""
+    return "" if lang == "en" else f"{lang}/"
+
+
+def out_dir(lang: str) -> Path:
+    return HERE / prefix(lang)
+
+
+def page(lang: str, title: str, body: str, depth: int, path: str, current: str = "", desc: str = "") -> str:
+    """path: the page's path inside a language ("index.html", "docs/telegram.html")."""
+    root = "../" * (depth + (0 if lang == "en" else 1))           # to the site root (shared files)
+    home = "../" * depth                                           # to this language's home
+    lg = next(x for x in LANGS if x["code"] == lang)
+    nav = [(t(lang, "nav_features"), f"{home}index.html#features", "features", True),
+           (t(lang, "nav_how"), f"{home}index.html#how", "how", True),
+           (t(lang, "nav_docs"), f"{home}docs/index.html", "docs", False)]
+    links = "".join(f'<a href="{h}"{" class=opt" if opt else ""}{" aria-current=page" if k == current else ""}>{x}</a>'
+                    for x, h, k, opt in nav)
+    switch = "".join(f'<li><a href="{root}{prefix(o["code"])}{path}" hreflang="{o["code"]}" lang="{o["code"]}"'
+                     f'{" aria-current=true" if o["code"] == lang else ""}>{html.escape(o["name"])}</a></li>' for o in LANGS)
+    alternates = "".join(f'<link rel="alternate" hreflang="{o["code"]}" href="{SITE}/{prefix(o["code"])}{path}">\n'
+                         for o in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}/{path}">\n'
     full = "Story Shelf" if title == "Story Shelf" else f"{title} · Story Shelf"
+    desc = html.escape(desc or t(lang, "desc"))
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}" dir="{lg['dir']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(full)}</title>
-<meta name="description" content="{html.escape(desc or 'A private audiobook library for a small group of families, made for Yoto.')}">
+<meta name="description" content="{desc}">
 <meta property="og:title" content="{html.escape(full)}">
-<meta property="og:description" content="{html.escape(desc or 'A private audiobook library for a small group of families, made for Yoto.')}">
-<meta property="og:image" content="https://storyshelf-app.github.io/img/library.webp">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{SITE}/img/library.webp">
 <meta name="theme-color" content="#e8604c">
-<link rel="icon" href="{root}img/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="{SITE}/{prefix(lang)}{path}">
+{alternates}<link rel="icon" href="{root}img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}img/icon-192.png">
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{t(lang, "skip")}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="{root}index.html">{ICON.format(root=root)} Story Shelf</a>
-  <nav aria-label="Site">{links}</nav>
+  <a class="brand" href="{home}index.html"><img src="{root}img/icon.svg" alt="" width="34" height="34"> Story Shelf</a>
+  <nav aria-label="{t(lang, 'nav_label')}">{links}</nav>
+  <details class="lang"><summary aria-label="{t(lang, 'language')}"><span aria-hidden="true">🌐</span> <span class="lang-name">{html.escape(lg['name'])}</span><span class="lang-code" aria-hidden="true">{lang.upper()}</span></summary>
+    <ul>{switch}</ul></details>
 </div></header>
 <main id="main">
 {body}
 </main>
 <footer><div class="wrap">
-  <span>Story Shelf · a private audiobook library for families</span>
-  <span>Not affiliated with Yoto or Telegram. Yoto and Telegram are trademarks of their owners.</span>
+  <span>{t(lang, "footer_1")}</span>
+  <span>{t(lang, "footer_2")}</span>
 </div></footer>
 </body>
 </html>
 """
 
 
-def sidebar(current: str) -> str:
-    def items(lst, prefix):
-        return "".join(f'<li><a href="{prefix}{k}.html"{" aria-current=page" if prefix + k == current else ""}>{t}</a></li>'
-                       for k, t, _ in lst)
-    return (f'<aside aria-label="Documentation"><ul><li><a href="index.html"{" aria-current=page" if current == "index" else ""}>'
-            f'Overview</a></li></ul><h4>For members</h4><ul>{items(HELP, "help-")}</ul>'
-            f'<h4>For administrators</h4><ul>{items(ADMIN_DOCS, "")}</ul></aside>')
+def sidebar(lang: str, current: str) -> str:
+    def li(href, text, key):
+        return f'<li><a href="{href}"{" aria-current=page" if key == current else ""}>{text}</a></li>'
+    members = "".join(li(f"help-{k}.html", help_title(lang, k), f"help-{k}") for k in HELP)
+    admins = "".join(li(f"{k}.html", t(lang, f"doc_{k}"), k) for k in ADMIN_DOCS)
+    return (f'<aside aria-label="{t(lang, "nav_docs")}"><ul>{li("index.html", t(lang, "overview"), "index")}</ul>'
+            f'<h4>{t(lang, "for_members")}</h4><ul>{members}</ul><h4>{t(lang, "for_admins")}</h4><ul>{admins}</ul></aside>')
 
 
-def doc_page(key: str, title: str, inner: str, desc: str) -> str:
-    body = f'<div class="wrap docs">{sidebar(key)}<article class="doc">{inner}</article></div>'
-    return page(title, body, "../", "docs", desc)
-
-
-def unwrap(m: re.Match) -> str:
-    return m.group(2)
+def doc_page(lang: str, key: str, title: str, inner: str, desc: str) -> str:
+    body = f'<div class="wrap docs">{sidebar(lang, key)}<article class="doc">{inner}</article></div>'
+    return page(lang, title, body, 1, f"docs/{key}.html", "docs", desc)
 
 
 def fix_links(h: str) -> str:
-    keep = {k for k, _, _ in ADMIN_DOCS}
-
     def one(m: re.Match) -> str:
         attrs, text = m.group(1), m.group(2)
-        href = re.search(r'href="([^"]*)"', attrs).group(1)
-        if href.startswith(("http://", "https://", "mailto:", "#")):
+        hm = re.search(r'href="([^"]*)"', attrs)
+        href = hm.group(1) if hm else ""
+        if not hm or href.startswith(("http://", "https://", "mailto:", "#")):
             return m.group(0)
         name, _, frag = href.partition("#")
         stem = name.removesuffix(".md")
-        if name.endswith(".md") and "/" not in name and stem in keep:
+        if name.endswith(".md") and "/" not in name and stem in ADMIN_DOCS:
             return f'<a href="{stem}.html{"#" + frag if frag else ""}">{text}</a>'
         return text                                   # code files and docs that stay with the code
-    return re.sub(r'<a ([^>]*)>(.*?)</a>', one, h, flags=re.S)
+    return re.sub(r"<a ([^>]*)>(.*?)</a>", one, h, flags=re.S)
 
 
-def build_admin_docs():
-    md = markdown.Markdown(extensions=["toc", "tables", "fenced_code", "sane_lists"],
-                           extension_configs={"toc": {"permalink": "#", "permalink_class": "anchor", "toc_depth": "2-3"}})
-    for key, title, desc in ADMIN_DOCS:
-        text = (APP / "docs" / f"{key}.md").read_text(encoding="utf-8")
+def build_admin_docs(lang: str):
+    md = markdown.Markdown(extensions=["toc", "tables", "fenced_code", "sane_lists", "attr_list"],
+                           extension_configs={"toc": {"permalink": "#", "permalink_class": "anchor", "toc_depth": "2-3",
+                                                      "slugify": slug}})
+    for key in ADMIN_DOCS:
+        own = I18N / "docs" / lang / f"{key}.md"
+        translated = lang == "en" or own.is_file()
+        text = (own if lang != "en" and own.is_file() else APP / "docs" / f"{key}.md").read_text(encoding="utf-8")
         for png, webp in DOC_SHOTS.items():
-            text = text.replace(f"](screenshots/{png})", f"](../img/{webp})")
+            text = text.replace(f"](screenshots/{png})", f"](../{'../' if lang != 'en' else ''}img/{webp})")
         md.reset()
         h = md.convert(text)
         toc = md.toc
         h = fix_links(h)
-        h = re.sub(r'<a class="anchor" href="#[^"]*"[^>]*>#</a>(</h1>)', r"\1", h, count=1)    # no anchor on the title
-        h = re.sub(r"(</h1>)", lambda m: m.group(1) + (toc.replace('<div class="toc">', '<nav class="toc" aria-label="On this page">', 1)
-                   .rsplit("</div>", 1)[0] + "</nav>" if toc.count("<li>") > 2 else ""), h, count=1)
+        h = re.sub(r'<a class="anchor" href="#[^"]*"[^>]*>#</a>(</h1>)', r"\1", h, count=1)     # no anchor on the title
+        nav = (toc.replace('<div class="toc">', f'<nav class="toc" aria-label="{t(lang, "on_this_page")}">', 1)
+               .rsplit("</div>", 1)[0] + "</nav>") if toc.count("<li>") > 2 else ""
+        note = "" if translated else f'<p class="note" lang="{lang}">{t(lang, "english_only")}</p>'
+        h = re.sub(r"(</h1>)", lambda m: m.group(1) + note + nav, h, count=1)
+        if not translated:
+            h = f'<div lang="en" dir="ltr">{h}</div>'
         h = h.replace("<img ", '<img loading="lazy" ')
-        (OUT_DOCS / f"{key}.html").write_text(doc_page(key, title, h, desc), encoding="utf-8")
+        (out_dir(lang) / "docs" / f"{key}.html").write_text(
+            doc_page(lang, key, t(lang, f"doc_{key}"), h, t(lang, f"doc_{key}_desc")), encoding="utf-8")
 
 
-def build_help():
-    c = httpx.Client(base_url=DEMO, timeout=20)
-    r = c.get("/login")
-    tok = re.search(r'name="csrf" value="([^"]+)"', r.text).group(1)
-    c.post("/login", data={"csrf": tok, "email": "demo@example.com", "password": "demo-password-123"})
-    shots = HERE / "img" / "help"
-    shots.mkdir(parents=True, exist_ok=True)
-    for key, title, desc in HELP:
-        t = c.get(f"/help/{key}", cookies={"lang": "en"}).text
-        m = re.search(r"<main[^>]*>(.*)</main>", t, re.S)
+def slug(value: str, separator: str) -> str:
+    """Heading anchors that work in every script (python-markdown's default drops non-Latin letters)."""
+    s = re.sub(r"[^\w\s-]", "", value.lower(), flags=re.U).strip()
+    return re.sub(r"[\s_-]+", separator, s) or "section"
+
+
+_client = None
+
+
+def demo() -> httpx.Client:
+    global _client
+    if _client is None:
+        _client = httpx.Client(base_url=DEMO, timeout=20)
+        r = _client.get("/login")
+        tok = re.search(r'name="csrf" value="([^"]+)"', r.text).group(1)
+        _client.post("/login", data={"csrf": tok, "email": "demo@example.com", "password": "demo-password-123"})
+    return _client
+
+
+def build_help(lang: str):
+    c = demo()
+    for key in HELP:
+        page_html = c.get(f"/help/{key}", cookies={"lang": lang}).text
+        m = re.search(r"<main[^>]*>(.*)</main>", page_html, re.S)
         if not m:
             raise SystemExit(f"help page {key}: no <main> (is the demo running and signed in?)")
-        h = m.group(1)
-        h = re.sub(r'<a class="back"[^>]*>.*?</a>', "", h, flags=re.S)
-        for name in set(re.findall(r'src="/static/help/en/([a-z0-9-]+\.webp)"', h)):
-            shutil.copyfile(APP / "app" / "static" / "help" / "en" / name, shots / name)
-        h = re.sub(r'src="/static/help/en/', 'src="../img/help/', h)
+        h = re.sub(r'<a class="back"[^>]*>.*?</a>', "", m.group(1), flags=re.S)
+        for code, name in set(re.findall(r'src="/static/help/([a-z]+)/([a-z0-9-]+\.webp)"', h)):
+            dest = HERE / "img" / "help" / code
+            dest.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(APP / "app" / "static" / "help" / code / name, dest / name)
+        h = h.replace('src="/static/help/', f'src="../{"../" if lang != "en" else ""}img/help/')
 
         def link(m: re.Match) -> str:
             attrs, text = m.group(1), m.group(2)
-            href = re.search(r'href="([^"]*)"', attrs).group(1)
+            hm = re.search(r'href="([^"]*)"', attrs)
+            href = hm.group(1) if hm else ""
             if href.startswith(("http://", "https://")):
                 return m.group(0)
-            hm = re.fullmatch(r"/help/([a-z]+)(#.*)?", href)
-            if hm and hm.group(1) in {k for k, _, _ in HELP}:
-                return f'<a {attrs.replace(href, f"help-{hm.group(1)}.html" + (hm.group(2) or ""))}>{text}</a>'
+            hl = re.fullmatch(r"/help/([a-z]+)(#.*)?", href)
+            if hl and hl.group(1) in HELP:
+                return f'<a {attrs.replace(href, f"help-{hl.group(1)}.html" + (hl.group(2) or ""))}>{text}</a>'
             return text                                # a page in the app itself
         h = re.sub(r"<a ([^>]*)>(.*?)</a>", link, h, flags=re.S)
-        intro = '<p class="kicker">For members</p>'
-        (OUT_DOCS / f"help-{key}.html").write_text(doc_page(f"help-{key}", title, intro + h, desc), encoding="utf-8")
+        intro = f'<p class="kicker">{t(lang, "for_members")}</p>'
+        (out_dir(lang) / "docs" / f"help-{key}.html").write_text(
+            doc_page(lang, f"help-{key}", help_title(lang, key), intro + h, app_t(lang, UI["en"][f"help_{key}_desc"])), encoding="utf-8")
 
 
-def build_index():
-    def cards(lst, prefix):
-        return "".join(f'<a href="{prefix}{k}.html"><strong>{t}</strong><span>{d}</span></a>' for k, t, d in lst)
-    inner = f"""<h1>Documentation</h1>
-<p>Story Shelf is a private library: a small group of families shares audiobooks, and one or two people look after it.
-These pages explain how it works for both.</p>
-<h2>For members</h2>
-<p>The same guides members find under <em>Help</em> in the library.</p>
-<div class="doc-cards">{cards(HELP, "help-")}</div>
-<h2>For administrators</h2>
-<p>Running a library: the Telegram channel, members, books, settings and safety.</p>
-<div class="doc-cards">{cards(ADMIN_DOCS, "")}</div>"""
-    (OUT_DOCS / "index.html").write_text(doc_page("index", "Documentation", inner, "How Story Shelf works, for members and administrators."), encoding="utf-8")
+def build_index(lang: str):
+    def cards(items):
+        return "".join(f'<a href="{href}"><strong>{title}</strong><span>{desc}</span></a>' for href, title, desc in items)
+    members = [(f"help-{k}.html", help_title(lang, k), app_t(lang, UI["en"][f"help_{k}_desc"])) for k in HELP]
+    admins = [(f"{k}.html", t(lang, f"doc_{k}"), t(lang, f"doc_{k}_desc")) for k in ADMIN_DOCS]
+    inner = f"""<h1>{t(lang, "nav_docs")}</h1>
+<p>{t(lang, "docs_intro")}</p>
+<h2>{t(lang, "for_members")}</h2>
+<p>{t(lang, "members_intro")}</p>
+<div class="doc-cards">{cards(members)}</div>
+<h2>{t(lang, "for_admins")}</h2>
+<p>{t(lang, "admins_intro")}</p>
+<div class="doc-cards">{cards(admins)}</div>"""
+    (out_dir(lang) / "docs" / "index.html").write_text(
+        doc_page(lang, "index", t(lang, "nav_docs"), inner, t(lang, "docs_desc")), encoding="utf-8")
 
 
-def build_home():
-    body = (HERE / "home.html").read_text(encoding="utf-8")
-    (HERE / "index.html").write_text(page("Story Shelf", body, "", ""), encoding="utf-8")
+def build_home(lang: str):
+    src = HERE / "home.html" if lang == "en" else I18N / "home" / f"{lang}.html"
+    body = src.read_text(encoding="utf-8") if src.is_file() else (HERE / "home.html").read_text(encoding="utf-8")
+    if lang != "en":
+        body = body.replace('src="img/', 'src="../img/')
+    (out_dir(lang) / "index.html").write_text(page(lang, "Story Shelf", body, 0, "index.html"), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    OUT_DOCS.mkdir(exist_ok=True)
     shutil.copyfile(APP / "app" / "static" / "icon.svg", HERE / "img" / "icon.svg")
     shutil.copyfile(APP / "app" / "static" / "icon-192.png", HERE / "img" / "icon-192.png")
-    build_home()
-    build_index()
-    build_admin_docs()
-    build_help()
-    print("built:", ", ".join(sorted(p.name for p in OUT_DOCS.glob("*.html"))))
+    for lg in LANGS:
+        (out_dir(lg["code"]) / "docs").mkdir(parents=True, exist_ok=True)
+        build_home(lg["code"])
+        build_index(lg["code"])
+        build_admin_docs(lg["code"])
+        build_help(lg["code"])
+    done = {lg["code"]: [k for k in ADMIN_DOCS if lg["code"] == "en" or (I18N / "docs" / lg["code"] / f"{k}.md").is_file()]
+            for lg in LANGS}
+    print("built", len(LANGS), "languages;", "admin docs translated:",
+          ", ".join(f"{c} {len(v)}/{len(ADMIN_DOCS)}" for c, v in done.items()))
