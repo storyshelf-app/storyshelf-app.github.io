@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations · Story Shelf</title>
+<meta name="description" content="Backups, updates and keeping an eye on things.">
+<meta property="og:title" content="Operations · Story Shelf">
+<meta property="og:description" content="Backups, updates and keeping an eye on things.">
+<meta property="og:image" content="https://storyshelf-app.github.io/img/library.webp">
+<meta name="theme-color" content="#e8604c">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-192.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../img/icon.svg" alt="" width="34" height="34"> Story Shelf</a>
+  <nav aria-label="Site"><a href="../index.html#features" class=opt>Features</a><a href="../index.html#how" class=opt>How it works</a><a href="../docs/index.html" aria-current=page>Documentation</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap docs"><aside aria-label="Documentation"><ul><li><a href="index.html">Overview</a></li></ul><h4>For members</h4><ul><li><a href="help-start.html">Getting started</a></li><li><a href="help-yoto.html">Putting a book on your Yoto</a></li><li><a href="help-cards.html">Several books on one card</a></li><li><a href="help-problems.html">Something is not working</a></li></ul><h4>For administrators</h4><ul><li><a href="admin-guide.html">Admin guide</a></li><li><a href="telegram.html">Telegram setup</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="security.html">Security</a></li><li><a href="operations.html" aria-current=page>Operations</a></li></ul></aside><article class="doc"><h1 id="operations">Operations</h1><nav class="toc" aria-label="On this page">
+<ul>
+<li><a href="#backups">Backups</a></li>
+<li><a href="#updating">Updating</a></li>
+<li><a href="#monitoring">Monitoring</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</nav>
+<h2 id="backups">Backups<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
+<p>What matters:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Why</th>
+<th>Rebuildable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/library.db</code></td>
+<td>members, books (incl. manual edits), reviews, favourites</td>
+<td><strong>No, back it up</strong></td>
+</tr>
+<tr>
+<td><code>data/telegram.session</code></td>
+<td>bot login</td>
+<td>Yes (log in again automatically)</td>
+</tr>
+<tr>
+<td><code>data/media/</code></td>
+<td>covers &amp; previews</td>
+<td>Yes (<em>Process again</em>); uploaded covers are lost</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nightly backup (any Docker host):</strong></p>
+<pre><code class="language-bash">sudo crontab -e
+# 02:15 every night, keep 14 days
+15 2 * * * BASE=/opt/story-shelf /opt/story-shelf/src/deploy/backup.sh &gt;/dev/null
+</code></pre>
+<p>This writes <code>library-YYYY-MM-DD.db</code> with SQLite's online backup, so it is consistent even while the app runs. Then copy <code>/opt/story-shelf/backups</code> <strong>off-site and encrypted</strong>, for example with restic to S3-compatible storage. Backups contain personal data and password hashes.</p>
+<p>You can also download a backup any time from <strong>Admin → Maintenance</strong>.</p>
+<p><strong>Restore</strong></p>
+<pre><code class="language-bash">docker stop story-shelf
+cp backups/library-2026-12-01.db data/library.db
+rm -f data/library.db-wal data/library.db-shm
+chown 10001:10001 data/library.db
+docker start story-shelf
+</code></pre>
+<h2 id="updating">Updating<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
+<p>Traefik script: run it again. It pulls, rebuilds (with fresh base-image security updates) and restarts:</p>
+<pre><code class="language-bash">sudo bash /opt/story-shelf/src/deploy/traefik/run.sh
+</code></pre>
+<p>Docker Compose:</p>
+<pre><code class="language-bash">cd /opt/story-shelf/src &amp;&amp; git pull &amp;&amp; docker compose up -d --build
+</code></pre>
+<p>The database schema is created and upgraded automatically on start. Rebuild at least monthly, even without code changes, so the base image and ffmpeg get security patches. Dependabot opens pull requests for new Python packages, Docker base images and GitHub Actions.</p>
+<h2 id="monitoring">Monitoring<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
+<ul>
+<li><code>GET /health</code> returns <code>{"ok": true}</code>. Point Uptime Kuma (or similar) at <code>https://HOST/health</code>.</li>
+<li>The container has a Docker <code>HEALTHCHECK</code>; <code>docker ps</code> shows <em>healthy</em>.</li>
+<li>Logs: <code>docker logs -f story-shelf</code>. Failed logins and account locks are logged as warnings.</li>
+<li><strong>Admin → Overview</strong> shows alerts for anything that needs attention.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Container exits with <em>SECRET_KEY must be set</em></td>
+<td>Put a 32+ character <code>SECRET_KEY</code> in <code>.env</code>.</td>
+</tr>
+<tr>
+<td><em>Permission denied</em> on <code>/data</code></td>
+<td><code>sudo chown -R 10001:10001 data &amp;&amp; sudo chmod 700 data</code></td>
+</tr>
+<tr>
+<td>Channel <em>Not connected</em>: <code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
+<td>The bot is not an administrator of the channel, or <code>TG_CHANNEL</code> is wrong (must start with <code>-100</code>). With several channels, only the ones the bot cannot open are skipped; <em>Admin → Channel</em> lists them.</td>
+</tr>
+<tr>
+<td>Channel <em>Not connected</em>: <code>ApiIdInvalidError</code></td>
+<td>Wrong <code>TG_API_ID</code>/<code>TG_API_HASH</code>.</td>
+</tr>
+<tr>
+<td>Channel <em>Not connected</em>: <code>AccessTokenInvalidError</code></td>
+<td>Wrong or revoked bot token.</td>
+</tr>
+<tr>
+<td>New posts don't appear</td>
+<td>Check <em>Admin → Channel</em>. Is the queue stuck or the post failed? Click <em>Scan channel now</em>.</td>
+</tr>
+<tr>
+<td><em>Open in Telegram</em> says the post doesn't exist</td>
+<td>The member is not in the channel. Send them the invite link.</td>
+</tr>
+<tr>
+<td>Everyone was signed out</td>
+<td><code>SECRET_KEY</code> changed.</td>
+</tr>
+<tr>
+<td>Locked out as only admin</td>
+<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>. Then sign in and change it.</td>
+</tr>
+</tbody>
+</table></article></div>
+</main>
+<footer><div class="wrap">
+  <span>Story Shelf · a private audiobook library for families</span>
+  <span>Not affiliated with Yoto or Telegram. Yoto and Telegram are trademarks of their owners.</span>
+</div></footer>
+</body>
+</html>
