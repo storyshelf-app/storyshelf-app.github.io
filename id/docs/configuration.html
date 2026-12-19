@@ -38,292 +38,292 @@
     <ul><li><a href="../../docs/configuration.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/configuration.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/configuration.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/configuration.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/configuration.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/configuration.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/configuration.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/configuration.html" hreflang="id" lang="id" aria-current=true>Bahasa Indonesia</a></li><li><a href="../../ja/docs/configuration.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/configuration.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/configuration.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/configuration.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/configuration.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/configuration.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="Dokumentasi"><ul><li><a href="index.html">Ikhtisar</a></li></ul><h4>Untuk anggota</h4><ul><li><a href="help-start.html">Memulai</a></li><li><a href="help-yoto.html">Memasukkan buku ke Yoto Anda</a></li><li><a href="help-cards.html">Beberapa buku dalam satu kartu</a></li><li><a href="help-problems.html">Ada yang tidak berfungsi</a></li></ul><h4>Untuk admin</h4><ul><li><a href="admin-guide.html">Panduan admin</a></li><li><a href="telegram.html">Menyiapkan Telegram</a></li><li><a href="configuration.html" aria-current=page>Konfigurasi</a></li><li><a href="security.html">Keamanan</a></li><li><a href="operations.html">Operasional</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="configuration">Configuration</h1><p class="note" lang="id">Halaman ini belum diterjemahkan, jadi ditampilkan dalam bahasa Inggris.</p><nav class="toc" aria-label="Di halaman ini">
+<div class="wrap docs"><aside aria-label="Dokumentasi"><ul><li><a href="index.html">Ikhtisar</a></li></ul><h4>Untuk anggota</h4><ul><li><a href="help-start.html">Memulai</a></li><li><a href="help-yoto.html">Memasukkan buku ke Yoto Anda</a></li><li><a href="help-cards.html">Beberapa buku dalam satu kartu</a></li><li><a href="help-problems.html">Ada yang tidak berfungsi</a></li></ul><h4>Untuk admin</h4><ul><li><a href="admin-guide.html">Panduan admin</a></li><li><a href="telegram.html">Menyiapkan Telegram</a></li><li><a href="configuration.html" aria-current=page>Konfigurasi</a></li><li><a href="security.html">Keamanan</a></li><li><a href="operations.html">Operasional</a></li></ul></aside><article class="doc"><h1 id="configuration">Konfigurasi</h1><nav class="toc" aria-label="Di halaman ini">
 <ul>
-<li><a href="#metadata-sources">Metadata sources</a><ul>
+<li><a href="#metadata-sources">Sumber metadata</a><ul>
 <li><a href="#muziekweb">Muziekweb</a></li>
-<li><a href="#fixing-a-source-that-changed">Fixing a source that changed</a></li>
-<li><a href="#adding-your-own-sources">Adding your own sources</a></li>
+<li><a href="#fixing-a-source-that-changed">Memperbaiki sumber yang berubah</a></li>
+<li><a href="#adding-your-own-sources">Menambahkan sumber sendiri</a></li>
 </ul>
 </li>
-<li><a href="#yoto-icon-pack">Yoto icon pack</a></li>
-<li><a href="#put-on-my-yoto">Put on my Yoto</a></li>
-<li><a href="#data-directory">Data directory</a></li>
+<li><a href="#yoto-icon-pack">Paket ikon Yoto</a></li>
+<li><a href="#put-on-my-yoto">Masukkan ke Yoto saya</a></li>
+<li><a href="#data-directory">Direktori data</a></li>
 </ul>
 </nav>
-<p>All settings are environment variables, normally in <code>.env</code> (see <code>.env.example</code>). Restart the container after changing them.</p>
+<p>Semua pengaturan adalah variabel lingkungan, biasanya di <code>.env</code> (lihat <code>.env.example</code>). Mulai ulang kontainer setelah mengubahnya.</p>
 <table>
 <thead>
 <tr>
-<th>Variable</th>
-<th>Required</th>
-<th>Default</th>
-<th>Description</th>
+<th>Variabel</th>
+<th>Wajib</th>
+<th>Bawaan</th>
+<th>Deskripsi</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>SITE_URL</code></td>
-<td>yes</td>
+<td>ya</td>
 <td>–</td>
-<td>Public URL incl. <code>https://</code>. Enables secure cookies and HSTS, and is used in notification links.</td>
+<td>URL publik termasuk <code>https://</code>. Mengaktifkan cookie aman dan HSTS, dan dipakai di tautan notifikasi.</td>
 </tr>
 <tr>
 <td><code>SECRET_KEY</code></td>
-<td>yes</td>
+<td>ya</td>
 <td>–</td>
-<td>≥ 32 random characters (<code>openssl rand -hex 32</code>). Signs session cookies. Changing it signs everyone out. The app refuses to start without it.</td>
+<td>≥ 32 karakter acak (<code>openssl rand -hex 32</code>). Menandatangani cookie sesi. Mengubahnya membuat semua orang keluar. Aplikasi tidak mau berjalan tanpanya.</td>
 </tr>
 <tr>
 <td><code>SETUP_TOKEN</code></td>
-<td>first run</td>
+<td>pertama kali</td>
 <td>–</td>
-<td>One-time token for <code>/setup</code>. Remove after the first admin exists.</td>
+<td>Token sekali pakai untuk <code>/setup</code>. Hapus setelah admin pertama ada.</td>
 </tr>
 <tr>
 <td><code>SITE_NAME</code></td>
 <td></td>
 <td><code>Story Shelf</code></td>
-<td>Name shown everywhere and in the installed app.</td>
+<td>Nama yang tampil di mana-mana dan di aplikasi yang terpasang.</td>
 </tr>
 <tr>
 <td><code>SITE_TAGLINE</code></td>
 <td></td>
 <td>–</td>
-<td>Line under the name on the sign-in page.</td>
+<td>Baris di bawah nama pada halaman masuk.</td>
 </tr>
 <tr>
 <td><code>DEFAULT_UI_LANG</code></td>
 <td></td>
 <td><code>en</code></td>
-<td>Interface language for visitors who haven't chosen one and whose browser asks for none of the available languages (<code>en</code>, or any language in <code>app/locales</code>, see translating).</td>
+<td>Bahasa antarmuka untuk pengunjung yang belum memilih dan browsernya tidak meminta satu pun bahasa yang tersedia (<code>en</code>, atau bahasa apa pun di <code>app/locales</code>, lihat menerjemahkan).</td>
 </tr>
 <tr>
 <td><code>DEFAULT_LANGUAGE</code></td>
 <td></td>
 <td><code>en</code></td>
-<td>Book language when a post doesn't specify one. New members also start with this language and English as their preferred book languages.</td>
+<td>Bahasa buku bila postingan tidak menyebutkannya. Anggota baru juga mulai dengan bahasa ini dan bahasa Inggris sebagai bahasa buku pilihan.</td>
 </tr>
 <tr>
 <td><code>TG_API_ID</code> / <code>TG_API_HASH</code></td>
-<td>for Telegram</td>
+<td>untuk Telegram</td>
 <td>–</td>
-<td>From my.telegram.org.</td>
+<td>Dari my.telegram.org.</td>
 </tr>
 <tr>
 <td><code>TG_BOT_TOKEN</code></td>
-<td>for Telegram</td>
+<td>untuk Telegram</td>
 <td>–</td>
-<td>From @BotFather.</td>
+<td>Dari @BotFather.</td>
 </tr>
 <tr>
 <td><code>TG_CHANNEL</code></td>
-<td>for Telegram</td>
+<td>untuk Telegram</td>
 <td>–</td>
-<td><code>-100…</code> id (private) or <code>@name</code> (public). Several channels: separate them with commas; the first is the main channel (<a href="telegram.html#more-than-one-channel">details</a>).</td>
+<td>Id <code>-100…</code> (pribadi) atau <code>@name</code> (publik). Beberapa kanal: pisahkan dengan koma; yang pertama adalah kanal utama (<a href="telegram.html#more-than-one-channel">detail</a>).</td>
 </tr>
 <tr>
 <td><code>TG_SOURCE_CHANNEL</code></td>
 <td></td>
 <td>–</td>
-<td>Read-only channel(s) whose books are copied into the first <code>TG_CHANNEL</code> (<a href="telegram.html#copy-books-from-a-read-only-channel">details</a>). The bot never posts there.</td>
+<td>Kanal hanya-baca yang bukunya disalin ke <code>TG_CHANNEL</code> pertama (<a href="telegram.html#copy-books-from-a-read-only-channel">detail</a>). Bot tidak pernah memposting di sana.</td>
 </tr>
 <tr>
 <td><code>TG_CHANNEL_INVITE</code></td>
 <td></td>
 <td>–</td>
-<td>Invite link shown on book pages and in Settings. With several channels: one per channel, comma-separated, in the same order as <code>TG_CHANNEL</code>.</td>
+<td>Tautan undangan yang tampil di halaman buku dan di Pengaturan. Dengan beberapa kanal: satu per kanal, dipisahkan koma, dalam urutan yang sama dengan <code>TG_CHANNEL</code>.</td>
 </tr>
 <tr>
 <td><code>TG_ADMIN_CHAT</code></td>
 <td></td>
 <td>–</td>
-<td>Your Telegram user id for notifications.</td>
+<td>Id pengguna Telegram Anda untuk notifikasi.</td>
 </tr>
 <tr>
 <td><code>AUDIOBOOK_DL</code></td>
 <td></td>
 <td><code>/opt/audiobook-dl/bin/audiobook-dl</code></td>
-<td>The audiobook-dl program for <em>Import from a link</em> (installed in the Docker image). Empty: the feature is off.</td>
+<td>Program audiobook-dl untuk <em>Import from a link</em> (terpasang di image Docker). Kosong: fiturnya mati.</td>
 </tr>
 <tr>
 <td><code>IMPORT_TIMEOUT_MIN</code></td>
 <td></td>
 <td><code>180</code></td>
-<td>An import's download is stopped after this many minutes.</td>
+<td>Unduhan sebuah impor dihentikan setelah sekian menit.</td>
 </tr>
 <tr>
 <td><code>SPOTDL</code></td>
 <td></td>
 <td><code>/opt/spotdl/bin/spotdl</code></td>
-<td>spotDL, for Spotify links in <em>Import from a link</em> (installed in the Docker image). Each member imports with the keys of their own Spotify app (saved under <em>Logins</em>); administrators may use <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> instead.</td>
+<td>spotDL, untuk tautan Spotify di <em>Import from a link</em> (terpasang di image Docker). Setiap anggota mengimpor dengan kunci aplikasi Spotify miliknya sendiri (disimpan di <em>Logins</em>); admin bisa memakai <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> sebagai gantinya.</td>
 </tr>
 <tr>
 <td><code>SPOTDL_COOKIES</code></td>
 <td></td>
 <td><code>&lt;DATA_DIR&gt;/spotdl-cookies.txt</code></td>
-<td>Optional YouTube cookies file (Netscape format) for songs YouTube only gives to a signed-in visitor. Used when the file exists, for administrators only (other members can save their own under <em>Logins</em>).</td>
+<td>Berkas cookie YouTube opsional (format Netscape) untuk lagu yang hanya diberikan YouTube kepada pengunjung yang sudah masuk. Dipakai bila berkasnya ada, hanya untuk admin (anggota lain bisa menyimpan miliknya di <em>Logins</em>).</td>
 </tr>
 <tr>
 <td><code>SPOTDL_TIMEOUT_MIN</code></td>
 <td></td>
 <td><code>10</code></td>
-<td>A song's download is stopped after this many minutes (and tried once more).</td>
+<td>Unduhan sebuah lagu dihentikan setelah sekian menit (dan dicoba sekali lagi).</td>
 </tr>
 <tr>
 <td><code>MAX_FILE_MB</code></td>
 <td></td>
 <td><code>2000</code></td>
-<td>Files larger than this are not downloaded (marked failed).</td>
+<td>File yang lebih besar tidak diunduh (ditandai gagal).</td>
 </tr>
 <tr>
 <td><code>MAX_EXTRACT_MB</code></td>
 <td></td>
 <td><code>6000</code></td>
-<td>Archives that would unpack to more are refused (zip-bomb protection).</td>
+<td>Arsip yang akan terurai lebih besar dari ini ditolak (perlindungan terhadap bom zip).</td>
 </tr>
 <tr>
 <td><code>MAX_EXTRACT_FILES</code></td>
 <td></td>
 <td><code>3000</code></td>
-<td>Archives with more entries are refused.</td>
+<td>Arsip dengan entri lebih banyak ditolak.</td>
 </tr>
 <tr>
 <td><code>METADATA_SOURCES</code></td>
 <td></td>
 <td><code>storytel,bookbeat,spotify,apple,muziekweb,librivox,openlibrary</code></td>
-<td>Where book details are looked up, in order of preference. Leave empty to switch online lookups off. Admins can also switch sources on and off and change their order under <em>Admin → Metadata sources</em>; that choice then wins over this setting until <em>Use the server setting</em> is pressed. See below.</td>
+<td>Tempat detail buku dicari, menurut urutan pilihan. Kosongkan untuk mematikan pencarian daring. Admin juga bisa menyalakan dan mematikan sumber serta mengubah urutannya di <em>Admin → Metadata sources</em>; pilihan itu lalu menang atas pengaturan ini sampai <em>Use the server setting</em> ditekan. Lihat di bawah.</td>
 </tr>
 <tr>
 <td><code>METADATA_COUNTRY</code></td>
 <td></td>
 <td><code>us</code></td>
-<td>Two-letter country code whose stores are searched (Storytel, Spotify, Apple).</td>
+<td>Kode negara dua huruf yang tokonya dicari (Storytel, Spotify, Apple).</td>
 </tr>
 <tr>
 <td><code>BOOKBEAT_MARKET</code></td>
 <td></td>
 <td>–</td>
-<td>BookBeat's name for its market in your country, such as <code>germany</code> or <code>sweden</code>. Without it BookBeat is skipped.</td>
+<td>Nama yang dipakai BookBeat untuk pasar di negara Anda, seperti <code>germany</code> atau <code>sweden</code>. Tanpa ini BookBeat dilewati.</td>
 </tr>
 <tr>
 <td><code>PREVIEW_SECONDS</code></td>
 <td></td>
 <td><code>30</code></td>
-<td>Length of the preview clip.</td>
+<td>Panjang cuplikan.</td>
 </tr>
 <tr>
 <td><code>YOTO_ZIPS</code></td>
 <td></td>
 <td><code>1</code></td>
-<td><code>0</code> stops the bot from posting <a href="telegram.html#yoto-zips">Yoto ZIPs</a>.</td>
+<td><code>0</code> menghentikan bot memposting <a href="telegram.html#yoto-zips">ZIP Yoto</a>.</td>
 </tr>
 <tr>
 <td><code>YOTO_MAX_ZIP_MB</code></td>
 <td></td>
 <td><code>1900</code></td>
-<td>Largest Yoto ZIP; bigger books are split into parts. Telegram bots can upload at most 2000 MB.</td>
+<td>ZIP Yoto terbesar; buku yang lebih besar dibagi menjadi beberapa bagian. Bot Telegram bisa mengunggah paling banyak 2000 MB.</td>
 </tr>
 <tr>
 <td><code>YOTO_CLIENT_ID</code></td>
 <td></td>
 <td>–</td>
-<td>Client ID of your app on <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a>. Turns on <strong>Put on my Yoto</strong>; see <a href="#put-on-my-yoto">below</a>.</td>
+<td>Client ID aplikasi Anda di <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a>. Menyalakan <strong>Masukkan ke Yoto saya</strong>; lihat <a href="#put-on-my-yoto">di bawah</a>.</td>
 </tr>
 <tr>
 <td><code>YOTO_CLIENT_SECRET</code></td>
 <td></td>
 <td>–</td>
-<td>Only if your Yoto app has a secret. Apps that use PKCE (the usual kind) don't.</td>
+<td>Hanya jika aplikasi Yoto Anda punya secret. Aplikasi yang memakai PKCE (jenis yang umum) tidak punya.</td>
 </tr>
 <tr>
 <td><code>SPOTIFY_CLIENT_ID</code> / <code>SPOTIFY_CLIENT_SECRET</code></td>
 <td></td>
 <td>–</td>
-<td>An app from <a href="https://developer.spotify.com/dashboard">developer.spotify.com</a> (any name, no redirect URL needed) to use Spotify as a <a href="#metadata-sources">metadata source</a>. Only the app signs in; no Spotify account is linked.</td>
+<td>Aplikasi dari <a href="https://developer.spotify.com/dashboard">developer.spotify.com</a> (nama apa saja, tanpa URL pengalihan) untuk memakai Spotify sebagai <a href="#metadata-sources">sumber metadata</a>. Hanya aplikasi yang masuk; tidak ada akun Spotify yang ditautkan.</td>
 </tr>
 <tr>
 <td><code>TG_WEB_API_ID</code> / <code>TG_WEB_API_HASH</code></td>
 <td></td>
 <td><code>TG_API_ID</code> / <code>TG_API_HASH</code></td>
-<td>App id that members' browsers use to sign in to Telegram with their own account for <em>Put on my Yoto</em>. You can make a separate app for it on <a href="https://my.telegram.org">my.telegram.org</a>.</td>
+<td>Id aplikasi yang dipakai browser anggota untuk masuk ke Telegram dengan akun mereka sendiri untuk <em>Masukkan ke Yoto saya</em>. Anda bisa membuat aplikasi terpisah untuk itu di <a href="https://my.telegram.org">my.telegram.org</a>.</td>
 </tr>
 <tr>
 <td><code>YOTO_UPLOAD_ORIGIN</code></td>
 <td></td>
-<td>Yoto's upload host</td>
-<td>Where browsers upload tracks; only change it if Yoto moves it (see <a href="#put-on-my-yoto">below</a>).</td>
+<td>host unggahan Yoto</td>
+<td>Tujuan browser mengunggah trek; ubah hanya jika Yoto memindahkannya (lihat <a href="#put-on-my-yoto">di bawah</a>).</td>
 </tr>
 <tr>
 <td><code>FORWARDED_ALLOW_IPS</code></td>
 <td></td>
 <td><code>127.0.0.1</code></td>
-<td>Proxy addresses whose <code>X-Forwarded-For</code> is trusted (for rate limiting by IP). Set to your proxy's address/subnet, never <code>*</code> if the app port is reachable.</td>
+<td>Alamat proxy yang <code>X-Forwarded-For</code>-nya dipercaya (untuk pembatasan laju per IP). Isi dengan alamat/subnet proxy Anda, jangan pernah <code>*</code> jika port aplikasi bisa dijangkau.</td>
 </tr>
 <tr>
 <td><code>DATA_DIR</code></td>
 <td></td>
 <td><code>/data</code></td>
-<td>Where the database and media live (inside the container).</td>
+<td>Tempat database dan media berada (di dalam kontainer).</td>
 </tr>
 <tr>
 <td><code>DEV_MODE</code></td>
 <td></td>
 <td>–</td>
-<td><code>1</code> allows running without <code>SECRET_KEY</code>. <strong>Development only.</strong></td>
+<td><code>1</code> memungkinkan berjalan tanpa <code>SECRET_KEY</code>. <strong>Hanya untuk pengembangan.</strong></td>
 </tr>
 </tbody>
 </table>
-<h2 id="metadata-sources">Metadata sources<a class="anchor" href="#metadata-sources" title="Permanent link">#</a></h2>
+<h2 id="metadata-sources">Sumber metadata<a class="anchor" href="#metadata-sources" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Source</th>
-<th>Good for</th>
-<th>Notes</th>
+<th>Sumber</th>
+<th>Cocok untuk</th>
+<th>Catatan</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>storytel</code></td>
-<td>Audiobooks in many languages: narrator, series and part, description, publisher, ISBN, 640 px cover</td>
-<td>Public search endpoint, not an official API</td>
+<td>Buku audio dalam banyak bahasa: narator, seri dan nomor, deskripsi, penerbit, ISBN, sampul 640 px</td>
+<td>Endpoint pencarian publik, bukan API resmi</td>
 </tr>
 <tr>
 <td><code>bookbeat</code></td>
-<td>Same kind of data; a second opinion</td>
-<td>Public search endpoint, max. 10 searches a minute (the app waits)</td>
+<td>Jenis data yang sama; pendapat kedua</td>
+<td>Endpoint pencarian publik, maks. 10 pencarian per menit (aplikasi menunggu)</td>
 </tr>
 <tr>
 <td><code>spotify</code></td>
-<td>Children's music and radio plays as albums (number of songs, year, 640 px cover) and audiobooks (author, narrator, description)</td>
-<td>Official Web API; needs <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> (skipped without them)</td>
+<td>Musik anak dan sandiwara audio sebagai album (jumlah lagu, tahun, sampul 640 px) dan buku audio (penulis, narator, deskripsi)</td>
+<td>Web API resmi; perlu <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> (dilewati tanpa itu)</td>
 </tr>
 <tr>
 <td><code>apple</code></td>
-<td>Children's music albums (songs, with number of songs, genre and a 1000 px cover) and audiobooks from Apple's store in <code>METADATA_COUNTRY</code></td>
-<td>Official public iTunes Search API, no key; about 20 searches a minute (the app waits)</td>
+<td>Album musik anak (lagu, dengan jumlah lagu, genre, dan sampul 1000 px) dan buku audio dari toko Apple di <code>METADATA_COUNTRY</code></td>
+<td>iTunes Search API publik resmi, tanpa kunci; sekitar 20 pencarian per menit (aplikasi menunggu)</td>
 </tr>
 <tr>
 <td><code>librivox</code></td>
-<td>Free public-domain recordings</td>
-<td>Official API</td>
+<td>Rekaman gratis dari domain publik</td>
+<td>API resmi</td>
 </tr>
 <tr>
 <td><code>openlibrary</code></td>
-<td>Books in general, mostly English</td>
-<td>Official API</td>
+<td>Buku secara umum, kebanyakan berbahasa Inggris</td>
+<td>API resmi</td>
 </tr>
 </tbody>
 </table>
-<p>The Storytel and BookBeat endpoints are what their own websites use. They can change without notice. When a source fails, the others still work and imports never stop. One search per book is done on import, plus whatever an admin searches for by hand.</p>
-<p>Every source, the ones above included, is a JSON file that describes where to search and where the details are in the answer. The app's own files are in <code>app/metadata_sources/</code>.</p>
+<p>Endpoint Storytel dan BookBeat adalah yang dipakai situs mereka sendiri. Endpoint itu bisa berubah tanpa pemberitahuan. Saat satu sumber gagal, yang lain tetap berjalan dan impor tidak pernah berhenti. Saat impor dilakukan satu pencarian per buku, ditambah apa pun yang dicari admin secara manual.</p>
+<p>Setiap sumber, termasuk yang di atas, adalah berkas JSON yang menjelaskan tempat mencari dan letak detail di dalam jawabannya. Berkas milik aplikasi sendiri ada di <code>app/metadata_sources/</code>.</p>
 <h3 id="muziekweb">Muziekweb<a class="anchor" href="#muziekweb" title="Permanent link">#</a></h3>
-<p>Muziekweb, the music library of the Netherlands, has CDs of children's songs, stories and radio plays with their track lists. Albums are found through its open data (data.muziekweb.nl, licence ODC-By: the data comes from Muziekweb); the track list is read from the album's page. It is offered in <em>Find details</em> (cover, year, length) and <em>Get track titles</em>, but never fills a book's details by itself: a CD with the same title is often another recording. Track lists that only repeat the album's title are skipped.</p>
-<h3 id="fixing-a-source-that-changed">Fixing a source that changed<a class="anchor" href="#fixing-a-source-that-changed" title="Permanent link">#</a></h3>
-<p>When a site changes its answers and a source stops finding things, you don't need a new version of the app: copy the source's file from <code>app/metadata_sources/</code> to <code>DATA_DIR/sources/</code> (same file name), fix it there and restart. A file in <code>DATA_DIR/sources/</code> always wins over the app's file with the same name; when it has a mistake, the app's own file is used and the mistake is logged. A pull request with the fix is welcome, so everyone gets it.</p>
-<h3 id="adding-your-own-sources">Adding your own sources<a class="anchor" href="#adding-your-own-sources" title="Permanent link">#</a></h3>
-<p>A library catalogue or a store that is only available in your country can be added the same way: describe it in a JSON file <code>DATA_DIR/sources/&lt;name&gt;.json</code> and add <code>&lt;name&gt;</code> to <code>METADATA_SOURCES</code> (or switch it on under <em>Admin → Metadata sources</em>). The files are read on start; a file with a mistake is skipped and logged. Example (a made-up catalogue):</p>
+<p>Muziekweb, perpustakaan musik Belanda, punya CD lagu anak, cerita, dan sandiwara audio beserta daftar treknya. Album ditemukan lewat data terbukanya (data.muziekweb.nl, lisensi ODC-By: datanya berasal dari Muziekweb); daftar trek dibaca dari halaman album. Sumber ini ditawarkan di <em>Cari detail</em> (sampul, tahun, durasi) dan <em>Get track titles</em>, tetapi tidak pernah mengisi detail buku dengan sendirinya: CD dengan judul yang sama sering merupakan rekaman lain. Daftar trek yang hanya mengulang judul album dilewati.</p>
+<h3 id="fixing-a-source-that-changed">Memperbaiki sumber yang berubah<a class="anchor" href="#fixing-a-source-that-changed" title="Permanent link">#</a></h3>
+<p>Ketika sebuah situs mengubah jawabannya dan sumber tidak lagi menemukan apa-apa, Anda tidak perlu versi baru aplikasi: salin berkas sumber dari <code>app/metadata_sources/</code> ke <code>DATA_DIR/sources/</code> (nama berkas sama), perbaiki di sana, lalu mulai ulang. Berkas di <code>DATA_DIR/sources/</code> selalu menang atas berkas aplikasi dengan nama yang sama; jika ada kesalahan, berkas milik aplikasi yang dipakai dan kesalahannya dicatat di log. Pull request berisi perbaikannya sangat diterima, agar semua orang mendapatkannya.</p>
+<h3 id="adding-your-own-sources">Menambahkan sumber sendiri<a class="anchor" href="#adding-your-own-sources" title="Permanent link">#</a></h3>
+<p>Katalog perpustakaan atau toko yang hanya ada di negara Anda bisa ditambahkan dengan cara yang sama: jelaskan dalam berkas JSON <code>DATA_DIR/sources/&lt;name&gt;.json</code> dan tambahkan <code>&lt;name&gt;</code> ke <code>METADATA_SOURCES</code> (atau nyalakan di <em>Admin → Metadata sources</em>). Berkas dibaca saat mulai; berkas yang mengandung kesalahan dilewati dan dicatat di log. Contoh (katalog rekaan):</p>
 <pre><code class="language-json">{
  &quot;name&quot;: &quot;Example Library&quot;,
  &quot;interval&quot;: 2,
@@ -360,54 +360,54 @@
 }
 </code></pre>
 <ul>
-<li><strong><code>name</code></strong> is shown in <em>Find details</em>; <strong><code>interval</code></strong> is the least number of seconds between two requests; <strong><code>language</code></strong> is the language of its books when a result doesn't say; <strong><code>gives_ages</code></strong> makes it one of the sources <em>Complete missing details</em> asks for ages; <strong><code>themes_from_text</code></strong> also takes themes from words in the title and description (otherwise they come from the source's subjects and tags); <strong><code>requires</code></strong> lists settings (such as <code>BOOKBEAT_MARKET</code>) without which the source is skipped.</li>
-<li><strong><code>hosts</code></strong>: the only hosts the source may contact: <code>site</code> (searches, and the links shown to members), <code>api</code> (searches only) and <code>covers</code> (images). Everything goes over https.</li>
-<li><strong><code>search</code></strong>: one request, or a list of requests whose results are put together.</li>
-<li><code>url</code> and <code>params</code>. Parameters can use <code>{title}</code>, <code>{author}</code>, <code>{simple_title}</code> (the title without filler words), <code>{norm_title}</code> (lower case, no punctuation), <code>{author_slug}</code> (the first author as sites write names in addresses: <code>annie-m-g-schmidt</code>), <code>{country}</code> / <code>{COUNTRY}</code> (<code>METADATA_COUNTRY</code>) and <code>{setting:NAME}</code> (a setting from <code>.env</code>; secrets are refused). A parameter that ends up empty is left out. The path of <code>url</code> may use the same values except settings, for sites that list books per author (<code>https://shop.example.org/author/{author_slug}</code>); the request is skipped when one of them is empty. Values never go in the host name or the query of <code>url</code>: put query values in <code>params</code>.</li>
-<li><code>retry_params</code> are tried when nothing is found; requests with <code>"fallback": true</code> only after that; <code>"if": "author"</code> skips a request when there is no author.</li>
-<li><code>type</code> is <code>html</code> or <code>json</code>. <code>items</code> cuts the answer into results: a regular expression (its first group is one result) for HTML, a path such as <code>results</code> for JSON; <code>limit</code> is how many results are used. With several kinds of results in one answer, give <code>results</code>: a list of <code>{"items": …, "fields": …}</code>.</li>
-<li><strong><code>fields</code></strong> (at the top of the file): fields that every request of the source shares.</li>
-<li><strong><code>details</code></strong> (optional): for the best <code>max</code> results, the page at the result's <code>url</code> is read for more fields. With <code>"lazy": true</code> it is read only for a match that is about to be used (Storytel's tags work this way).</li>
-<li><strong><code>tracks</code></strong> (optional): how to list the tracks (episodes, chapters, songs) of an item a book was matched to, for <em>Get track titles</em> in the admin area. A list of entries; the first whose <code>link</code> pattern matches the book's link and that returns tracks is used. Each entry has <code>link</code> (a regular expression with a group named <code>id</code>), <code>url</code> and <code>params</code> (JSON; they may use <code>{id}</code>, <code>{country}</code> and <code>{COUNTRY}</code>), <code>items</code> (the path to the list), <code>fields</code> (<code>title</code>, and optionally <code>duration</code> in seconds, <code>date</code> and <code>number</code>), optionally <code>next</code> (the path to the address of the next page, on the source's own hosts) and <code>sort</code> (<code>date</code> or <code>number</code>). The titles are matched to the book's tracks on title and length, never on order:</li>
+<li><strong><code>name</code></strong> tampil di <em>Cari detail</em>; <strong><code>interval</code></strong> adalah jumlah detik minimum di antara dua permintaan; <strong><code>language</code></strong> adalah bahasa bukunya bila hasil tidak menyebutkannya; <strong><code>gives_ages</code></strong> menjadikannya salah satu sumber yang ditanyai usia oleh <em>Complete missing details</em>; <strong><code>themes_from_text</code></strong> juga mengambil tema dari kata-kata di judul dan deskripsi (jika tidak, tema berasal dari subjek dan tag sumber); <strong><code>requires</code></strong> mencantumkan pengaturan (seperti <code>BOOKBEAT_MARKET</code>) yang tanpanya sumber dilewati.</li>
+<li><strong><code>hosts</code></strong>: satu-satunya host yang boleh dihubungi sumber: <code>site</code> (pencarian, dan tautan yang dilihat anggota), <code>api</code> (hanya pencarian), dan <code>covers</code> (gambar). Semuanya lewat https.</li>
+<li><strong><code>search</code></strong>: satu permintaan, atau daftar permintaan yang hasilnya digabungkan.</li>
+<li><code>url</code> dan <code>params</code>. Parameter bisa memakai <code>{title}</code>, <code>{author}</code>, <code>{simple_title}</code> (judul tanpa kata pengisi), <code>{norm_title}</code> (huruf kecil, tanpa tanda baca), <code>{author_slug}</code> (penulis pertama seperti situs menulis nama di alamat: <code>annie-m-g-schmidt</code>), <code>{country}</code> / <code>{COUNTRY}</code> (<code>METADATA_COUNTRY</code>), dan <code>{setting:NAME}</code> (pengaturan dari <code>.env</code>; rahasia ditolak). Parameter yang akhirnya kosong dihilangkan. Path <code>url</code> boleh memakai nilai yang sama kecuali pengaturan, untuk situs yang mencantumkan buku per penulis (<code>https://shop.example.org/author/{author_slug}</code>); permintaan dilewati jika salah satunya kosong. Nilai tidak pernah masuk ke nama host atau query <code>url</code>: taruh nilai query di <code>params</code>.</li>
+<li><code>retry_params</code> dicoba bila tidak ada yang ditemukan; permintaan dengan <code>"fallback": true</code> baru setelah itu; <code>"if": "author"</code> melewati permintaan bila tidak ada penulis.</li>
+<li><code>type</code> adalah <code>html</code> atau <code>json</code>. <code>items</code> memotong jawaban menjadi hasil: ekspresi reguler (grup pertamanya adalah satu hasil) untuk HTML, path seperti <code>results</code> untuk JSON; <code>limit</code> adalah berapa hasil yang dipakai. Dengan beberapa jenis hasil dalam satu jawaban, berikan <code>results</code>: daftar <code>{"items": …, "fields": …}</code>.</li>
+<li><strong><code>fields</code></strong> (di bagian atas berkas): field yang dipakai bersama oleh semua permintaan sumber.</li>
+<li><strong><code>details</code></strong> (opsional): untuk <code>max</code> hasil terbaik, halaman di <code>url</code> hasil dibaca untuk field tambahan. Dengan <code>"lazy": true</code> halaman itu hanya dibaca untuk kecocokan yang akan segera dipakai (tag Storytel bekerja seperti ini).</li>
+<li><strong><code>tracks</code></strong> (opsional): cara mendaftar trek (episode, bab, lagu) dari item yang dicocokkan dengan sebuah buku, untuk <em>Get track titles</em> di area admin. Daftar entri; yang dipakai adalah entri pertama yang pola <code>link</code>-nya cocok dengan tautan buku dan yang mengembalikan trek. Setiap entri punya <code>link</code> (ekspresi reguler dengan grup bernama <code>id</code>), <code>url</code> dan <code>params</code> (JSON; boleh memakai <code>{id}</code>, <code>{country}</code>, dan <code>{COUNTRY}</code>), <code>items</code> (path ke daftar), <code>fields</code> (<code>title</code>, dan opsional <code>duration</code> dalam detik, <code>date</code>, dan <code>number</code>), opsional <code>next</code> (path ke alamat halaman berikutnya, di host milik sumber sendiri) dan <code>sort</code> (<code>date</code> atau <code>number</code>). Judul dicocokkan dengan trek buku berdasarkan judul dan durasi, tidak pernah berdasarkan urutan:</li>
 </ul>
 <p><code>json
   "tracks": [{"link": "podcasts\\.example\\.org/show/(?P&lt;id&gt;\\d+)", "url": "https://api.example.org/shows/{id}/episodes",
               "items": "episodes", "next": "next", "sort": "date",
               "fields": {"title": "name", "duration": {"path": "length_ms", "divide": 1000}, "date": "published"}}]</code>
-- <strong>Fields</strong>: <code>id</code>, <code>title</code>, <code>author</code>, <code>narrator</code>, <code>description</code>, <code>series</code>, <code>series_part</code>, <code>publisher</code>, <code>isbn</code>, <code>language</code> (a code, a language name or a MARC code), <code>year</code>, <code>cover_url</code>, <code>url</code>, <code>category</code>, <code>tracks</code>, <code>duration</code> (seconds), plus <code>age_groups</code> and <code>subjects</code> (lists: ages such as <code>2-4</code>, and subjects or tags that become themes, a category and an age). A field is
-  - a regular expression (HTML; the first group, or the whole match),
-  - a path (JSON): <code>name</code>, <code>authors[].name</code>, <code>people[role=author].name</code> (only list items whose <code>role</code> is, or contains, <code>author</code>),
-  - <code>{"after_label": "Age"}</code> (HTML): the lines of text after that label on the page, up to the next of the <code>labels</code>; a list of labels reads them all,
-  - or a list of these: the first that finds something is used.</p>
-<p>A field written as an object can also have: <code>pattern</code> (keep only what matches; its first group if it has one), <code>before</code> (cut at a character), <code>replace</code> (a list of <code>[pattern, replacement]</code>), <code>format</code> (<code>"https://example.org{}"</code>, or <code>"{first_name} {last_name}"</code> for an object), <code>join</code> (<code>true</code> for <code>", "</code>, or a separator), <code>limit</code> (the first few values), <code>single</code> (only when there is exactly one value), <code>largest</code> + <code>take</code> (the object with the largest value of a key, then one of its keys: the largest image), <code>divide</code> (milliseconds to seconds) and <code>json</code> (the text is a JSON list).
-- <strong><code>auth</code></strong> (optional) for APIs that need a key: <code>{"type": "client_credentials", "token_url": "https://…", "id_env": "EXAMPLE_ID", "secret_env": "EXAMPLE_SECRET"}</code>; the key and secret are read from those settings, never from the file.</p>
-<p>The files in <code>app/metadata_sources/</code> show every option in use, and ready-made files for some countries are in <code>examples/sources/</code>. Ages, themes and category are derived the same way for every source. Read a site's terms before you add it, and keep <code>interval</code> friendly.</p>
-<h2 id="yoto-icon-pack">Yoto icon pack<a class="anchor" href="#yoto-icon-pack" title="Permanent link">#</a></h2>
-<p>Track icons for the Yoto ZIPs come from Yoto's public icon library (about 500 pixel icons of animals, vehicles, the moon…). The server does not need a Yoto account: you download the pack once on any computer and copy it to the data directory.</p>
+- <strong>Field</strong>: <code>id</code>, <code>title</code>, <code>author</code>, <code>narrator</code>, <code>description</code>, <code>series</code>, <code>series_part</code>, <code>publisher</code>, <code>isbn</code>, <code>language</code> (kode, nama bahasa, atau kode MARC), <code>year</code>, <code>cover_url</code>, <code>url</code>, <code>category</code>, <code>tracks</code>, <code>duration</code> (detik), ditambah <code>age_groups</code> dan <code>subjects</code> (daftar: usia seperti <code>2-4</code>, dan subjek atau tag yang menjadi tema, kategori, dan usia). Sebuah field adalah
+  - ekspresi reguler (HTML; grup pertama, atau seluruh kecocokan),
+  - path (JSON): <code>name</code>, <code>authors[].name</code>, <code>people[role=author].name</code> (hanya item daftar yang <code>role</code>-nya sama dengan, atau mengandung, <code>author</code>),
+  - <code>{"after_label": "Age"}</code> (HTML): baris teks setelah label itu di halaman, sampai label berikutnya dari <code>labels</code>; daftar label membaca semuanya,
+  - atau daftar dari ini: yang pertama menemukan sesuatu yang dipakai.</p>
+<p>Field yang ditulis sebagai objek juga bisa punya: <code>pattern</code> (simpan hanya yang cocok; grup pertamanya jika ada), <code>before</code> (potong pada sebuah karakter), <code>replace</code> (daftar <code>[pattern, replacement]</code>), <code>format</code> (<code>"https://example.org{}"</code>, atau <code>"{first_name} {last_name}"</code> untuk objek), <code>join</code> (<code>true</code> untuk <code>", "</code>, atau pemisah), <code>limit</code> (beberapa nilai pertama), <code>single</code> (hanya bila ada tepat satu nilai), <code>largest</code> + <code>take</code> (objek dengan nilai terbesar dari sebuah kunci, lalu salah satu kuncinya: gambar terbesar), <code>divide</code> (milidetik ke detik), dan <code>json</code> (teksnya adalah daftar JSON).
+- <strong><code>auth</code></strong> (opsional) untuk API yang perlu kunci: <code>{"type": "client_credentials", "token_url": "https://…", "id_env": "EXAMPLE_ID", "secret_env": "EXAMPLE_SECRET"}</code>; kunci dan secret dibaca dari pengaturan itu, tidak pernah dari berkas.</p>
+<p>Berkas di <code>app/metadata_sources/</code> menunjukkan setiap opsi yang dipakai, dan berkas siap pakai untuk beberapa negara ada di <code>examples/sources/</code>. Usia, tema, dan kategori diturunkan dengan cara yang sama untuk setiap sumber. Baca ketentuan sebuah situs sebelum menambahkannya, dan jaga <code>interval</code> tetap ramah.</p>
+<h2 id="yoto-icon-pack">Paket ikon Yoto<a class="anchor" href="#yoto-icon-pack" title="Permanent link">#</a></h2>
+<p>Ikon trek untuk ZIP Yoto berasal dari perpustakaan ikon publik Yoto (sekitar 500 ikon piksel hewan, kendaraan, bulan…). Server tidak memerlukan akun Yoto: Anda mengunduh paket itu sekali di komputer mana saja lalu menyalinnya ke direktori data.</p>
 <pre><code class="language-bash"># any Yoto API access token, e.g. from a Yoto MYO tool you already use; it is not stored
 YOTO_TOKEN=… python tools/fetch_yoto_icons.py ./yoto-icons
 scp -r yoto-icons server:/opt/story-shelf/data/      # → DATA_DIR/yoto-icons/index.json + *.png
 </code></pre>
-<p>Without the pack, every track gets a pixel number. The icons are Yoto's; they are only used inside the ZIPs for your own Yoto cards.</p>
-<h2 id="put-on-my-yoto">Put on my Yoto<a class="anchor" href="#put-on-my-yoto" title="Permanent link">#</a></h2>
-<p>With <code>YOTO_CLIENT_ID</code> set, members can connect their <strong>own</strong> Yoto account (Settings → Yoto, or the button on a book page) and put a book on it with one tap, without a browser extension. <strong>The server never downloads or handles the audio</strong>, not even temporarily:</p>
+<p>Tanpa paket itu, setiap trek mendapat angka piksel. Ikon-ikon itu milik Yoto; ikon hanya dipakai di dalam ZIP untuk kartu Yoto Anda sendiri.</p>
+<h2 id="put-on-my-yoto">Masukkan ke Yoto saya<a class="anchor" href="#put-on-my-yoto" title="Permanent link">#</a></h2>
+<p>Dengan <code>YOTO_CLIENT_ID</code> diisi, anggota bisa menghubungkan akun Yoto <strong>mereka sendiri</strong> (Pengaturan → Yoto, atau tombol di halaman buku) dan memasukkan buku ke sana dengan satu ketukan, tanpa ekstensi browser. <strong>Server tidak pernah mengunduh atau menangani audio</strong>, bahkan sementara pun tidak:</p>
 <ul>
-<li>The first time, the member signs in to Telegram <strong>in their browser, with their own account</strong> (phone number, code, and their two-step password if they have one). The browser talks to Telegram directly; the session is kept in that browser only (IndexedDB) and never reaches the server. <em>Sign out of Telegram on this device</em> ends it.</li>
-<li>On <strong>Put on my Yoto</strong>, the browser reads the book's Yoto ZIP from the channel in pieces (or the post itself when it is a ZIP or one audio file) and uploads every track straight to Yoto. The member has to be in the channel; when they are not, the page says so. RAR and 7z posts without a Yoto ZIP cannot be read in the browser.</li>
-<li>Members can also choose a Yoto ZIP or audio files saved on their device instead.</li>
+<li>Pertama kali, anggota masuk ke Telegram <strong>di browsernya, dengan akunnya sendiri</strong> (nomor telepon, kode, dan kata sandi verifikasi dua langkah jika ada). Browser berbicara langsung dengan Telegram; sesinya hanya disimpan di browser itu (IndexedDB) dan tidak pernah sampai ke server. <em>Sign out of Telegram on this device</em> mengakhirinya.</li>
+<li>Saat <strong>Masukkan ke Yoto saya</strong>, browser membaca ZIP Yoto buku dari kanal sepotong-sepotong (atau postingan itu sendiri jika berupa ZIP atau satu file audio) dan mengunggah setiap trek langsung ke Yoto. Anggota harus berada di kanal; jika tidak, halaman memberitahukannya. Postingan RAR dan 7z tanpa ZIP Yoto tidak bisa dibaca di browser.</li>
+<li>Anggota juga bisa memilih ZIP Yoto atau file audio yang tersimpan di perangkatnya sebagai gantinya.</li>
 </ul>
-<p>The browser client is <a href="https://github.com/mtcute/mtcute">mtcute</a> (MIT), bundled in <code>app/static/vendor/</code> by <code>tools/tg-client/build.sh</code>; it loads only when someone taps the button. It only asks Yoto for the one-time upload addresses, then uploads the cover and an icon per track and creates the <em>Make Your Own</em> card. Books over 100 tracks become several cards. The member links the card to a blank Yoto card in the Yoto app. Progress shows on the book page and the member gets a notification when it is done.</p>
-<p>The page's Content-Security-Policy then allows the browser to connect to Yoto's upload address (<code>YOTO_UPLOAD_ORIGIN</code>, default <code>https://yoto-media-api-prod-uploads.s3.eu-west-2.amazonaws.com</code>) and to Telegram's web servers (<code>wss://*.web.telegram.org</code>), plus WebAssembly (<code>'wasm-unsafe-eval'</code>, for Telegram's encryption), and nothing else. Should Yoto ever move it, uploads fail with "Yoto gave an unexpected upload address" in the log; set <code>YOTO_UPLOAD_ORIGIN</code> to the new address.</p>
+<p>Klien browsernya adalah <a href="https://github.com/mtcute/mtcute">mtcute</a> (MIT), dibundel di <code>app/static/vendor/</code> oleh <code>tools/tg-client/build.sh</code>; klien hanya dimuat saat seseorang mengetuk tombolnya. Klien hanya meminta alamat unggahan sekali pakai kepada Yoto, lalu mengunggah sampul dan satu ikon per trek dan membuat kartu <em>Make Your Own</em>. Buku dengan lebih dari 100 trek menjadi beberapa kartu. Anggota menautkan kartu itu ke kartu Yoto kosong di aplikasi Yoto. Kemajuannya tampil di halaman buku dan anggota mendapat notifikasi saat selesai.</p>
+<p>Content-Security-Policy halaman lalu mengizinkan browser terhubung ke alamat unggahan Yoto (<code>YOTO_UPLOAD_ORIGIN</code>, bawaan <code>https://yoto-media-api-prod-uploads.s3.eu-west-2.amazonaws.com</code>) dan ke server web Telegram (<code>wss://*.web.telegram.org</code>), ditambah WebAssembly (<code>'wasm-unsafe-eval'</code>, untuk enkripsi Telegram), dan tidak ada yang lain. Jika suatu saat Yoto memindahkannya, unggahan gagal dengan "Yoto gave an unexpected upload address" di log; isi <code>YOTO_UPLOAD_ORIGIN</code> dengan alamat baru.</p>
 <ol>
-<li>Sign in at <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a> and create an app (or use the one you have).</li>
-<li>Add <code>https://&lt;your SITE_URL&gt;/yoto/callback</code> as an <strong>Allowed Callback URL</strong>.</li>
-<li>Put its client ID in <code>.env</code> as <code>YOTO_CLIENT_ID</code> and restart.</li>
+<li>Masuk di <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a> dan buat aplikasi (atau pakai yang sudah ada).</li>
+<li>Tambahkan <code>https://&lt;your SITE_URL&gt;/yoto/callback</code> sebagai <strong>Allowed Callback URL</strong>.</li>
+<li>Taruh client ID-nya di <code>.env</code> sebagai <code>YOTO_CLIENT_ID</code> lalu mulai ulang.</li>
 </ol>
-<p>Members sign in at Yoto itself (OAuth with PKCE); the library never sees their Yoto password. It asks for <code>user:content:manage offline_access</code> only, stores the tokens encrypted with a key derived from <code>SECRET_KEY</code> (changing <code>SECRET_KEY</code> means everyone connects again), and uses them only for that member's own cards; they never reach the browser. <em>Disconnect Yoto</em> deletes them. Each member can have three books on their way at a time; an upload the browser does not finish is given up after 6 hours.</p>
-<p>Track icons: the icon an editor or administrator chose for that track (tap an icon in a book's track list; a contributor can do this for the books they added: an icon from Yoto's library, or an image of their own), else a matching icon from Yoto's public library when the icon pack is installed (no upload needed), else the icon the website shows for that track, else a pixel number. Each custom icon is uploaded once per member.</p>
-<p><strong>One card with several books (My cards).</strong> Members can put several books on one card: a whole series (<em>Make one Yoto card of this series</em> on a series page), or a few short stories (<em>Add to a card with more books</em> on a book's page). Every book becomes one chapter holding its tracks, so the player's skip button goes to the next book. A member can also choose some tracks of a book (<em>Or choose tracks</em>), for example a few songs of an album: each chosen track becomes a chapter of its own, and only the chosen tracks are put on the member's Yoto. The card's description lists its books and chosen tracks. Nothing is uploaded twice (the card page asks the server just before uploading what is still missing, per track). Yoto does not say how long it keeps uploads that are on no card, so before a card is put on Yoto the server asks Yoto, at most once a day per track, whether the tracks it uses are still there; tracks that are gone are uploaded again first: the card reuses the tracks that <em>Put on my Yoto</em> left on the member's account. A book that is not on the member's Yoto yet is put there first when they put the card on Yoto, by their browser with their own Telegram account (without a card of the book itself); without browser Telegram they put it on Yoto from its own page first. Yoto allows 100 tracks per card. Changing the card (order, books, cover) and pressing <em>Update the card on my Yoto</em> changes the same card. Deleting a card asks whether to delete it from the member's Yoto account too (ticked by default); the uploaded tracks stay on their account, so a new card can use them again.</p>
-<p>When someone changes a track icon, the cards that members made with <em>Put on my Yoto</em> are sent to Yoto again with the new icons, a minute after the last change. Only the icons change; the audio stays on Yoto. This also overwrites changes a member made to that card in the Yoto app (title, order). Cards made with the Yoto ZIP and the MYO Magic extension cannot be reached: those members import the ZIP again (an administrator can rebuild it with <em>Make Yoto ZIP again</em>).</p>
-<h2 id="data-directory">Data directory<a class="anchor" href="#data-directory" title="Permanent link">#</a></h2>
+<p>Anggota masuk di Yoto sendiri (OAuth dengan PKCE); perpustakaan tidak pernah melihat kata sandi Yoto mereka. Perpustakaan hanya meminta <code>user:content:manage offline_access</code>, menyimpan token dalam keadaan terenkripsi dengan kunci yang diturunkan dari <code>SECRET_KEY</code> (mengubah <code>SECRET_KEY</code> berarti semua orang menghubungkan ulang), dan hanya memakainya untuk kartu milik anggota itu; token tidak pernah sampai ke browser. <em>Disconnect Yoto</em> menghapusnya. Setiap anggota bisa punya tiga buku dalam perjalanan sekaligus; unggahan yang tidak diselesaikan browser ditinggalkan setelah 6 jam.</p>
+<p>Ikon trek: ikon yang dipilih editor atau admin untuk trek itu (ketuk ikon di daftar trek sebuah buku; kontributor bisa melakukannya untuk buku yang ia tambahkan: ikon dari perpustakaan Yoto, atau gambar sendiri), jika tidak ada, ikon yang cocok dari perpustakaan publik Yoto bila paket ikon terpasang (tidak perlu unggah), jika tidak ada, ikon yang ditampilkan situs untuk trek itu, dan jika tidak ada, angka piksel. Setiap ikon kustom diunggah sekali per anggota.</p>
+<p><strong>Satu kartu dengan beberapa buku (My cards).</strong> Anggota bisa memasukkan beberapa buku ke satu kartu: satu seri utuh (<em>Make one Yoto card of this series</em> di halaman seri), atau beberapa cerita pendek (<em>Add to a card with more books</em> di halaman buku). Setiap buku menjadi satu bab berisi treknya, jadi tombol lompat di pemutar pindah ke buku berikutnya. Anggota juga bisa memilih beberapa trek dari sebuah buku (<em>Or choose tracks</em>), misalnya beberapa lagu dari sebuah album: setiap trek yang dipilih menjadi bab tersendiri, dan hanya trek yang dipilih yang dimasukkan ke Yoto anggota. Deskripsi kartu mencantumkan buku dan trek yang dipilih. Tidak ada yang diunggah dua kali (halaman kartu bertanya ke server tepat sebelum mengunggah apa yang masih kurang, per trek). Yoto tidak menyebutkan berapa lama ia menyimpan unggahan yang tidak ada di kartu mana pun, jadi sebelum kartu dimasukkan ke Yoto, server bertanya ke Yoto, paling banyak sekali sehari per trek, apakah trek yang dipakai masih ada; trek yang hilang diunggah ulang lebih dulu: kartu memakai ulang trek yang ditinggalkan <em>Masukkan ke Yoto saya</em> di akun anggota. Buku yang belum ada di Yoto anggota dimasukkan ke sana lebih dulu saat ia memasukkan kartu ke Yoto, oleh browsernya dengan akun Telegram-nya sendiri (tanpa kartu untuk buku itu sendiri); tanpa Telegram di browser, ia lebih dulu memasukkannya ke Yoto dari halaman buku itu. Yoto mengizinkan 100 trek per kartu. Mengubah kartu (urutan, buku, sampul) lalu menekan <em>Perbarui kartu di Yoto saya</em> mengubah kartu yang sama. Menghapus kartu menanyakan apakah kartu juga dihapus dari akun Yoto anggota (dicentang secara bawaan); trek yang sudah diunggah tetap di akunnya, sehingga kartu baru bisa memakainya lagi.</p>
+<p>Saat seseorang mengubah ikon trek, kartu yang dibuat anggota dengan <em>Masukkan ke Yoto saya</em> dikirim ulang ke Yoto dengan ikon baru, satu menit setelah perubahan terakhir. Hanya ikonnya yang berubah; audionya tetap di Yoto. Ini juga menimpa perubahan yang dibuat anggota pada kartu itu di aplikasi Yoto (judul, urutan). Kartu yang dibuat dengan ZIP Yoto dan ekstensi MYO Magic tidak bisa dijangkau: anggota tersebut mengimpor ulang ZIP-nya (admin bisa membuatnya ulang dengan <em>Buat ulang ZIP Yoto</em>).</p>
+<h2 id="data-directory">Direktori data<a class="anchor" href="#data-directory" title="Permanent link">#</a></h2>
 <pre><code>data/
 ├── library.db            SQLite database (members, books, reviews, …)
 ├── library.db-wal/-shm   SQLite write-ahead log
@@ -418,7 +418,7 @@ scp -r yoto-icons server:/opt/story-shelf/data/      # → DATA_DIR/yoto-icons/i
 ├── yoto-local/           Yoto ZIPs of local test imports (not in the channel)
 └── tmp/                  Working folder while processing (emptied automatically)
 </code></pre>
-<p>Owned by uid/gid <code>10001</code>, mode <code>700</code>.</p></div></article></div>
+<p>Dimiliki uid/gid <code>10001</code>, mode <code>700</code>.</p></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · perpustakaan buku audio pribadi untuk keluarga</span>

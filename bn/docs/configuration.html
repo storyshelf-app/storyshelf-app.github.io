@@ -38,292 +38,292 @@
     <ul><li><a href="../../docs/configuration.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/configuration.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/configuration.html" hreflang="bn" lang="bn" aria-current=true>বাংলা</a></li><li><a href="../../de/docs/configuration.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/configuration.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/configuration.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/configuration.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/configuration.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/configuration.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/configuration.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/configuration.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/configuration.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/configuration.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/configuration.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="নথিপত্র"><ul><li><a href="index.html">সারসংক্ষেপ</a></li></ul><h4>সদস্যদের জন্য</h4><ul><li><a href="help-start.html">শুরু করা</a></li><li><a href="help-yoto.html">আপনার Yoto-তে একটি বই রাখা</a></li><li><a href="help-cards.html">একটি কার্ডে কয়েকটি বই</a></li><li><a href="help-problems.html">কিছু কাজ করছে না</a></li></ul><h4>প্রশাসকদের জন্য</h4><ul><li><a href="admin-guide.html">প্রশাসক নির্দেশিকা</a></li><li><a href="telegram.html">Telegram সেটআপ</a></li><li><a href="configuration.html" aria-current=page>কনফিগারেশন</a></li><li><a href="security.html">নিরাপত্তা</a></li><li><a href="operations.html">পরিচালনা</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="configuration">Configuration</h1><p class="note" lang="bn">এই পাতাটি এখনো অনূদিত হয়নি, তাই ইংরেজিতে দেখানো হচ্ছে।</p><nav class="toc" aria-label="এই পাতায়">
+<div class="wrap docs"><aside aria-label="নথিপত্র"><ul><li><a href="index.html">সারসংক্ষেপ</a></li></ul><h4>সদস্যদের জন্য</h4><ul><li><a href="help-start.html">শুরু করা</a></li><li><a href="help-yoto.html">আপনার Yoto-তে একটি বই রাখা</a></li><li><a href="help-cards.html">একটি কার্ডে কয়েকটি বই</a></li><li><a href="help-problems.html">কিছু কাজ করছে না</a></li></ul><h4>প্রশাসকদের জন্য</h4><ul><li><a href="admin-guide.html">প্রশাসক নির্দেশিকা</a></li><li><a href="telegram.html">Telegram সেটআপ</a></li><li><a href="configuration.html" aria-current=page>কনফিগারেশন</a></li><li><a href="security.html">নিরাপত্তা</a></li><li><a href="operations.html">পরিচালনা</a></li></ul></aside><article class="doc"><h1 id="configuration">কনফিগারেশন</h1><nav class="toc" aria-label="এই পাতায়">
 <ul>
-<li><a href="#metadata-sources">Metadata sources</a><ul>
+<li><a href="#metadata-sources">মেটাডেটা উৎস</a><ul>
 <li><a href="#muziekweb">Muziekweb</a></li>
-<li><a href="#fixing-a-source-that-changed">Fixing a source that changed</a></li>
-<li><a href="#adding-your-own-sources">Adding your own sources</a></li>
+<li><a href="#fixing-a-source-that-changed">বদলে যাওয়া উৎস ঠিক করা</a></li>
+<li><a href="#adding-your-own-sources">নিজের উৎস যোগ করা</a></li>
 </ul>
 </li>
-<li><a href="#yoto-icon-pack">Yoto icon pack</a></li>
-<li><a href="#put-on-my-yoto">Put on my Yoto</a></li>
-<li><a href="#data-directory">Data directory</a></li>
+<li><a href="#yoto-icon-pack">Yoto আইকন প্যাক</a></li>
+<li><a href="#put-on-my-yoto">আমার Yoto-তে রাখুন</a></li>
+<li><a href="#data-directory">ডেটা ডিরেক্টরি</a></li>
 </ul>
 </nav>
-<p>All settings are environment variables, normally in <code>.env</code> (see <code>.env.example</code>). Restart the container after changing them.</p>
+<p>সব সেটিং এনভায়রনমেন্ট ভেরিয়েবল, সাধারণত <code>.env</code>-এ (দেখুন <code>.env.example</code>)। বদলানোর পর কন্টেইনার রিস্টার্ট করুন।</p>
 <table>
 <thead>
 <tr>
-<th>Variable</th>
-<th>Required</th>
-<th>Default</th>
-<th>Description</th>
+<th>ভেরিয়েবল</th>
+<th>আবশ্যক</th>
+<th>ডিফল্ট</th>
+<th>বিবরণ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>SITE_URL</code></td>
-<td>yes</td>
+<td>হ্যাঁ</td>
 <td>–</td>
-<td>Public URL incl. <code>https://</code>. Enables secure cookies and HSTS, and is used in notification links.</td>
+<td><code>https://</code> সহ পাবলিক URL। নিরাপদ কুকি ও HSTS চালু করে, এবং নোটিফিকেশনের লিংকে ব্যবহৃত হয়।</td>
 </tr>
 <tr>
 <td><code>SECRET_KEY</code></td>
-<td>yes</td>
+<td>হ্যাঁ</td>
 <td>–</td>
-<td>≥ 32 random characters (<code>openssl rand -hex 32</code>). Signs session cookies. Changing it signs everyone out. The app refuses to start without it.</td>
+<td>≥ 32টি র‍্যান্ডম অক্ষর (<code>openssl rand -hex 32</code>)। সেশন কুকিতে স্বাক্ষর করে। বদলালে সবাই সাইন আউট হয়ে যান। এটি ছাড়া অ্যাপ চালু হয় না।</td>
 </tr>
 <tr>
 <td><code>SETUP_TOKEN</code></td>
-<td>first run</td>
+<td>প্রথমবার</td>
 <td>–</td>
-<td>One-time token for <code>/setup</code>. Remove after the first admin exists.</td>
+<td><code>/setup</code>-এর জন্য এককালীন টোকেন। প্রথম অ্যাডমিন তৈরি হলে মুছে ফেলুন।</td>
 </tr>
 <tr>
 <td><code>SITE_NAME</code></td>
 <td></td>
 <td><code>Story Shelf</code></td>
-<td>Name shown everywhere and in the installed app.</td>
+<td>সব জায়গায় এবং ইনস্টল করা অ্যাপে দেখানো নাম।</td>
 </tr>
 <tr>
 <td><code>SITE_TAGLINE</code></td>
 <td></td>
 <td>–</td>
-<td>Line under the name on the sign-in page.</td>
+<td>সাইন-ইন পাতায় নামের নিচে একটি লাইন।</td>
 </tr>
 <tr>
 <td><code>DEFAULT_UI_LANG</code></td>
 <td></td>
 <td><code>en</code></td>
-<td>Interface language for visitors who haven't chosen one and whose browser asks for none of the available languages (<code>en</code>, or any language in <code>app/locales</code>, see translating).</td>
+<td>যে দর্শকরা এখনো ভাষা বাছেননি এবং যাদের ব্রাউজার উপলব্ধ কোনো ভাষা চায় না, তাদের ইন্টারফেসের ভাষা (<code>en</code>, বা <code>app/locales</code>-এর যেকোনো ভাষা, দেখুন অনুবাদ)।</td>
 </tr>
 <tr>
 <td><code>DEFAULT_LANGUAGE</code></td>
 <td></td>
 <td><code>en</code></td>
-<td>Book language when a post doesn't specify one. New members also start with this language and English as their preferred book languages.</td>
+<td>পোস্টে উল্লেখ না থাকলে বইয়ের ভাষা। নতুন সদস্যরাও এই ভাষা আর ইংরেজিকে পছন্দের বইয়ের ভাষা হিসেবে নিয়ে শুরু করেন।</td>
 </tr>
 <tr>
 <td><code>TG_API_ID</code> / <code>TG_API_HASH</code></td>
-<td>for Telegram</td>
+<td>Telegram-এর জন্য</td>
 <td>–</td>
-<td>From my.telegram.org.</td>
+<td>my.telegram.org থেকে।</td>
 </tr>
 <tr>
 <td><code>TG_BOT_TOKEN</code></td>
-<td>for Telegram</td>
+<td>Telegram-এর জন্য</td>
 <td>–</td>
-<td>From @BotFather.</td>
+<td>@BotFather থেকে।</td>
 </tr>
 <tr>
 <td><code>TG_CHANNEL</code></td>
-<td>for Telegram</td>
+<td>Telegram-এর জন্য</td>
 <td>–</td>
-<td><code>-100…</code> id (private) or <code>@name</code> (public). Several channels: separate them with commas; the first is the main channel (<a href="telegram.html#more-than-one-channel">details</a>).</td>
+<td><code>-100…</code> id (প্রাইভেট) বা <code>@name</code> (পাবলিক)। একাধিক চ্যানেল: কমা দিয়ে আলাদা করুন; প্রথমটি প্রধান চ্যানেল (<a href="telegram.html#more-than-one-channel">বিস্তারিত</a>)।</td>
 </tr>
 <tr>
 <td><code>TG_SOURCE_CHANNEL</code></td>
 <td></td>
 <td>–</td>
-<td>Read-only channel(s) whose books are copied into the first <code>TG_CHANNEL</code> (<a href="telegram.html#copy-books-from-a-read-only-channel">details</a>). The bot never posts there.</td>
+<td>শুধু-পড়ার চ্যানেল, যার বইগুলো প্রথম <code>TG_CHANNEL</code>-এ কপি হয় (<a href="telegram.html#copy-books-from-a-read-only-channel">বিস্তারিত</a>)। বট সেখানে কখনো পোস্ট করে না।</td>
 </tr>
 <tr>
 <td><code>TG_CHANNEL_INVITE</code></td>
 <td></td>
 <td>–</td>
-<td>Invite link shown on book pages and in Settings. With several channels: one per channel, comma-separated, in the same order as <code>TG_CHANNEL</code>.</td>
+<td>বইয়ের পাতায় ও সেটিংসে দেখানো আমন্ত্রণ লিংক। একাধিক চ্যানেল হলে: প্রতি চ্যানেলে একটি, কমা দিয়ে আলাদা, <code>TG_CHANNEL</code>-এর একই ক্রমে।</td>
 </tr>
 <tr>
 <td><code>TG_ADMIN_CHAT</code></td>
 <td></td>
 <td>–</td>
-<td>Your Telegram user id for notifications.</td>
+<td>নোটিফিকেশনের জন্য আপনার Telegram ইউজার id।</td>
 </tr>
 <tr>
 <td><code>AUDIOBOOK_DL</code></td>
 <td></td>
 <td><code>/opt/audiobook-dl/bin/audiobook-dl</code></td>
-<td>The audiobook-dl program for <em>Import from a link</em> (installed in the Docker image). Empty: the feature is off.</td>
+<td><em>Import from a link</em>-এর জন্য audiobook-dl প্রোগ্রাম (Docker ইমেজে ইনস্টল করা)। খালি: ফিচারটি বন্ধ।</td>
 </tr>
 <tr>
 <td><code>IMPORT_TIMEOUT_MIN</code></td>
 <td></td>
 <td><code>180</code></td>
-<td>An import's download is stopped after this many minutes.</td>
+<td>এত মিনিট পর ইমপোর্টের ডাউনলোড থামানো হয়।</td>
 </tr>
 <tr>
 <td><code>SPOTDL</code></td>
 <td></td>
 <td><code>/opt/spotdl/bin/spotdl</code></td>
-<td>spotDL, for Spotify links in <em>Import from a link</em> (installed in the Docker image). Each member imports with the keys of their own Spotify app (saved under <em>Logins</em>); administrators may use <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> instead.</td>
+<td>spotDL, <em>Import from a link</em>-এ Spotify লিংকের জন্য (Docker ইমেজে ইনস্টল করা)। প্রত্যেক সদস্য নিজের Spotify অ্যাপের কী দিয়ে ইমপোর্ট করেন (<em>Logins</em>-এ সংরক্ষিত); অ্যাডমিনরা এর বদলে <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> ব্যবহার করতে পারেন।</td>
 </tr>
 <tr>
 <td><code>SPOTDL_COOKIES</code></td>
 <td></td>
 <td><code>&lt;DATA_DIR&gt;/spotdl-cookies.txt</code></td>
-<td>Optional YouTube cookies file (Netscape format) for songs YouTube only gives to a signed-in visitor. Used when the file exists, for administrators only (other members can save their own under <em>Logins</em>).</td>
+<td>ঐচ্ছিক YouTube কুকি ফাইল (Netscape ফরম্যাট), সেই গানগুলোর জন্য যা YouTube শুধু সাইন-ইন করা দর্শককে দেয়। ফাইল থাকলে ব্যবহৃত হয়, শুধু অ্যাডমিনদের জন্য (অন্য সদস্যরা নিজেদেরটা <em>Logins</em>-এ রাখতে পারেন)।</td>
 </tr>
 <tr>
 <td><code>SPOTDL_TIMEOUT_MIN</code></td>
 <td></td>
 <td><code>10</code></td>
-<td>A song's download is stopped after this many minutes (and tried once more).</td>
+<td>এত মিনিট পর একটি গানের ডাউনলোড থামানো হয় (এবং আরেকবার চেষ্টা করা হয়)।</td>
 </tr>
 <tr>
 <td><code>MAX_FILE_MB</code></td>
 <td></td>
 <td><code>2000</code></td>
-<td>Files larger than this are not downloaded (marked failed).</td>
+<td>এর চেয়ে বড় ফাইল ডাউনলোড হয় না (ব্যর্থ হিসেবে চিহ্নিত)।</td>
 </tr>
 <tr>
 <td><code>MAX_EXTRACT_MB</code></td>
 <td></td>
 <td><code>6000</code></td>
-<td>Archives that would unpack to more are refused (zip-bomb protection).</td>
+<td>খুললে এর চেয়ে বড় হবে এমন আর্কাইভ প্রত্যাখ্যাত হয় (zip বোমা থেকে সুরক্ষা)।</td>
 </tr>
 <tr>
 <td><code>MAX_EXTRACT_FILES</code></td>
 <td></td>
 <td><code>3000</code></td>
-<td>Archives with more entries are refused.</td>
+<td>এর চেয়ে বেশি এন্ট্রিসহ আর্কাইভ প্রত্যাখ্যাত হয়।</td>
 </tr>
 <tr>
 <td><code>METADATA_SOURCES</code></td>
 <td></td>
 <td><code>storytel,bookbeat,spotify,apple,muziekweb,librivox,openlibrary</code></td>
-<td>Where book details are looked up, in order of preference. Leave empty to switch online lookups off. Admins can also switch sources on and off and change their order under <em>Admin → Metadata sources</em>; that choice then wins over this setting until <em>Use the server setting</em> is pressed. See below.</td>
+<td>বইয়ের তথ্য কোথায় খোঁজা হবে, পছন্দের ক্রমে। অনলাইন খোঁজ বন্ধ করতে খালি রাখুন। অ্যাডমিনরা <em>অ্যাডমিন → Metadata sources</em>-এ উৎস চালু/বন্ধ ও তাদের ক্রমও বদলাতে পারেন; তখন সেই পছন্দ এই সেটিংয়ের ওপর প্রাধান্য পায়, যতক্ষণ না <em>Use the server setting</em> চাপা হয়। নিচে দেখুন।</td>
 </tr>
 <tr>
 <td><code>METADATA_COUNTRY</code></td>
 <td></td>
 <td><code>us</code></td>
-<td>Two-letter country code whose stores are searched (Storytel, Spotify, Apple).</td>
+<td>দুই অক্ষরের দেশ কোড, যার দোকানে খোঁজা হয় (Storytel, Spotify, Apple)।</td>
 </tr>
 <tr>
 <td><code>BOOKBEAT_MARKET</code></td>
 <td></td>
 <td>–</td>
-<td>BookBeat's name for its market in your country, such as <code>germany</code> or <code>sweden</code>. Without it BookBeat is skipped.</td>
+<td>আপনার দেশের বাজারের জন্য BookBeat-এর ব্যবহৃত নাম, যেমন <code>germany</code> বা <code>sweden</code>। এটি ছাড়া BookBeat বাদ যায়।</td>
 </tr>
 <tr>
 <td><code>PREVIEW_SECONDS</code></td>
 <td></td>
 <td><code>30</code></td>
-<td>Length of the preview clip.</td>
+<td>প্রিভিউ ক্লিপের দৈর্ঘ্য।</td>
 </tr>
 <tr>
 <td><code>YOTO_ZIPS</code></td>
 <td></td>
 <td><code>1</code></td>
-<td><code>0</code> stops the bot from posting <a href="telegram.html#yoto-zips">Yoto ZIPs</a>.</td>
+<td><code>0</code> বটকে <a href="telegram.html#yoto-zips">Yoto ZIP</a> পোস্ট করা থেকে বিরত রাখে।</td>
 </tr>
 <tr>
 <td><code>YOTO_MAX_ZIP_MB</code></td>
 <td></td>
 <td><code>1900</code></td>
-<td>Largest Yoto ZIP; bigger books are split into parts. Telegram bots can upload at most 2000 MB.</td>
+<td>সবচেয়ে বড় Yoto ZIP; বড় বই কয়েক অংশে ভাগ হয়। Telegram বট সর্বোচ্চ 2000 MB আপলোড করতে পারে।</td>
 </tr>
 <tr>
 <td><code>YOTO_CLIENT_ID</code></td>
 <td></td>
 <td>–</td>
-<td>Client ID of your app on <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a>. Turns on <strong>Put on my Yoto</strong>; see <a href="#put-on-my-yoto">below</a>.</td>
+<td><a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a>-এ আপনার অ্যাপের ক্লায়েন্ট ID। <strong>আমার Yoto-তে রাখুন</strong> চালু করে; <a href="#put-on-my-yoto">নিচে</a> দেখুন।</td>
 </tr>
 <tr>
 <td><code>YOTO_CLIENT_SECRET</code></td>
 <td></td>
 <td>–</td>
-<td>Only if your Yoto app has a secret. Apps that use PKCE (the usual kind) don't.</td>
+<td>শুধু যদি আপনার Yoto অ্যাপের secret থাকে। PKCE ব্যবহারকারী অ্যাপের (সাধারণ ধরন) থাকে না।</td>
 </tr>
 <tr>
 <td><code>SPOTIFY_CLIENT_ID</code> / <code>SPOTIFY_CLIENT_SECRET</code></td>
 <td></td>
 <td>–</td>
-<td>An app from <a href="https://developer.spotify.com/dashboard">developer.spotify.com</a> (any name, no redirect URL needed) to use Spotify as a <a href="#metadata-sources">metadata source</a>. Only the app signs in; no Spotify account is linked.</td>
+<td><a href="https://developer.spotify.com/dashboard">developer.spotify.com</a>-এর একটি অ্যাপ (যেকোনো নাম, রিডাইরেক্ট URL লাগে না), Spotify-কে <a href="#metadata-sources">মেটাডেটা উৎস</a> হিসেবে ব্যবহার করতে। শুধু অ্যাপ সাইন ইন করে; কোনো Spotify অ্যাকাউন্ট যুক্ত হয় না।</td>
 </tr>
 <tr>
 <td><code>TG_WEB_API_ID</code> / <code>TG_WEB_API_HASH</code></td>
 <td></td>
 <td><code>TG_API_ID</code> / <code>TG_API_HASH</code></td>
-<td>App id that members' browsers use to sign in to Telegram with their own account for <em>Put on my Yoto</em>. You can make a separate app for it on <a href="https://my.telegram.org">my.telegram.org</a>.</td>
+<td>অ্যাপ id, যা দিয়ে সদস্যদের ব্রাউজার <em>আমার Yoto-তে রাখুন</em>-এর জন্য তাদের নিজের অ্যাকাউন্টে Telegram-এ সাইন ইন করে। এর জন্য <a href="https://my.telegram.org">my.telegram.org</a>-এ আলাদা অ্যাপ বানাতে পারেন।</td>
 </tr>
 <tr>
 <td><code>YOTO_UPLOAD_ORIGIN</code></td>
 <td></td>
-<td>Yoto's upload host</td>
-<td>Where browsers upload tracks; only change it if Yoto moves it (see <a href="#put-on-my-yoto">below</a>).</td>
+<td>Yoto-র আপলোড হোস্ট</td>
+<td>ব্রাউজার যেখানে ট্র্যাক আপলোড করে; Yoto এটি সরালে তবেই বদলান (<a href="#put-on-my-yoto">নিচে</a> দেখুন)।</td>
 </tr>
 <tr>
 <td><code>FORWARDED_ALLOW_IPS</code></td>
 <td></td>
 <td><code>127.0.0.1</code></td>
-<td>Proxy addresses whose <code>X-Forwarded-For</code> is trusted (for rate limiting by IP). Set to your proxy's address/subnet, never <code>*</code> if the app port is reachable.</td>
+<td>প্রক্সি ঠিকানা, যাদের <code>X-Forwarded-For</code> বিশ্বাস করা হয় (IP অনুযায়ী রেট লিমিটের জন্য)। আপনার প্রক্সির ঠিকানা/সাবনেট দিন; অ্যাপের পোর্ট নাগালে থাকলে কখনো <code>*</code> নয়।</td>
 </tr>
 <tr>
 <td><code>DATA_DIR</code></td>
 <td></td>
 <td><code>/data</code></td>
-<td>Where the database and media live (inside the container).</td>
+<td>ডেটাবেস ও মিডিয়া কোথায় থাকে (কন্টেইনারের ভেতরে)।</td>
 </tr>
 <tr>
 <td><code>DEV_MODE</code></td>
 <td></td>
 <td>–</td>
-<td><code>1</code> allows running without <code>SECRET_KEY</code>. <strong>Development only.</strong></td>
+<td><code>1</code> দিলে <code>SECRET_KEY</code> ছাড়া চালানো যায়। <strong>শুধু ডেভেলপমেন্টের জন্য।</strong></td>
 </tr>
 </tbody>
 </table>
-<h2 id="metadata-sources">Metadata sources<a class="anchor" href="#metadata-sources" title="Permanent link">#</a></h2>
+<h2 id="metadata-sources">মেটাডেটা উৎস<a class="anchor" href="#metadata-sources" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Source</th>
-<th>Good for</th>
-<th>Notes</th>
+<th>উৎস</th>
+<th>যার জন্য ভালো</th>
+<th>মন্তব্য</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>storytel</code></td>
-<td>Audiobooks in many languages: narrator, series and part, description, publisher, ISBN, 640 px cover</td>
-<td>Public search endpoint, not an official API</td>
+<td>বহু ভাষার অডিওবুক: বর্ণনাকারী, সিরিজ ও খণ্ড, বিবরণ, প্রকাশক, ISBN, 640 px কভার</td>
+<td>পাবলিক সার্চ এন্ডপয়েন্ট, অফিসিয়াল API নয়</td>
 </tr>
 <tr>
 <td><code>bookbeat</code></td>
-<td>Same kind of data; a second opinion</td>
-<td>Public search endpoint, max. 10 searches a minute (the app waits)</td>
+<td>একই ধরনের তথ্য; দ্বিতীয় মত</td>
+<td>পাবলিক সার্চ এন্ডপয়েন্ট, মিনিটে সর্বোচ্চ 10টি খোঁজ (অ্যাপ অপেক্ষা করে)</td>
 </tr>
 <tr>
 <td><code>spotify</code></td>
-<td>Children's music and radio plays as albums (number of songs, year, 640 px cover) and audiobooks (author, narrator, description)</td>
-<td>Official Web API; needs <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> (skipped without them)</td>
+<td>অ্যালবম হিসেবে শিশুদের গান ও রেডিও নাটক (গানের সংখ্যা, বছর, 640 px কভার) এবং অডিওবুক (লেখক, বর্ণনাকারী, বিবরণ)</td>
+<td>অফিসিয়াল Web API; <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> লাগে (না থাকলে বাদ যায়)</td>
 </tr>
 <tr>
 <td><code>apple</code></td>
-<td>Children's music albums (songs, with number of songs, genre and a 1000 px cover) and audiobooks from Apple's store in <code>METADATA_COUNTRY</code></td>
-<td>Official public iTunes Search API, no key; about 20 searches a minute (the app waits)</td>
+<td>শিশুদের গানের অ্যালবাম (গান, সংখ্যা, ধারা ও 1000 px কভারসহ) এবং <code>METADATA_COUNTRY</code>-এর Apple স্টোরের অডিওবুক</td>
+<td>অফিসিয়াল পাবলিক iTunes Search API, কী লাগে না; মিনিটে প্রায় 20টি খোঁজ (অ্যাপ অপেক্ষা করে)</td>
 </tr>
 <tr>
 <td><code>librivox</code></td>
-<td>Free public-domain recordings</td>
-<td>Official API</td>
+<td>বিনামূল্যের পাবলিক ডোমেইন রেকর্ডিং</td>
+<td>অফিসিয়াল API</td>
 </tr>
 <tr>
 <td><code>openlibrary</code></td>
-<td>Books in general, mostly English</td>
-<td>Official API</td>
+<td>সাধারণ বই, বেশিরভাগ ইংরেজি</td>
+<td>অফিসিয়াল API</td>
 </tr>
 </tbody>
 </table>
-<p>The Storytel and BookBeat endpoints are what their own websites use. They can change without notice. When a source fails, the others still work and imports never stop. One search per book is done on import, plus whatever an admin searches for by hand.</p>
-<p>Every source, the ones above included, is a JSON file that describes where to search and where the details are in the answer. The app's own files are in <code>app/metadata_sources/</code>.</p>
+<p>Storytel ও BookBeat-এর এন্ডপয়েন্ট সেগুলোই, যা তাদের নিজেদের ওয়েবসাইট ব্যবহার করে। এগুলো কোনো ঘোষণা ছাড়াই বদলাতে পারে। একটি উৎস ব্যর্থ হলে বাকিগুলো চলতে থাকে এবং ইমপোর্ট কখনো থামে না। ইমপোর্টের সময় প্রতি বইয়ে একবার খোঁজা হয়, তার সঙ্গে অ্যাডমিন হাতে যা খোঁজেন।</p>
+<p>প্রতিটি উৎস, ওপরেরগুলোও, একটি JSON ফাইল, যা বলে কোথায় খুঁজতে হবে এবং উত্তরে তথ্য কোথায় আছে। অ্যাপের নিজের ফাইলগুলো <code>app/metadata_sources/</code>-এ।</p>
 <h3 id="muziekweb">Muziekweb<a class="anchor" href="#muziekweb" title="Permanent link">#</a></h3>
-<p>Muziekweb, the music library of the Netherlands, has CDs of children's songs, stories and radio plays with their track lists. Albums are found through its open data (data.muziekweb.nl, licence ODC-By: the data comes from Muziekweb); the track list is read from the album's page. It is offered in <em>Find details</em> (cover, year, length) and <em>Get track titles</em>, but never fills a book's details by itself: a CD with the same title is often another recording. Track lists that only repeat the album's title are skipped.</p>
-<h3 id="fixing-a-source-that-changed">Fixing a source that changed<a class="anchor" href="#fixing-a-source-that-changed" title="Permanent link">#</a></h3>
-<p>When a site changes its answers and a source stops finding things, you don't need a new version of the app: copy the source's file from <code>app/metadata_sources/</code> to <code>DATA_DIR/sources/</code> (same file name), fix it there and restart. A file in <code>DATA_DIR/sources/</code> always wins over the app's file with the same name; when it has a mistake, the app's own file is used and the mistake is logged. A pull request with the fix is welcome, so everyone gets it.</p>
-<h3 id="adding-your-own-sources">Adding your own sources<a class="anchor" href="#adding-your-own-sources" title="Permanent link">#</a></h3>
-<p>A library catalogue or a store that is only available in your country can be added the same way: describe it in a JSON file <code>DATA_DIR/sources/&lt;name&gt;.json</code> and add <code>&lt;name&gt;</code> to <code>METADATA_SOURCES</code> (or switch it on under <em>Admin → Metadata sources</em>). The files are read on start; a file with a mistake is skipped and logged. Example (a made-up catalogue):</p>
+<p>নেদারল্যান্ডসের সংগীত লাইব্রেরি Muziekweb-এ শিশুদের গান, গল্প ও রেডিও নাটকের CD তাদের ট্র্যাক তালিকাসহ আছে। অ্যালবাম পাওয়া যায় এর ওপেন ডেটা থেকে (data.muziekweb.nl, লাইসেন্স ODC-By: তথ্য Muziekweb থেকে); ট্র্যাক তালিকা অ্যালবামের পাতা থেকে পড়া হয়। এটি <em>তথ্য খুঁজুন</em> (কভার, বছর, দৈর্ঘ্য) ও <em>Get track titles</em>-এ দেওয়া হয়, কিন্তু কখনো নিজে থেকে বইয়ের তথ্য পূরণ করে না: একই শিরোনামের CD প্রায়ই অন্য রেকর্ডিং। যে ট্র্যাক তালিকা শুধু অ্যালবামের শিরোনাম পুনরাবৃত্তি করে, তা বাদ যায়।</p>
+<h3 id="fixing-a-source-that-changed">বদলে যাওয়া উৎস ঠিক করা<a class="anchor" href="#fixing-a-source-that-changed" title="Permanent link">#</a></h3>
+<p>কোনো সাইট উত্তর বদলালে এবং উৎস আর কিছু খুঁজে না পেলে, অ্যাপের নতুন সংস্করণ লাগবে না: উৎসের ফাইল <code>app/metadata_sources/</code> থেকে <code>DATA_DIR/sources/</code>-এ কপি করুন (একই ফাইলনাম), সেখানে ঠিক করুন এবং রিস্টার্ট করুন। <code>DATA_DIR/sources/</code>-এর ফাইল সবসময় একই নামের অ্যাপ ফাইলের ওপর প্রাধান্য পায়; তাতে ভুল থাকলে অ্যাপের নিজের ফাইল ব্যবহৃত হয় এবং ভুলটি লগে লেখা হয়। সংশোধনসহ pull request স্বাগত, যাতে সবাই পায়।</p>
+<h3 id="adding-your-own-sources">নিজের উৎস যোগ করা<a class="anchor" href="#adding-your-own-sources" title="Permanent link">#</a></h3>
+<p>শুধু আপনার দেশে আছে এমন লাইব্রেরি ক্যাটালগ বা দোকান একইভাবে যোগ করা যায়: JSON ফাইল <code>DATA_DIR/sources/&lt;name&gt;.json</code>-এ বর্ণনা করুন এবং <code>&lt;name&gt;</code> যোগ করুন <code>METADATA_SOURCES</code>-এ (বা <em>অ্যাডমিন → Metadata sources</em>-এ চালু করুন)। ফাইলগুলো চালুর সময় পড়া হয়; ভুলযুক্ত ফাইল বাদ যায় এবং লগে লেখা হয়। উদাহরণ (একটি কাল্পনিক ক্যাটালগ):</p>
 <pre><code class="language-json">{
  &quot;name&quot;: &quot;Example Library&quot;,
  &quot;interval&quot;: 2,
@@ -360,54 +360,54 @@
 }
 </code></pre>
 <ul>
-<li><strong><code>name</code></strong> is shown in <em>Find details</em>; <strong><code>interval</code></strong> is the least number of seconds between two requests; <strong><code>language</code></strong> is the language of its books when a result doesn't say; <strong><code>gives_ages</code></strong> makes it one of the sources <em>Complete missing details</em> asks for ages; <strong><code>themes_from_text</code></strong> also takes themes from words in the title and description (otherwise they come from the source's subjects and tags); <strong><code>requires</code></strong> lists settings (such as <code>BOOKBEAT_MARKET</code>) without which the source is skipped.</li>
-<li><strong><code>hosts</code></strong>: the only hosts the source may contact: <code>site</code> (searches, and the links shown to members), <code>api</code> (searches only) and <code>covers</code> (images). Everything goes over https.</li>
-<li><strong><code>search</code></strong>: one request, or a list of requests whose results are put together.</li>
-<li><code>url</code> and <code>params</code>. Parameters can use <code>{title}</code>, <code>{author}</code>, <code>{simple_title}</code> (the title without filler words), <code>{norm_title}</code> (lower case, no punctuation), <code>{author_slug}</code> (the first author as sites write names in addresses: <code>annie-m-g-schmidt</code>), <code>{country}</code> / <code>{COUNTRY}</code> (<code>METADATA_COUNTRY</code>) and <code>{setting:NAME}</code> (a setting from <code>.env</code>; secrets are refused). A parameter that ends up empty is left out. The path of <code>url</code> may use the same values except settings, for sites that list books per author (<code>https://shop.example.org/author/{author_slug}</code>); the request is skipped when one of them is empty. Values never go in the host name or the query of <code>url</code>: put query values in <code>params</code>.</li>
-<li><code>retry_params</code> are tried when nothing is found; requests with <code>"fallback": true</code> only after that; <code>"if": "author"</code> skips a request when there is no author.</li>
-<li><code>type</code> is <code>html</code> or <code>json</code>. <code>items</code> cuts the answer into results: a regular expression (its first group is one result) for HTML, a path such as <code>results</code> for JSON; <code>limit</code> is how many results are used. With several kinds of results in one answer, give <code>results</code>: a list of <code>{"items": …, "fields": …}</code>.</li>
-<li><strong><code>fields</code></strong> (at the top of the file): fields that every request of the source shares.</li>
-<li><strong><code>details</code></strong> (optional): for the best <code>max</code> results, the page at the result's <code>url</code> is read for more fields. With <code>"lazy": true</code> it is read only for a match that is about to be used (Storytel's tags work this way).</li>
-<li><strong><code>tracks</code></strong> (optional): how to list the tracks (episodes, chapters, songs) of an item a book was matched to, for <em>Get track titles</em> in the admin area. A list of entries; the first whose <code>link</code> pattern matches the book's link and that returns tracks is used. Each entry has <code>link</code> (a regular expression with a group named <code>id</code>), <code>url</code> and <code>params</code> (JSON; they may use <code>{id}</code>, <code>{country}</code> and <code>{COUNTRY}</code>), <code>items</code> (the path to the list), <code>fields</code> (<code>title</code>, and optionally <code>duration</code> in seconds, <code>date</code> and <code>number</code>), optionally <code>next</code> (the path to the address of the next page, on the source's own hosts) and <code>sort</code> (<code>date</code> or <code>number</code>). The titles are matched to the book's tracks on title and length, never on order:</li>
+<li><strong><code>name</code></strong> দেখানো হয় <em>তথ্য খুঁজুন</em>-এ; <strong><code>interval</code></strong> দুটি অনুরোধের মাঝে ন্যূনতম সেকেন্ড; <strong><code>language</code></strong> ফলাফলে না থাকলে এর বইয়ের ভাষা; <strong><code>gives_ages</code></strong> একে সেই উৎসগুলোর একটি করে, যাদের কাছে <em>Complete missing details</em> বয়স জানতে চায়; <strong><code>themes_from_text</code></strong> শিরোনাম ও বিবরণের শব্দ থেকেও থিম নেয় (নইলে থিম আসে উৎসের বিষয় ও ট্যাগ থেকে); <strong><code>requires</code></strong> সেই সেটিংগুলো তালিকাভুক্ত করে (যেমন <code>BOOKBEAT_MARKET</code>), যা ছাড়া উৎসটি বাদ যায়।</li>
+<li><strong><code>hosts</code></strong>: একমাত্র হোস্ট, যাদের সঙ্গে উৎস যোগাযোগ করতে পারে: <code>site</code> (খোঁজ, এবং সদস্যদের দেখানো লিংক), <code>api</code> (শুধু খোঁজ) ও <code>covers</code> (ছবি)। সবকিছু https-এ যায়।</li>
+<li><strong><code>search</code></strong>: একটি অনুরোধ, অথবা অনুরোধের তালিকা, যাদের ফলাফল একত্র করা হয়।</li>
+<li><code>url</code> ও <code>params</code>। প্যারামিটার ব্যবহার করতে পারে <code>{title}</code>, <code>{author}</code>, <code>{simple_title}</code> (পূরক শব্দ ছাড়া শিরোনাম), <code>{norm_title}</code> (ছোট হাতের, যতিচিহ্ন ছাড়া), <code>{author_slug}</code> (প্রথম লেখক, সাইটগুলো ঠিকানায় যেভাবে নাম লেখে: <code>annie-m-g-schmidt</code>), <code>{country}</code> / <code>{COUNTRY}</code> (<code>METADATA_COUNTRY</code>) এবং <code>{setting:NAME}</code> (<code>.env</code>-এর একটি সেটিং; গোপন মান প্রত্যাখ্যাত হয়)। যে প্যারামিটার খালি থাকে, তা বাদ দেওয়া হয়। লেখক অনুযায়ী বই দেখায় এমন সাইটের জন্য <code>url</code>-এর পাথ সেটিং ছাড়া একই মান ব্যবহার করতে পারে (<code>https://shop.example.org/author/{author_slug}</code>); এর কোনোটি খালি হলে অনুরোধ বাদ যায়। মান কখনো হোস্টনাম বা <code>url</code>-এর query-তে যায় না: query-র মান <code>params</code>-এ রাখুন।</li>
+<li>কিছু না পেলে <code>retry_params</code> চেষ্টা করা হয়; <code>"fallback": true</code> থাকা অনুরোধ শুধু তার পরে; <code>"if": "author"</code> লেখক না থাকলে অনুরোধ বাদ দেয়।</li>
+<li><code>type</code> হলো <code>html</code> বা <code>json</code>। <code>items</code> উত্তরকে ফলাফলে ভাগ করে: HTML-এর জন্য রেগুলার এক্সপ্রেশন (এর প্রথম গ্রুপ একটি ফলাফল), JSON-এর জন্য <code>results</code>-এর মতো পাথ; <code>limit</code> হলো কতগুলো ফলাফল ব্যবহার হবে। এক উত্তরে কয়েক ধরনের ফলাফল থাকলে <code>results</code> দিন: <code>{"items": …, "fields": …}</code>-এর তালিকা।</li>
+<li><strong><code>fields</code></strong> (ফাইলের শুরুতে): উৎসের সব অনুরোধের অভিন্ন ফিল্ড।</li>
+<li><strong><code>details</code></strong> (ঐচ্ছিক): সেরা <code>max</code>টি ফলাফলের জন্য ফলাফলের <code>url</code>-এর পাতা আরও ফিল্ডের জন্য পড়া হয়। <code>"lazy": true</code> দিলে শুধু ব্যবহৃত হতে চলা মিলের জন্য পড়া হয় (Storytel-এর ট্যাগ এভাবে কাজ করে)।</li>
+<li><strong><code>tracks</code></strong> (ঐচ্ছিক): বইয়ের সঙ্গে মিলে যাওয়া আইটেমের ট্র্যাক (পর্ব, অধ্যায়, গান) কীভাবে তালিকাভুক্ত হবে, অ্যাডমিন অংশের <em>Get track titles</em>-এর জন্য। এন্ট্রির তালিকা; প্রথম এন্ট্রিটি ব্যবহৃত হয়, যার <code>link</code> প্যাটার্ন বইয়ের লিংকের সঙ্গে মেলে এবং যা ট্র্যাক ফেরত দেয়। প্রতিটি এন্ট্রিতে থাকে <code>link</code> (<code>id</code> নামের গ্রুপসহ রেগুলার এক্সপ্রেশন), <code>url</code> ও <code>params</code> (JSON; এরা <code>{id}</code>, <code>{country}</code> ও <code>{COUNTRY}</code> ব্যবহার করতে পারে), <code>items</code> (তালিকার পাথ), <code>fields</code> (<code>title</code>, এবং ঐচ্ছিকভাবে সেকেন্ডে <code>duration</code>, <code>date</code> ও <code>number</code>), ঐচ্ছিক <code>next</code> (পরের পাতার ঠিকানার পাথ, উৎসের নিজের হোস্টে) এবং <code>sort</code> (<code>date</code> বা <code>number</code>)। শিরোনামগুলো বইয়ের ট্র্যাকের সঙ্গে শিরোনাম ও দৈর্ঘ্য দিয়ে মেলানো হয়, কখনো ক্রম দিয়ে নয়:</li>
 </ul>
 <p><code>json
   "tracks": [{"link": "podcasts\\.example\\.org/show/(?P&lt;id&gt;\\d+)", "url": "https://api.example.org/shows/{id}/episodes",
               "items": "episodes", "next": "next", "sort": "date",
               "fields": {"title": "name", "duration": {"path": "length_ms", "divide": 1000}, "date": "published"}}]</code>
-- <strong>Fields</strong>: <code>id</code>, <code>title</code>, <code>author</code>, <code>narrator</code>, <code>description</code>, <code>series</code>, <code>series_part</code>, <code>publisher</code>, <code>isbn</code>, <code>language</code> (a code, a language name or a MARC code), <code>year</code>, <code>cover_url</code>, <code>url</code>, <code>category</code>, <code>tracks</code>, <code>duration</code> (seconds), plus <code>age_groups</code> and <code>subjects</code> (lists: ages such as <code>2-4</code>, and subjects or tags that become themes, a category and an age). A field is
-  - a regular expression (HTML; the first group, or the whole match),
-  - a path (JSON): <code>name</code>, <code>authors[].name</code>, <code>people[role=author].name</code> (only list items whose <code>role</code> is, or contains, <code>author</code>),
-  - <code>{"after_label": "Age"}</code> (HTML): the lines of text after that label on the page, up to the next of the <code>labels</code>; a list of labels reads them all,
-  - or a list of these: the first that finds something is used.</p>
-<p>A field written as an object can also have: <code>pattern</code> (keep only what matches; its first group if it has one), <code>before</code> (cut at a character), <code>replace</code> (a list of <code>[pattern, replacement]</code>), <code>format</code> (<code>"https://example.org{}"</code>, or <code>"{first_name} {last_name}"</code> for an object), <code>join</code> (<code>true</code> for <code>", "</code>, or a separator), <code>limit</code> (the first few values), <code>single</code> (only when there is exactly one value), <code>largest</code> + <code>take</code> (the object with the largest value of a key, then one of its keys: the largest image), <code>divide</code> (milliseconds to seconds) and <code>json</code> (the text is a JSON list).
-- <strong><code>auth</code></strong> (optional) for APIs that need a key: <code>{"type": "client_credentials", "token_url": "https://…", "id_env": "EXAMPLE_ID", "secret_env": "EXAMPLE_SECRET"}</code>; the key and secret are read from those settings, never from the file.</p>
-<p>The files in <code>app/metadata_sources/</code> show every option in use, and ready-made files for some countries are in <code>examples/sources/</code>. Ages, themes and category are derived the same way for every source. Read a site's terms before you add it, and keep <code>interval</code> friendly.</p>
-<h2 id="yoto-icon-pack">Yoto icon pack<a class="anchor" href="#yoto-icon-pack" title="Permanent link">#</a></h2>
-<p>Track icons for the Yoto ZIPs come from Yoto's public icon library (about 500 pixel icons of animals, vehicles, the moon…). The server does not need a Yoto account: you download the pack once on any computer and copy it to the data directory.</p>
+- <strong>ফিল্ড</strong>: <code>id</code>, <code>title</code>, <code>author</code>, <code>narrator</code>, <code>description</code>, <code>series</code>, <code>series_part</code>, <code>publisher</code>, <code>isbn</code>, <code>language</code> (কোড, ভাষার নাম বা MARC কোড), <code>year</code>, <code>cover_url</code>, <code>url</code>, <code>category</code>, <code>tracks</code>, <code>duration</code> (সেকেন্ড), সঙ্গে <code>age_groups</code> ও <code>subjects</code> (তালিকা: <code>2-4</code>-এর মতো বয়স, এবং বিষয় বা ট্যাগ, যা থিম, বিভাগ ও বয়স হয়)। একটি ফিল্ড হতে পারে
+  - রেগুলার এক্সপ্রেশন (HTML; প্রথম গ্রুপ, বা পুরো মিল),
+  - পাথ (JSON): <code>name</code>, <code>authors[].name</code>, <code>people[role=author].name</code> (শুধু সেই তালিকা-আইটেম, যার <code>role</code> হলো <code>author</code> বা তা ধারণ করে),
+  - <code>{"after_label": "Age"}</code> (HTML): পাতায় সেই লেবেলের পরের লেখার লাইনগুলো, <code>labels</code>-এর পরের লেবেল পর্যন্ত; লেবেলের তালিকা দিলে সবগুলো পড়ে,
+  - অথবা এগুলোর তালিকা: যেটি প্রথম কিছু পায়, সেটি ব্যবহৃত হয়।</p>
+<p>অবজেক্ট হিসেবে লেখা ফিল্ডে আরও থাকতে পারে: <code>pattern</code> (শুধু মিলে যাওয়া অংশ রাখা; গ্রুপ থাকলে প্রথম গ্রুপ), <code>before</code> (একটি অক্ষরে কাটা), <code>replace</code> (<code>[pattern, replacement]</code>-এর তালিকা), <code>format</code> (<code>"https://example.org{}"</code>, বা অবজেক্টের জন্য <code>"{first_name} {last_name}"</code>), <code>join</code> (<code>", "</code>-এর জন্য <code>true</code>, বা একটি বিভাজক), <code>limit</code> (প্রথম কয়েকটি মান), <code>single</code> (শুধু ঠিক একটি মান থাকলে), <code>largest</code> + <code>take</code> (কোনো কী-এর সবচেয়ে বড় মানের অবজেক্ট, তারপর তার একটি কী: সবচেয়ে বড় ছবি), <code>divide</code> (মিলিসেকেন্ড থেকে সেকেন্ড) এবং <code>json</code> (লেখাটি একটি JSON তালিকা)।
+- <strong><code>auth</code></strong> (ঐচ্ছিক) যে API-তে কী লাগে তার জন্য: <code>{"type": "client_credentials", "token_url": "https://…", "id_env": "EXAMPLE_ID", "secret_env": "EXAMPLE_SECRET"}</code>; কী ও secret ওই সেটিং থেকে পড়া হয়, কখনো ফাইল থেকে নয়।</p>
+<p><code>app/metadata_sources/</code>-এর ফাইলগুলো প্রতিটি অপশনের ব্যবহার দেখায়, আর কয়েকটি দেশের জন্য তৈরি ফাইল আছে <code>examples/sources/</code>-এ। বয়স, থিম ও বিভাগ সব উৎসের জন্য একইভাবে নির্ণয় করা হয়। কোনো সাইট যোগ করার আগে তার শর্তাবলি পড়ুন, এবং <code>interval</code> সহনশীল রাখুন।</p>
+<h2 id="yoto-icon-pack">Yoto আইকন প্যাক<a class="anchor" href="#yoto-icon-pack" title="Permanent link">#</a></h2>
+<p>Yoto ZIP-এর ট্র্যাক আইকন আসে Yoto-র পাবলিক আইকন লাইব্রেরি থেকে (প্রাণী, যানবাহন, চাঁদ… মিলিয়ে প্রায় 500টি পিক্সেল আইকন)। সার্ভারের Yoto অ্যাকাউন্ট লাগে না: যেকোনো কম্পিউটারে প্যাকটি একবার ডাউনলোড করে ডেটা ডিরেক্টরিতে কপি করুন।</p>
 <pre><code class="language-bash"># any Yoto API access token, e.g. from a Yoto MYO tool you already use; it is not stored
 YOTO_TOKEN=… python tools/fetch_yoto_icons.py ./yoto-icons
 scp -r yoto-icons server:/opt/story-shelf/data/      # → DATA_DIR/yoto-icons/index.json + *.png
 </code></pre>
-<p>Without the pack, every track gets a pixel number. The icons are Yoto's; they are only used inside the ZIPs for your own Yoto cards.</p>
-<h2 id="put-on-my-yoto">Put on my Yoto<a class="anchor" href="#put-on-my-yoto" title="Permanent link">#</a></h2>
-<p>With <code>YOTO_CLIENT_ID</code> set, members can connect their <strong>own</strong> Yoto account (Settings → Yoto, or the button on a book page) and put a book on it with one tap, without a browser extension. <strong>The server never downloads or handles the audio</strong>, not even temporarily:</p>
+<p>প্যাক ছাড়া প্রতিটি ট্র্যাক পিক্সেল সংখ্যা পায়। আইকনগুলো Yoto-র; এগুলো শুধু আপনার নিজের Yoto কার্ডের ZIP-এর ভেতরে ব্যবহৃত হয়।</p>
+<h2 id="put-on-my-yoto">আমার Yoto-তে রাখুন<a class="anchor" href="#put-on-my-yoto" title="Permanent link">#</a></h2>
+<p><code>YOTO_CLIENT_ID</code> সেট থাকলে সদস্যরা তাদের <strong>নিজের</strong> Yoto অ্যাকাউন্ট সংযুক্ত করতে পারেন (সেটিংস → Yoto, বা বইয়ের পাতার বোতাম) এবং এক ট্যাপে তাতে বই রাখতে পারেন, ব্রাউজার এক্সটেনশন ছাড়াই। <strong>সার্ভার কখনো অডিও ডাউনলোড বা নাড়াচাড়া করে না</strong>, সাময়িকভাবেও না:</p>
 <ul>
-<li>The first time, the member signs in to Telegram <strong>in their browser, with their own account</strong> (phone number, code, and their two-step password if they have one). The browser talks to Telegram directly; the session is kept in that browser only (IndexedDB) and never reaches the server. <em>Sign out of Telegram on this device</em> ends it.</li>
-<li>On <strong>Put on my Yoto</strong>, the browser reads the book's Yoto ZIP from the channel in pieces (or the post itself when it is a ZIP or one audio file) and uploads every track straight to Yoto. The member has to be in the channel; when they are not, the page says so. RAR and 7z posts without a Yoto ZIP cannot be read in the browser.</li>
-<li>Members can also choose a Yoto ZIP or audio files saved on their device instead.</li>
+<li>প্রথমবার সদস্য <strong>নিজের ব্রাউজারে, নিজের অ্যাকাউন্টে</strong> Telegram-এ সাইন ইন করেন (ফোন নম্বর, কোড, এবং থাকলে দুই-ধাপ যাচাইয়ের পাসওয়ার্ড)। ব্রাউজার সরাসরি Telegram-এর সঙ্গে কথা বলে; সেশন শুধু সেই ব্রাউজারে (IndexedDB) থাকে এবং কখনো সার্ভারে পৌঁছায় না। <em>Sign out of Telegram on this device</em> এটি শেষ করে।</li>
+<li><strong>আমার Yoto-তে রাখুন</strong> চাপলে ব্রাউজার চ্যানেল থেকে বইয়ের Yoto ZIP টুকরো টুকরো করে পড়ে (বা পোস্টটি নিজেই, যদি সেটি ZIP বা একটি অডিও ফাইল হয়) এবং প্রতিটি ট্র্যাক সরাসরি Yoto-তে আপলোড করে। সদস্যকে চ্যানেলে থাকতে হবে; না থাকলে পাতা তা জানায়। Yoto ZIP ছাড়া RAR ও 7z পোস্ট ব্রাউজারে পড়া যায় না।</li>
+<li>সদস্যরা এর বদলে নিজের ডিভাইসে রাখা Yoto ZIP বা অডিও ফাইলও বেছে নিতে পারেন।</li>
 </ul>
-<p>The browser client is <a href="https://github.com/mtcute/mtcute">mtcute</a> (MIT), bundled in <code>app/static/vendor/</code> by <code>tools/tg-client/build.sh</code>; it loads only when someone taps the button. It only asks Yoto for the one-time upload addresses, then uploads the cover and an icon per track and creates the <em>Make Your Own</em> card. Books over 100 tracks become several cards. The member links the card to a blank Yoto card in the Yoto app. Progress shows on the book page and the member gets a notification when it is done.</p>
-<p>The page's Content-Security-Policy then allows the browser to connect to Yoto's upload address (<code>YOTO_UPLOAD_ORIGIN</code>, default <code>https://yoto-media-api-prod-uploads.s3.eu-west-2.amazonaws.com</code>) and to Telegram's web servers (<code>wss://*.web.telegram.org</code>), plus WebAssembly (<code>'wasm-unsafe-eval'</code>, for Telegram's encryption), and nothing else. Should Yoto ever move it, uploads fail with "Yoto gave an unexpected upload address" in the log; set <code>YOTO_UPLOAD_ORIGIN</code> to the new address.</p>
+<p>ব্রাউজার ক্লায়েন্ট হলো <a href="https://github.com/mtcute/mtcute">mtcute</a> (MIT), যা <code>tools/tg-client/build.sh</code> দিয়ে <code>app/static/vendor/</code>-এ বান্ডল করা; কেউ বোতাম ট্যাপ করলেই কেবল এটি লোড হয়। এটি Yoto-র কাছে শুধু এককালীন আপলোড ঠিকানা চায়, তারপর কভার ও প্রতি ট্র্যাকের একটি আইকন আপলোড করে <em>Make Your Own</em> কার্ড তৈরি করে। 100-এর বেশি ট্র্যাকের বই কয়েকটি কার্ড হয়। সদস্য Yoto অ্যাপে কার্ডটিকে একটি ফাঁকা Yoto কার্ডের সঙ্গে যুক্ত করেন। অগ্রগতি বইয়ের পাতায় দেখা যায় এবং শেষ হলে সদস্য নোটিফিকেশন পান।</p>
+<p>তখন পাতার Content-Security-Policy ব্রাউজারকে Yoto-র আপলোড ঠিকানা (<code>YOTO_UPLOAD_ORIGIN</code>, ডিফল্ট <code>https://yoto-media-api-prod-uploads.s3.eu-west-2.amazonaws.com</code>) ও Telegram-এর ওয়েব সার্ভারে (<code>wss://*.web.telegram.org</code>) সংযোগের অনুমতি দেয়, সঙ্গে WebAssembly (<code>'wasm-unsafe-eval'</code>, Telegram-এর এনক্রিপশনের জন্য), আর কিছু নয়। Yoto কখনো এটি সরালে আপলোড লগে "Yoto gave an unexpected upload address" দিয়ে ব্যর্থ হবে; তখন <code>YOTO_UPLOAD_ORIGIN</code>-এ নতুন ঠিকানা দিন।</p>
 <ol>
-<li>Sign in at <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a> and create an app (or use the one you have).</li>
-<li>Add <code>https://&lt;your SITE_URL&gt;/yoto/callback</code> as an <strong>Allowed Callback URL</strong>.</li>
-<li>Put its client ID in <code>.env</code> as <code>YOTO_CLIENT_ID</code> and restart.</li>
+<li><a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a>-এ সাইন ইন করে একটি অ্যাপ তৈরি করুন (বা আগেরটি ব্যবহার করুন)।</li>
+<li><code>https://&lt;your SITE_URL&gt;/yoto/callback</code> যোগ করুন <strong>Allowed Callback URL</strong> হিসেবে।</li>
+<li>এর ক্লায়েন্ট ID <code>.env</code>-এ <code>YOTO_CLIENT_ID</code> হিসেবে রাখুন এবং রিস্টার্ট করুন।</li>
 </ol>
-<p>Members sign in at Yoto itself (OAuth with PKCE); the library never sees their Yoto password. It asks for <code>user:content:manage offline_access</code> only, stores the tokens encrypted with a key derived from <code>SECRET_KEY</code> (changing <code>SECRET_KEY</code> means everyone connects again), and uses them only for that member's own cards; they never reach the browser. <em>Disconnect Yoto</em> deletes them. Each member can have three books on their way at a time; an upload the browser does not finish is given up after 6 hours.</p>
-<p>Track icons: the icon an editor or administrator chose for that track (tap an icon in a book's track list; a contributor can do this for the books they added: an icon from Yoto's library, or an image of their own), else a matching icon from Yoto's public library when the icon pack is installed (no upload needed), else the icon the website shows for that track, else a pixel number. Each custom icon is uploaded once per member.</p>
-<p><strong>One card with several books (My cards).</strong> Members can put several books on one card: a whole series (<em>Make one Yoto card of this series</em> on a series page), or a few short stories (<em>Add to a card with more books</em> on a book's page). Every book becomes one chapter holding its tracks, so the player's skip button goes to the next book. A member can also choose some tracks of a book (<em>Or choose tracks</em>), for example a few songs of an album: each chosen track becomes a chapter of its own, and only the chosen tracks are put on the member's Yoto. The card's description lists its books and chosen tracks. Nothing is uploaded twice (the card page asks the server just before uploading what is still missing, per track). Yoto does not say how long it keeps uploads that are on no card, so before a card is put on Yoto the server asks Yoto, at most once a day per track, whether the tracks it uses are still there; tracks that are gone are uploaded again first: the card reuses the tracks that <em>Put on my Yoto</em> left on the member's account. A book that is not on the member's Yoto yet is put there first when they put the card on Yoto, by their browser with their own Telegram account (without a card of the book itself); without browser Telegram they put it on Yoto from its own page first. Yoto allows 100 tracks per card. Changing the card (order, books, cover) and pressing <em>Update the card on my Yoto</em> changes the same card. Deleting a card asks whether to delete it from the member's Yoto account too (ticked by default); the uploaded tracks stay on their account, so a new card can use them again.</p>
-<p>When someone changes a track icon, the cards that members made with <em>Put on my Yoto</em> are sent to Yoto again with the new icons, a minute after the last change. Only the icons change; the audio stays on Yoto. This also overwrites changes a member made to that card in the Yoto app (title, order). Cards made with the Yoto ZIP and the MYO Magic extension cannot be reached: those members import the ZIP again (an administrator can rebuild it with <em>Make Yoto ZIP again</em>).</p>
-<h2 id="data-directory">Data directory<a class="anchor" href="#data-directory" title="Permanent link">#</a></h2>
+<p>সদস্যরা Yoto-তেই সাইন ইন করেন (PKCE সহ OAuth); লাইব্রেরি কখনো তাদের Yoto পাসওয়ার্ড দেখে না। এটি শুধু <code>user:content:manage offline_access</code> চায়, টোকেন <code>SECRET_KEY</code> থেকে তৈরি চাবি দিয়ে এনক্রিপ্ট করে রাখে (<code>SECRET_KEY</code> বদলালে সবাইকে আবার সংযুক্ত করতে হবে), এবং শুধু সেই সদস্যের নিজের কার্ডের জন্য ব্যবহার করে; টোকেন কখনো ব্রাউজারে পৌঁছায় না। <em>Disconnect Yoto</em> এগুলো মুছে দেয়। প্রত্যেক সদস্যের একসঙ্গে তিনটি বই পথে থাকতে পারে; ব্রাউজার যে আপলোড শেষ করে না, তা 6 ঘণ্টা পর বাতিল হয়।</p>
+<p>ট্র্যাক আইকন: কোনো সম্পাদক বা অ্যাডমিন সেই ট্র্যাকের জন্য যে আইকন বেছেছেন (বইয়ের ট্র্যাক তালিকায় একটি আইকনে ট্যাপ করুন; একজন অবদানকারী তার যোগ করা বইয়ের জন্য এটি করতে পারেন: Yoto-র লাইব্রেরির আইকন, বা নিজের ছবি), নইলে আইকন প্যাক ইনস্টল থাকলে Yoto-র পাবলিক লাইব্রেরির মানানসই আইকন (আপলোড লাগে না), নইলে ওয়েবসাইট সেই ট্র্যাকের জন্য যে আইকন দেখায়, নইলে পিক্সেল সংখ্যা। প্রতিটি কাস্টম আইকন প্রতি সদস্যের জন্য একবার আপলোড হয়।</p>
+<p><strong>একাধিক বইসহ একটি কার্ড (My cards)।</strong> সদস্যরা একটি কার্ডে কয়েকটি বই রাখতে পারেন: পুরো সিরিজ (সিরিজের পাতায় <em>Make one Yoto card of this series</em>), বা কয়েকটি ছোট গল্প (বইয়ের পাতায় <em>Add to a card with more books</em>)। প্রতিটি বই তার ট্র্যাকসহ একটি অধ্যায় হয়, তাই প্লেয়ারের স্কিপ বোতাম পরের বইয়ে যায়। সদস্য একটি বইয়ের কিছু ট্র্যাকও বেছে নিতে পারেন (<em>Or choose tracks</em>), যেমন একটি অ্যালবামের কয়েকটি গান: প্রতিটি বেছে নেওয়া ট্র্যাক নিজস্ব অধ্যায় হয়, এবং শুধু বেছে নেওয়া ট্র্যাকগুলো সদস্যের Yoto-তে যায়। কার্ডের বিবরণে এর বই ও বেছে নেওয়া ট্র্যাক তালিকাভুক্ত থাকে। কিছুই দুবার আপলোড হয় না (কার্ডের পাতা আপলোডের ঠিক আগে প্রতি ট্র্যাকে সার্ভারকে জিজ্ঞেস করে কী এখনো বাকি)। কোনো কার্ডে নেই এমন আপলোড Yoto কতদিন রাখে তা জানায় না, তাই কার্ড Yoto-তে রাখার আগে সার্ভার Yoto-কে, প্রতি ট্র্যাকে দিনে সর্বোচ্চ একবার, জিজ্ঞেস করে ব্যবহৃত ট্র্যাকগুলো এখনো আছে কি না; হারিয়ে যাওয়া ট্র্যাক আগে আবার আপলোড হয়: কার্ডটি সেই ট্র্যাকগুলো আবার ব্যবহার করে, যা <em>আমার Yoto-তে রাখুন</em> সদস্যের অ্যাকাউন্টে রেখে গেছে। যে বই এখনো সদস্যের Yoto-তে নেই, সদস্য কার্ড Yoto-তে রাখার সময় সেটি আগে সেখানে রাখা হয়, তার ব্রাউজার দিয়ে তার নিজের Telegram অ্যাকাউন্টে (বইটির নিজের কার্ড ছাড়া); ব্রাউজারে Telegram না থাকলে সদস্য আগে বইয়ের নিজের পাতা থেকে সেটি Yoto-তে রাখেন। Yoto প্রতি কার্ডে 100টি ট্র্যাক অনুমতি দেয়। কার্ড বদলে (ক্রম, বই, কভার) <em>আমার Yoto-তে কার্ড হালনাগাদ করুন</em> চাপলে একই কার্ড বদলায়। কার্ড মোছার সময় জিজ্ঞেস করা হয় সেটি সদস্যের Yoto অ্যাকাউন্ট থেকেও মুছবে কি না (ডিফল্টে টিক দেওয়া); আপলোড করা ট্র্যাক অ্যাকাউন্টে থেকে যায়, যাতে নতুন কার্ড আবার ব্যবহার করতে পারে।</p>
+<p>কেউ ট্র্যাক আইকন বদলালে, সদস্যরা <em>আমার Yoto-তে রাখুন</em> দিয়ে যে কার্ড বানিয়েছেন তা শেষ পরিবর্তনের এক মিনিট পর নতুন আইকনসহ আবার Yoto-তে পাঠানো হয়। শুধু আইকন বদলায়; অডিও Yoto-তেই থাকে। এটি Yoto অ্যাপে সেই কার্ডে সদস্যের করা পরিবর্তনও (শিরোনাম, ক্রম) মুছে লেখে। Yoto ZIP ও MYO Magic এক্সটেনশন দিয়ে বানানো কার্ডে পৌঁছানো যায় না: সেই সদস্যরা ZIP আবার ইমপোর্ট করেন (অ্যাডমিন <em>আবার Yoto ZIP তৈরি করুন</em> দিয়ে এটি আবার বানাতে পারেন)।</p>
+<h2 id="data-directory">ডেটা ডিরেক্টরি<a class="anchor" href="#data-directory" title="Permanent link">#</a></h2>
 <pre><code>data/
 ├── library.db            SQLite database (members, books, reviews, …)
 ├── library.db-wal/-shm   SQLite write-ahead log
@@ -418,7 +418,7 @@ scp -r yoto-icons server:/opt/story-shelf/data/      # → DATA_DIR/yoto-icons/i
 ├── yoto-local/           Yoto ZIPs of local test imports (not in the channel)
 └── tmp/                  Working folder while processing (emptied automatically)
 </code></pre>
-<p>Owned by uid/gid <code>10001</code>, mode <code>700</code>.</p></div></article></div>
+<p>মালিক uid/gid <code>10001</code>, মোড <code>700</code>।</p></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · পরিবারের জন্য ব্যক্তিগত অডিওবুক লাইব্রেরি</span>

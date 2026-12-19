@@ -38,292 +38,292 @@
     <ul><li><a href="../../docs/configuration.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/configuration.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/configuration.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/configuration.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/configuration.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/configuration.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/configuration.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/configuration.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/configuration.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/configuration.html" hreflang="nl" lang="nl" aria-current=true>Nederlands</a></li><li><a href="../../pt/docs/configuration.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/configuration.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/configuration.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/configuration.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="Documentatie"><ul><li><a href="index.html">Overzicht</a></li></ul><h4>Voor leden</h4><ul><li><a href="help-start.html">Aan de slag</a></li><li><a href="help-yoto.html">Een boek op je Yoto zetten</a></li><li><a href="help-cards.html">Meerdere boeken op één kaart</a></li><li><a href="help-problems.html">Er werkt iets niet</a></li></ul><h4>Voor beheerders</h4><ul><li><a href="admin-guide.html">Beheerdershandleiding</a></li><li><a href="telegram.html">Telegram instellen</a></li><li><a href="configuration.html" aria-current=page>Configuratie</a></li><li><a href="security.html">Beveiliging</a></li><li><a href="operations.html">Onderhoud</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="configuration">Configuration</h1><p class="note" lang="nl">Deze pagina is nog niet vertaald en staat daarom in het Engels.</p><nav class="toc" aria-label="Op deze pagina">
+<div class="wrap docs"><aside aria-label="Documentatie"><ul><li><a href="index.html">Overzicht</a></li></ul><h4>Voor leden</h4><ul><li><a href="help-start.html">Aan de slag</a></li><li><a href="help-yoto.html">Een boek op je Yoto zetten</a></li><li><a href="help-cards.html">Meerdere boeken op één kaart</a></li><li><a href="help-problems.html">Er werkt iets niet</a></li></ul><h4>Voor beheerders</h4><ul><li><a href="admin-guide.html">Beheerdershandleiding</a></li><li><a href="telegram.html">Telegram instellen</a></li><li><a href="configuration.html" aria-current=page>Configuratie</a></li><li><a href="security.html">Beveiliging</a></li><li><a href="operations.html">Onderhoud</a></li></ul></aside><article class="doc"><h1 id="configuration">Configuratie</h1><nav class="toc" aria-label="Op deze pagina">
 <ul>
-<li><a href="#metadata-sources">Metadata sources</a><ul>
+<li><a href="#metadata-sources">Metadatabronnen</a><ul>
 <li><a href="#muziekweb">Muziekweb</a></li>
-<li><a href="#fixing-a-source-that-changed">Fixing a source that changed</a></li>
-<li><a href="#adding-your-own-sources">Adding your own sources</a></li>
+<li><a href="#fixing-a-source-that-changed">Een bron repareren die veranderd is</a></li>
+<li><a href="#adding-your-own-sources">Je eigen bronnen toevoegen</a></li>
 </ul>
 </li>
-<li><a href="#yoto-icon-pack">Yoto icon pack</a></li>
-<li><a href="#put-on-my-yoto">Put on my Yoto</a></li>
-<li><a href="#data-directory">Data directory</a></li>
+<li><a href="#yoto-icon-pack">Yoto-iconenpakket</a></li>
+<li><a href="#put-on-my-yoto">Op mijn Yoto zetten</a></li>
+<li><a href="#data-directory">Datamap</a></li>
 </ul>
 </nav>
-<p>All settings are environment variables, normally in <code>.env</code> (see <code>.env.example</code>). Restart the container after changing them.</p>
+<p>Alle instellingen zijn omgevingsvariabelen, normaal in <code>.env</code> (zie <code>.env.example</code>). Herstart de container nadat je ze hebt gewijzigd.</p>
 <table>
 <thead>
 <tr>
-<th>Variable</th>
-<th>Required</th>
-<th>Default</th>
-<th>Description</th>
+<th>Variabele</th>
+<th>Verplicht</th>
+<th>Standaard</th>
+<th>Beschrijving</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>SITE_URL</code></td>
-<td>yes</td>
+<td>ja</td>
 <td>–</td>
-<td>Public URL incl. <code>https://</code>. Enables secure cookies and HSTS, and is used in notification links.</td>
+<td>Openbare URL incl. <code>https://</code>. Zet beveiligde cookies en HSTS aan, en wordt gebruikt in links in meldingen.</td>
 </tr>
 <tr>
 <td><code>SECRET_KEY</code></td>
-<td>yes</td>
+<td>ja</td>
 <td>–</td>
-<td>≥ 32 random characters (<code>openssl rand -hex 32</code>). Signs session cookies. Changing it signs everyone out. The app refuses to start without it.</td>
+<td>≥ 32 willekeurige tekens (<code>openssl rand -hex 32</code>). Ondertekent sessiecookies. Wijzigen logt iedereen uit. De app start niet zonder.</td>
 </tr>
 <tr>
 <td><code>SETUP_TOKEN</code></td>
-<td>first run</td>
+<td>eerste keer</td>
 <td>–</td>
-<td>One-time token for <code>/setup</code>. Remove after the first admin exists.</td>
+<td>Eenmalig token voor <code>/setup</code>. Verwijder het zodra de eerste beheerder bestaat.</td>
 </tr>
 <tr>
 <td><code>SITE_NAME</code></td>
 <td></td>
 <td><code>Story Shelf</code></td>
-<td>Name shown everywhere and in the installed app.</td>
+<td>Naam die overal en in de geïnstalleerde app wordt getoond.</td>
 </tr>
 <tr>
 <td><code>SITE_TAGLINE</code></td>
 <td></td>
 <td>–</td>
-<td>Line under the name on the sign-in page.</td>
+<td>Regel onder de naam op de inlogpagina.</td>
 </tr>
 <tr>
 <td><code>DEFAULT_UI_LANG</code></td>
 <td></td>
 <td><code>en</code></td>
-<td>Interface language for visitors who haven't chosen one and whose browser asks for none of the available languages (<code>en</code>, or any language in <code>app/locales</code>, see translating).</td>
+<td>Taal van de interface voor bezoekers die er nog geen gekozen hebben en van wie de browser om geen van de beschikbare talen vraagt (<code>en</code>, of een taal in <code>app/locales</code>, zie vertalen).</td>
 </tr>
 <tr>
 <td><code>DEFAULT_LANGUAGE</code></td>
 <td></td>
 <td><code>en</code></td>
-<td>Book language when a post doesn't specify one. New members also start with this language and English as their preferred book languages.</td>
+<td>Taal van een boek als een bericht die niet noemt. Nieuwe leden beginnen ook met deze taal en Engels als voorkeurstalen voor boeken.</td>
 </tr>
 <tr>
 <td><code>TG_API_ID</code> / <code>TG_API_HASH</code></td>
-<td>for Telegram</td>
+<td>voor Telegram</td>
 <td>–</td>
-<td>From my.telegram.org.</td>
+<td>Van my.telegram.org.</td>
 </tr>
 <tr>
 <td><code>TG_BOT_TOKEN</code></td>
-<td>for Telegram</td>
+<td>voor Telegram</td>
 <td>–</td>
-<td>From @BotFather.</td>
+<td>Van @BotFather.</td>
 </tr>
 <tr>
 <td><code>TG_CHANNEL</code></td>
-<td>for Telegram</td>
+<td>voor Telegram</td>
 <td>–</td>
-<td><code>-100…</code> id (private) or <code>@name</code> (public). Several channels: separate them with commas; the first is the main channel (<a href="telegram.html#more-than-one-channel">details</a>).</td>
+<td><code>-100…</code>-id (privé) of <code>@name</code> (openbaar). Meerdere kanalen: scheid ze met komma's; het eerste is het hoofdkanaal (<a href="telegram.html#more-than-one-channel">details</a>).</td>
 </tr>
 <tr>
 <td><code>TG_SOURCE_CHANNEL</code></td>
 <td></td>
 <td>–</td>
-<td>Read-only channel(s) whose books are copied into the first <code>TG_CHANNEL</code> (<a href="telegram.html#copy-books-from-a-read-only-channel">details</a>). The bot never posts there.</td>
+<td>Kanaal of kanalen die alleen gelezen worden en waarvan de boeken naar het eerste <code>TG_CHANNEL</code> worden gekopieerd (<a href="telegram.html#copy-books-from-a-read-only-channel">details</a>). De bot plaatst daar nooit iets.</td>
 </tr>
 <tr>
 <td><code>TG_CHANNEL_INVITE</code></td>
 <td></td>
 <td>–</td>
-<td>Invite link shown on book pages and in Settings. With several channels: one per channel, comma-separated, in the same order as <code>TG_CHANNEL</code>.</td>
+<td>Uitnodigingslink op boekpagina's en in Instellingen. Bij meerdere kanalen: één per kanaal, gescheiden door komma's, in dezelfde volgorde als <code>TG_CHANNEL</code>.</td>
 </tr>
 <tr>
 <td><code>TG_ADMIN_CHAT</code></td>
 <td></td>
 <td>–</td>
-<td>Your Telegram user id for notifications.</td>
+<td>Je Telegram-gebruikers-id voor meldingen.</td>
 </tr>
 <tr>
 <td><code>AUDIOBOOK_DL</code></td>
 <td></td>
 <td><code>/opt/audiobook-dl/bin/audiobook-dl</code></td>
-<td>The audiobook-dl program for <em>Import from a link</em> (installed in the Docker image). Empty: the feature is off.</td>
+<td>Het programma audiobook-dl voor <em>Importeren uit een link</em> (geïnstalleerd in de Docker-image). Leeg: de functie staat uit.</td>
 </tr>
 <tr>
 <td><code>IMPORT_TIMEOUT_MIN</code></td>
 <td></td>
 <td><code>180</code></td>
-<td>An import's download is stopped after this many minutes.</td>
+<td>De download van een import wordt na zoveel minuten gestopt.</td>
 </tr>
 <tr>
 <td><code>SPOTDL</code></td>
 <td></td>
 <td><code>/opt/spotdl/bin/spotdl</code></td>
-<td>spotDL, for Spotify links in <em>Import from a link</em> (installed in the Docker image). Each member imports with the keys of their own Spotify app (saved under <em>Logins</em>); administrators may use <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> instead.</td>
+<td>spotDL, voor Spotify-links in <em>Importeren uit een link</em> (geïnstalleerd in de Docker-image). Elk lid importeert met de sleutels van zijn eigen Spotify-app (opgeslagen onder <em>Inloggegevens</em>); beheerders kunnen in plaats daarvan <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> gebruiken.</td>
 </tr>
 <tr>
 <td><code>SPOTDL_COOKIES</code></td>
 <td></td>
 <td><code>&lt;DATA_DIR&gt;/spotdl-cookies.txt</code></td>
-<td>Optional YouTube cookies file (Netscape format) for songs YouTube only gives to a signed-in visitor. Used when the file exists, for administrators only (other members can save their own under <em>Logins</em>).</td>
+<td>Optioneel bestand met YouTube-cookies (Netscape-formaat) voor nummers die YouTube alleen aan een ingelogde bezoeker geeft. Wordt gebruikt als het bestand bestaat, alleen voor beheerders (andere leden kunnen hun eigen cookies opslaan onder <em>Inloggegevens</em>).</td>
 </tr>
 <tr>
 <td><code>SPOTDL_TIMEOUT_MIN</code></td>
 <td></td>
 <td><code>10</code></td>
-<td>A song's download is stopped after this many minutes (and tried once more).</td>
+<td>De download van een nummer wordt na zoveel minuten gestopt (en nog één keer geprobeerd).</td>
 </tr>
 <tr>
 <td><code>MAX_FILE_MB</code></td>
 <td></td>
 <td><code>2000</code></td>
-<td>Files larger than this are not downloaded (marked failed).</td>
+<td>Grotere bestanden worden niet gedownload (gemarkeerd als mislukt).</td>
 </tr>
 <tr>
 <td><code>MAX_EXTRACT_MB</code></td>
 <td></td>
 <td><code>6000</code></td>
-<td>Archives that would unpack to more are refused (zip-bomb protection).</td>
+<td>Archieven die groter zouden uitpakken worden geweigerd (bescherming tegen zipbommen).</td>
 </tr>
 <tr>
 <td><code>MAX_EXTRACT_FILES</code></td>
 <td></td>
 <td><code>3000</code></td>
-<td>Archives with more entries are refused.</td>
+<td>Archieven met meer bestanden worden geweigerd.</td>
 </tr>
 <tr>
 <td><code>METADATA_SOURCES</code></td>
 <td></td>
 <td><code>storytel,bookbeat,spotify,apple,muziekweb,librivox,openlibrary</code></td>
-<td>Where book details are looked up, in order of preference. Leave empty to switch online lookups off. Admins can also switch sources on and off and change their order under <em>Admin → Metadata sources</em>; that choice then wins over this setting until <em>Use the server setting</em> is pressed. See below.</td>
+<td>Waar boekgegevens worden opgezocht, in volgorde van voorkeur. Laat leeg om online opzoeken uit te zetten. Beheerders kunnen bronnen ook aan- en uitzetten en de volgorde wijzigen onder <em>Beheer → Metadatabronnen</em>; die keuze gaat dan voor deze instelling tot er op <em>Serverinstelling gebruiken</em> wordt gedrukt. Zie hieronder.</td>
 </tr>
 <tr>
 <td><code>METADATA_COUNTRY</code></td>
 <td></td>
 <td><code>us</code></td>
-<td>Two-letter country code whose stores are searched (Storytel, Spotify, Apple).</td>
+<td>Landcode van twee letters waarvan de winkels worden doorzocht (Storytel, Spotify, Apple).</td>
 </tr>
 <tr>
 <td><code>BOOKBEAT_MARKET</code></td>
 <td></td>
 <td>–</td>
-<td>BookBeat's name for its market in your country, such as <code>germany</code> or <code>sweden</code>. Without it BookBeat is skipped.</td>
+<td>De naam die BookBeat gebruikt voor de markt in jouw land, zoals <code>germany</code> of <code>sweden</code>. Zonder deze instelling wordt BookBeat overgeslagen.</td>
 </tr>
 <tr>
 <td><code>PREVIEW_SECONDS</code></td>
 <td></td>
 <td><code>30</code></td>
-<td>Length of the preview clip.</td>
+<td>Lengte van het voorproefje.</td>
 </tr>
 <tr>
 <td><code>YOTO_ZIPS</code></td>
 <td></td>
 <td><code>1</code></td>
-<td><code>0</code> stops the bot from posting <a href="telegram.html#yoto-zips">Yoto ZIPs</a>.</td>
+<td><code>0</code> zorgt dat de bot geen <a href="telegram.html#yoto-zips">Yoto-ZIP's</a> meer plaatst.</td>
 </tr>
 <tr>
 <td><code>YOTO_MAX_ZIP_MB</code></td>
 <td></td>
 <td><code>1900</code></td>
-<td>Largest Yoto ZIP; bigger books are split into parts. Telegram bots can upload at most 2000 MB.</td>
+<td>Grootste Yoto-ZIP; grotere boeken worden in delen gesplitst. Telegram-bots kunnen hooguit 2000 MB uploaden.</td>
 </tr>
 <tr>
 <td><code>YOTO_CLIENT_ID</code></td>
 <td></td>
 <td>–</td>
-<td>Client ID of your app on <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a>. Turns on <strong>Put on my Yoto</strong>; see <a href="#put-on-my-yoto">below</a>.</td>
+<td>Client-ID van je app op <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a>. Zet <strong>Op mijn Yoto zetten</strong> aan; zie <a href="#put-on-my-yoto">hieronder</a>.</td>
 </tr>
 <tr>
 <td><code>YOTO_CLIENT_SECRET</code></td>
 <td></td>
 <td>–</td>
-<td>Only if your Yoto app has a secret. Apps that use PKCE (the usual kind) don't.</td>
+<td>Alleen als je Yoto-app een secret heeft. Apps die PKCE gebruiken (de gebruikelijke soort) hebben dat niet.</td>
 </tr>
 <tr>
 <td><code>SPOTIFY_CLIENT_ID</code> / <code>SPOTIFY_CLIENT_SECRET</code></td>
 <td></td>
 <td>–</td>
-<td>An app from <a href="https://developer.spotify.com/dashboard">developer.spotify.com</a> (any name, no redirect URL needed) to use Spotify as a <a href="#metadata-sources">metadata source</a>. Only the app signs in; no Spotify account is linked.</td>
+<td>Een app van <a href="https://developer.spotify.com/dashboard">developer.spotify.com</a> (elke naam, geen redirect-URL nodig) om Spotify als <a href="#metadata-sources">metadatabron</a> te gebruiken. Alleen de app logt in; er wordt geen Spotify-account gekoppeld.</td>
 </tr>
 <tr>
 <td><code>TG_WEB_API_ID</code> / <code>TG_WEB_API_HASH</code></td>
 <td></td>
 <td><code>TG_API_ID</code> / <code>TG_API_HASH</code></td>
-<td>App id that members' browsers use to sign in to Telegram with their own account for <em>Put on my Yoto</em>. You can make a separate app for it on <a href="https://my.telegram.org">my.telegram.org</a>.</td>
+<td>App-id waarmee de browsers van leden met hun eigen account bij Telegram inloggen voor <em>Op mijn Yoto zetten</em>. Je kunt er een aparte app voor maken op <a href="https://my.telegram.org">my.telegram.org</a>.</td>
 </tr>
 <tr>
 <td><code>YOTO_UPLOAD_ORIGIN</code></td>
 <td></td>
-<td>Yoto's upload host</td>
-<td>Where browsers upload tracks; only change it if Yoto moves it (see <a href="#put-on-my-yoto">below</a>).</td>
+<td>uploadhost van Yoto</td>
+<td>Waar browsers tracks naartoe uploaden; wijzig dit alleen als Yoto hem verplaatst (zie <a href="#put-on-my-yoto">hieronder</a>).</td>
 </tr>
 <tr>
 <td><code>FORWARDED_ALLOW_IPS</code></td>
 <td></td>
 <td><code>127.0.0.1</code></td>
-<td>Proxy addresses whose <code>X-Forwarded-For</code> is trusted (for rate limiting by IP). Set to your proxy's address/subnet, never <code>*</code> if the app port is reachable.</td>
+<td>Proxyadressen waarvan <code>X-Forwarded-For</code> wordt vertrouwd (voor rate limiting per IP). Zet dit op het adres/subnet van je proxy, nooit op <code>*</code> als de poort van de app bereikbaar is.</td>
 </tr>
 <tr>
 <td><code>DATA_DIR</code></td>
 <td></td>
 <td><code>/data</code></td>
-<td>Where the database and media live (inside the container).</td>
+<td>Waar de database en media staan (in de container).</td>
 </tr>
 <tr>
 <td><code>DEV_MODE</code></td>
 <td></td>
 <td>–</td>
-<td><code>1</code> allows running without <code>SECRET_KEY</code>. <strong>Development only.</strong></td>
+<td><code>1</code> maakt draaien zonder <code>SECRET_KEY</code> mogelijk. <strong>Alleen voor ontwikkeling.</strong></td>
 </tr>
 </tbody>
 </table>
-<h2 id="metadata-sources">Metadata sources<a class="anchor" href="#metadata-sources" title="Permanent link">#</a></h2>
+<h2 id="metadata-sources">Metadatabronnen<a class="anchor" href="#metadata-sources" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Source</th>
-<th>Good for</th>
-<th>Notes</th>
+<th>Bron</th>
+<th>Goed voor</th>
+<th>Opmerkingen</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>storytel</code></td>
-<td>Audiobooks in many languages: narrator, series and part, description, publisher, ISBN, 640 px cover</td>
-<td>Public search endpoint, not an official API</td>
+<td>Luisterboeken in veel talen: verteller, serie en deel, beschrijving, uitgever, ISBN, cover van 640 px</td>
+<td>Openbaar zoekadres, geen officiële API</td>
 </tr>
 <tr>
 <td><code>bookbeat</code></td>
-<td>Same kind of data; a second opinion</td>
-<td>Public search endpoint, max. 10 searches a minute (the app waits)</td>
+<td>Dezelfde soort gegevens; een tweede mening</td>
+<td>Openbaar zoekadres, max. 10 zoekopdrachten per minuut (de app wacht)</td>
 </tr>
 <tr>
 <td><code>spotify</code></td>
-<td>Children's music and radio plays as albums (number of songs, year, 640 px cover) and audiobooks (author, narrator, description)</td>
-<td>Official Web API; needs <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> (skipped without them)</td>
+<td>Kindermuziek en hoorspelen als albums (aantal nummers, jaar, cover van 640 px) en luisterboeken (auteur, verteller, beschrijving)</td>
+<td>Officiële Web API; heeft <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> nodig (wordt zonder overgeslagen)</td>
 </tr>
 <tr>
 <td><code>apple</code></td>
-<td>Children's music albums (songs, with number of songs, genre and a 1000 px cover) and audiobooks from Apple's store in <code>METADATA_COUNTRY</code></td>
-<td>Official public iTunes Search API, no key; about 20 searches a minute (the app waits)</td>
+<td>Kindermuziekalbums (nummers, met aantal nummers, genre en een cover van 1000 px) en luisterboeken uit de Apple-winkel in <code>METADATA_COUNTRY</code></td>
+<td>Officiële openbare iTunes Search API, geen sleutel; ongeveer 20 zoekopdrachten per minuut (de app wacht)</td>
 </tr>
 <tr>
 <td><code>librivox</code></td>
-<td>Free public-domain recordings</td>
-<td>Official API</td>
+<td>Gratis opnames uit het publieke domein</td>
+<td>Officiële API</td>
 </tr>
 <tr>
 <td><code>openlibrary</code></td>
-<td>Books in general, mostly English</td>
-<td>Official API</td>
+<td>Boeken in het algemeen, vooral Engelstalig</td>
+<td>Officiële API</td>
 </tr>
 </tbody>
 </table>
-<p>The Storytel and BookBeat endpoints are what their own websites use. They can change without notice. When a source fails, the others still work and imports never stop. One search per book is done on import, plus whatever an admin searches for by hand.</p>
-<p>Every source, the ones above included, is a JSON file that describes where to search and where the details are in the answer. The app's own files are in <code>app/metadata_sources/</code>.</p>
+<p>De zoekadressen van Storytel en BookBeat zijn wat hun eigen websites gebruiken. Ze kunnen zonder aankondiging veranderen. Als een bron faalt, werken de andere nog en stoppen imports nooit. Bij het importeren wordt per boek één zoekopdracht gedaan, plus wat een beheerder met de hand zoekt.</p>
+<p>Elke bron, ook de bovenstaande, is een JSON-bestand dat beschrijft waar gezocht moet worden en waar de gegevens in het antwoord staan. De eigen bestanden van de app staan in <code>app/metadata_sources/</code>.</p>
 <h3 id="muziekweb">Muziekweb<a class="anchor" href="#muziekweb" title="Permanent link">#</a></h3>
-<p>Muziekweb, the music library of the Netherlands, has CDs of children's songs, stories and radio plays with their track lists. Albums are found through its open data (data.muziekweb.nl, licence ODC-By: the data comes from Muziekweb); the track list is read from the album's page. It is offered in <em>Find details</em> (cover, year, length) and <em>Get track titles</em>, but never fills a book's details by itself: a CD with the same title is often another recording. Track lists that only repeat the album's title are skipped.</p>
-<h3 id="fixing-a-source-that-changed">Fixing a source that changed<a class="anchor" href="#fixing-a-source-that-changed" title="Permanent link">#</a></h3>
-<p>When a site changes its answers and a source stops finding things, you don't need a new version of the app: copy the source's file from <code>app/metadata_sources/</code> to <code>DATA_DIR/sources/</code> (same file name), fix it there and restart. A file in <code>DATA_DIR/sources/</code> always wins over the app's file with the same name; when it has a mistake, the app's own file is used and the mistake is logged. A pull request with the fix is welcome, so everyone gets it.</p>
-<h3 id="adding-your-own-sources">Adding your own sources<a class="anchor" href="#adding-your-own-sources" title="Permanent link">#</a></h3>
-<p>A library catalogue or a store that is only available in your country can be added the same way: describe it in a JSON file <code>DATA_DIR/sources/&lt;name&gt;.json</code> and add <code>&lt;name&gt;</code> to <code>METADATA_SOURCES</code> (or switch it on under <em>Admin → Metadata sources</em>). The files are read on start; a file with a mistake is skipped and logged. Example (a made-up catalogue):</p>
+<p>Muziekweb, de muziekbibliotheek van Nederland, heeft cd's met kinderliedjes, verhalen en hoorspelen met hun tracklijsten. Albums worden gevonden via de open data (data.muziekweb.nl, licentie ODC-By: de gegevens komen van Muziekweb); de tracklijst wordt gelezen van de pagina van het album. De bron wordt aangeboden bij <em>Gegevens zoeken</em> (cover, jaar, lengte) en <em>Tracktitels ophalen</em>, maar vult nooit zelf de gegevens van een boek in: een cd met dezelfde titel is vaak een andere opname. Tracklijsten die alleen de titel van het album herhalen worden overgeslagen.</p>
+<h3 id="fixing-a-source-that-changed">Een bron repareren die veranderd is<a class="anchor" href="#fixing-a-source-that-changed" title="Permanent link">#</a></h3>
+<p>Als een site zijn antwoorden wijzigt en een bron niets meer vindt, heb je geen nieuwe versie van de app nodig: kopieer het bestand van de bron uit <code>app/metadata_sources/</code> naar <code>DATA_DIR/sources/</code> (zelfde bestandsnaam), repareer het daar en herstart. Een bestand in <code>DATA_DIR/sources/</code> gaat altijd voor het bestand van de app met dezelfde naam; als het een fout bevat, wordt het eigen bestand van de app gebruikt en wordt de fout gelogd. Een pull request met de reparatie is welkom, zodat iedereen hem krijgt.</p>
+<h3 id="adding-your-own-sources">Je eigen bronnen toevoegen<a class="anchor" href="#adding-your-own-sources" title="Permanent link">#</a></h3>
+<p>Een bibliotheekcatalogus of een winkel die alleen in jouw land bestaat kun je op dezelfde manier toevoegen: beschrijf hem in een JSON-bestand <code>DATA_DIR/sources/&lt;name&gt;.json</code> en voeg <code>&lt;name&gt;</code> toe aan <code>METADATA_SOURCES</code> (of zet hem aan onder <em>Beheer → Metadatabronnen</em>). De bestanden worden bij het starten gelezen; een bestand met een fout wordt overgeslagen en gelogd. Voorbeeld (een verzonnen catalogus):</p>
 <pre><code class="language-json">{
  &quot;name&quot;: &quot;Example Library&quot;,
  &quot;interval&quot;: 2,
@@ -360,54 +360,54 @@
 }
 </code></pre>
 <ul>
-<li><strong><code>name</code></strong> is shown in <em>Find details</em>; <strong><code>interval</code></strong> is the least number of seconds between two requests; <strong><code>language</code></strong> is the language of its books when a result doesn't say; <strong><code>gives_ages</code></strong> makes it one of the sources <em>Complete missing details</em> asks for ages; <strong><code>themes_from_text</code></strong> also takes themes from words in the title and description (otherwise they come from the source's subjects and tags); <strong><code>requires</code></strong> lists settings (such as <code>BOOKBEAT_MARKET</code>) without which the source is skipped.</li>
-<li><strong><code>hosts</code></strong>: the only hosts the source may contact: <code>site</code> (searches, and the links shown to members), <code>api</code> (searches only) and <code>covers</code> (images). Everything goes over https.</li>
-<li><strong><code>search</code></strong>: one request, or a list of requests whose results are put together.</li>
-<li><code>url</code> and <code>params</code>. Parameters can use <code>{title}</code>, <code>{author}</code>, <code>{simple_title}</code> (the title without filler words), <code>{norm_title}</code> (lower case, no punctuation), <code>{author_slug}</code> (the first author as sites write names in addresses: <code>annie-m-g-schmidt</code>), <code>{country}</code> / <code>{COUNTRY}</code> (<code>METADATA_COUNTRY</code>) and <code>{setting:NAME}</code> (a setting from <code>.env</code>; secrets are refused). A parameter that ends up empty is left out. The path of <code>url</code> may use the same values except settings, for sites that list books per author (<code>https://shop.example.org/author/{author_slug}</code>); the request is skipped when one of them is empty. Values never go in the host name or the query of <code>url</code>: put query values in <code>params</code>.</li>
-<li><code>retry_params</code> are tried when nothing is found; requests with <code>"fallback": true</code> only after that; <code>"if": "author"</code> skips a request when there is no author.</li>
-<li><code>type</code> is <code>html</code> or <code>json</code>. <code>items</code> cuts the answer into results: a regular expression (its first group is one result) for HTML, a path such as <code>results</code> for JSON; <code>limit</code> is how many results are used. With several kinds of results in one answer, give <code>results</code>: a list of <code>{"items": …, "fields": …}</code>.</li>
-<li><strong><code>fields</code></strong> (at the top of the file): fields that every request of the source shares.</li>
-<li><strong><code>details</code></strong> (optional): for the best <code>max</code> results, the page at the result's <code>url</code> is read for more fields. With <code>"lazy": true</code> it is read only for a match that is about to be used (Storytel's tags work this way).</li>
-<li><strong><code>tracks</code></strong> (optional): how to list the tracks (episodes, chapters, songs) of an item a book was matched to, for <em>Get track titles</em> in the admin area. A list of entries; the first whose <code>link</code> pattern matches the book's link and that returns tracks is used. Each entry has <code>link</code> (a regular expression with a group named <code>id</code>), <code>url</code> and <code>params</code> (JSON; they may use <code>{id}</code>, <code>{country}</code> and <code>{COUNTRY}</code>), <code>items</code> (the path to the list), <code>fields</code> (<code>title</code>, and optionally <code>duration</code> in seconds, <code>date</code> and <code>number</code>), optionally <code>next</code> (the path to the address of the next page, on the source's own hosts) and <code>sort</code> (<code>date</code> or <code>number</code>). The titles are matched to the book's tracks on title and length, never on order:</li>
+<li><strong><code>name</code></strong> wordt getoond bij <em>Gegevens zoeken</em>; <strong><code>interval</code></strong> is het minimale aantal seconden tussen twee verzoeken; <strong><code>language</code></strong> is de taal van de boeken als een resultaat dat niet zegt; <strong><code>gives_ages</code></strong> maakt het een van de bronnen die <em>Complete missing details</em> om leeftijden vraagt; <strong><code>themes_from_text</code></strong> haalt ook thema's uit woorden in de titel en beschrijving (anders komen ze uit de onderwerpen en tags van de bron); <strong><code>requires</code></strong> noemt instellingen (zoals <code>BOOKBEAT_MARKET</code>) zonder welke de bron wordt overgeslagen.</li>
+<li><strong><code>hosts</code></strong>: de enige hosts die de bron mag benaderen: <code>site</code> (zoekopdrachten, en de links die leden zien), <code>api</code> (alleen zoekopdrachten) en <code>covers</code> (afbeeldingen). Alles gaat via https.</li>
+<li><strong><code>search</code></strong>: één verzoek, of een lijst van verzoeken waarvan de resultaten worden samengevoegd.</li>
+<li><code>url</code> en <code>params</code>. Parameters kunnen <code>{title}</code>, <code>{author}</code>, <code>{simple_title}</code> (de titel zonder vulwoorden), <code>{norm_title}</code> (kleine letters, geen leestekens), <code>{author_slug}</code> (de eerste auteur zoals sites namen in adressen schrijven: <code>annie-m-g-schmidt</code>), <code>{country}</code> / <code>{COUNTRY}</code> (<code>METADATA_COUNTRY</code>) en <code>{setting:NAME}</code> (een instelling uit <code>.env</code>; geheimen worden geweigerd) gebruiken. Een parameter die leeg uitvalt wordt weggelaten. Het pad van <code>url</code> mag dezelfde waarden gebruiken behalve instellingen, voor sites die boeken per auteur tonen (<code>https://shop.example.org/author/{author_slug}</code>); het verzoek wordt overgeslagen als een ervan leeg is. Waarden komen nooit in de hostnaam of de query van <code>url</code>: zet querywaarden in <code>params</code>.</li>
+<li><code>retry_params</code> worden geprobeerd als er niets is gevonden; verzoeken met <code>"fallback": true</code> pas daarna; <code>"if": "author"</code> slaat een verzoek over als er geen auteur is.</li>
+<li><code>type</code> is <code>html</code> of <code>json</code>. <code>items</code> knipt het antwoord in resultaten: een reguliere expressie (de eerste groep is één resultaat) voor HTML, een pad zoals <code>results</code> voor JSON; <code>limit</code> is hoeveel resultaten worden gebruikt. Met meerdere soorten resultaten in één antwoord geef je <code>results</code>: een lijst van <code>{"items": …, "fields": …}</code>.</li>
+<li><strong><code>fields</code></strong> (bovenaan het bestand): velden die alle verzoeken van de bron delen.</li>
+<li><strong><code>details</code></strong> (optioneel): voor de beste <code>max</code> resultaten wordt de pagina op de <code>url</code> van het resultaat gelezen voor meer velden. Met <code>"lazy": true</code> gebeurt dat alleen voor een match die op het punt staat gebruikt te worden (de tags van Storytel werken zo).</li>
+<li><strong><code>tracks</code></strong> (optioneel): hoe de tracks (afleveringen, hoofdstukken, nummers) worden opgesomd van een item waaraan een boek is gekoppeld, voor <em>Tracktitels ophalen</em> in het beheergedeelte. Een lijst met items; de eerste waarvan het <code>link</code>-patroon past bij de link van het boek en die tracks oplevert, wordt gebruikt. Elk item heeft <code>link</code> (een reguliere expressie met een groep genaamd <code>id</code>), <code>url</code> en <code>params</code> (JSON; ze mogen <code>{id}</code>, <code>{country}</code> en <code>{COUNTRY}</code> gebruiken), <code>items</code> (het pad naar de lijst), <code>fields</code> (<code>title</code>, en optioneel <code>duration</code> in seconden, <code>date</code> en <code>number</code>), optioneel <code>next</code> (het pad naar het adres van de volgende pagina, op de eigen hosts van de bron) en <code>sort</code> (<code>date</code> of <code>number</code>). De titels worden aan de tracks van het boek gekoppeld op titel en lengte, nooit op volgorde:</li>
 </ul>
 <p><code>json
   "tracks": [{"link": "podcasts\\.example\\.org/show/(?P&lt;id&gt;\\d+)", "url": "https://api.example.org/shows/{id}/episodes",
               "items": "episodes", "next": "next", "sort": "date",
               "fields": {"title": "name", "duration": {"path": "length_ms", "divide": 1000}, "date": "published"}}]</code>
-- <strong>Fields</strong>: <code>id</code>, <code>title</code>, <code>author</code>, <code>narrator</code>, <code>description</code>, <code>series</code>, <code>series_part</code>, <code>publisher</code>, <code>isbn</code>, <code>language</code> (a code, a language name or a MARC code), <code>year</code>, <code>cover_url</code>, <code>url</code>, <code>category</code>, <code>tracks</code>, <code>duration</code> (seconds), plus <code>age_groups</code> and <code>subjects</code> (lists: ages such as <code>2-4</code>, and subjects or tags that become themes, a category and an age). A field is
-  - a regular expression (HTML; the first group, or the whole match),
-  - a path (JSON): <code>name</code>, <code>authors[].name</code>, <code>people[role=author].name</code> (only list items whose <code>role</code> is, or contains, <code>author</code>),
-  - <code>{"after_label": "Age"}</code> (HTML): the lines of text after that label on the page, up to the next of the <code>labels</code>; a list of labels reads them all,
-  - or a list of these: the first that finds something is used.</p>
-<p>A field written as an object can also have: <code>pattern</code> (keep only what matches; its first group if it has one), <code>before</code> (cut at a character), <code>replace</code> (a list of <code>[pattern, replacement]</code>), <code>format</code> (<code>"https://example.org{}"</code>, or <code>"{first_name} {last_name}"</code> for an object), <code>join</code> (<code>true</code> for <code>", "</code>, or a separator), <code>limit</code> (the first few values), <code>single</code> (only when there is exactly one value), <code>largest</code> + <code>take</code> (the object with the largest value of a key, then one of its keys: the largest image), <code>divide</code> (milliseconds to seconds) and <code>json</code> (the text is a JSON list).
-- <strong><code>auth</code></strong> (optional) for APIs that need a key: <code>{"type": "client_credentials", "token_url": "https://…", "id_env": "EXAMPLE_ID", "secret_env": "EXAMPLE_SECRET"}</code>; the key and secret are read from those settings, never from the file.</p>
-<p>The files in <code>app/metadata_sources/</code> show every option in use, and ready-made files for some countries are in <code>examples/sources/</code>. Ages, themes and category are derived the same way for every source. Read a site's terms before you add it, and keep <code>interval</code> friendly.</p>
-<h2 id="yoto-icon-pack">Yoto icon pack<a class="anchor" href="#yoto-icon-pack" title="Permanent link">#</a></h2>
-<p>Track icons for the Yoto ZIPs come from Yoto's public icon library (about 500 pixel icons of animals, vehicles, the moon…). The server does not need a Yoto account: you download the pack once on any computer and copy it to the data directory.</p>
+- <strong>Velden</strong>: <code>id</code>, <code>title</code>, <code>author</code>, <code>narrator</code>, <code>description</code>, <code>series</code>, <code>series_part</code>, <code>publisher</code>, <code>isbn</code>, <code>language</code> (een code, een taalnaam of een MARC-code), <code>year</code>, <code>cover_url</code>, <code>url</code>, <code>category</code>, <code>tracks</code>, <code>duration</code> (seconden), plus <code>age_groups</code> en <code>subjects</code> (lijsten: leeftijden zoals <code>2-4</code>, en onderwerpen of tags die thema's, een categorie en een leeftijd worden). Een veld is
+  - een reguliere expressie (HTML; de eerste groep, of de hele match),
+  - een pad (JSON): <code>name</code>, <code>authors[].name</code>, <code>people[role=author].name</code> (alleen items in de lijst waarvan <code>role</code> gelijk is aan, of bevat, <code>author</code>),
+  - <code>{"after_label": "Age"}</code> (HTML): de tekstregels na dat label op de pagina, tot het volgende van de <code>labels</code>; een lijst van labels leest ze allemaal,
+  - of een lijst hiervan: de eerste die iets vindt wordt gebruikt.</p>
+<p>Een veld dat als object is geschreven kan ook hebben: <code>pattern</code> (alleen bewaren wat past; de eerste groep als die er is), <code>before</code> (afknippen bij een teken), <code>replace</code> (een lijst van <code>[pattern, replacement]</code>), <code>format</code> (<code>"https://example.org{}"</code>, of <code>"{first_name} {last_name}"</code> voor een object), <code>join</code> (<code>true</code> voor <code>", "</code>, of een scheidingsteken), <code>limit</code> (de eerste paar waarden), <code>single</code> (alleen als er precies één waarde is), <code>largest</code> + <code>take</code> (het object met de grootste waarde van een sleutel, dan een van zijn sleutels: de grootste afbeelding), <code>divide</code> (milliseconden naar seconden) en <code>json</code> (de tekst is een JSON-lijst).
+- <strong><code>auth</code></strong> (optioneel) voor API's die een sleutel nodig hebben: <code>{"type": "client_credentials", "token_url": "https://…", "id_env": "EXAMPLE_ID", "secret_env": "EXAMPLE_SECRET"}</code>; de sleutel en het secret worden uit die instellingen gelezen, nooit uit het bestand.</p>
+<p>De bestanden in <code>app/metadata_sources/</code> laten elke optie in gebruik zien, en kant-en-klare bestanden voor een aantal landen staan in <code>examples/sources/</code>. Leeftijden, thema's en categorie worden voor elke bron op dezelfde manier afgeleid. Lees de voorwaarden van een site voordat je hem toevoegt, en houd <code>interval</code> vriendelijk.</p>
+<h2 id="yoto-icon-pack">Yoto-iconenpakket<a class="anchor" href="#yoto-icon-pack" title="Permanent link">#</a></h2>
+<p>Trackiconen voor de Yoto-ZIP's komen uit de openbare iconenbibliotheek van Yoto (ongeveer 500 pixeliconen van dieren, voertuigen, de maan…). De server heeft geen Yoto-account nodig: je downloadt het pakket één keer op een willekeurige computer en kopieert het naar de datamap.</p>
 <pre><code class="language-bash"># any Yoto API access token, e.g. from a Yoto MYO tool you already use; it is not stored
 YOTO_TOKEN=… python tools/fetch_yoto_icons.py ./yoto-icons
 scp -r yoto-icons server:/opt/story-shelf/data/      # → DATA_DIR/yoto-icons/index.json + *.png
 </code></pre>
-<p>Without the pack, every track gets a pixel number. The icons are Yoto's; they are only used inside the ZIPs for your own Yoto cards.</p>
-<h2 id="put-on-my-yoto">Put on my Yoto<a class="anchor" href="#put-on-my-yoto" title="Permanent link">#</a></h2>
-<p>With <code>YOTO_CLIENT_ID</code> set, members can connect their <strong>own</strong> Yoto account (Settings → Yoto, or the button on a book page) and put a book on it with one tap, without a browser extension. <strong>The server never downloads or handles the audio</strong>, not even temporarily:</p>
+<p>Zonder het pakket krijgt elke track een pixelcijfer. De iconen zijn van Yoto; ze worden alleen gebruikt in de ZIP's voor je eigen Yoto-kaarten.</p>
+<h2 id="put-on-my-yoto">Op mijn Yoto zetten<a class="anchor" href="#put-on-my-yoto" title="Permanent link">#</a></h2>
+<p>Met <code>YOTO_CLIENT_ID</code> ingesteld kunnen leden hun <strong>eigen</strong> Yoto-account koppelen (Instellingen → Yoto, of de knop op een boekpagina) en er met één tik een boek op zetten, zonder browserextensie. <strong>De server downloadt of verwerkt de audio nooit</strong>, ook niet tijdelijk:</p>
 <ul>
-<li>The first time, the member signs in to Telegram <strong>in their browser, with their own account</strong> (phone number, code, and their two-step password if they have one). The browser talks to Telegram directly; the session is kept in that browser only (IndexedDB) and never reaches the server. <em>Sign out of Telegram on this device</em> ends it.</li>
-<li>On <strong>Put on my Yoto</strong>, the browser reads the book's Yoto ZIP from the channel in pieces (or the post itself when it is a ZIP or one audio file) and uploads every track straight to Yoto. The member has to be in the channel; when they are not, the page says so. RAR and 7z posts without a Yoto ZIP cannot be read in the browser.</li>
-<li>Members can also choose a Yoto ZIP or audio files saved on their device instead.</li>
+<li>De eerste keer logt het lid in bij Telegram <strong>in de eigen browser, met het eigen account</strong> (telefoonnummer, code, en het wachtwoord voor tweestapsverificatie als dat er is). De browser praat rechtstreeks met Telegram; de sessie wordt alleen in die browser bewaard (IndexedDB) en komt nooit op de server. <em>Uitloggen bij Telegram op dit apparaat</em> beëindigt hem.</li>
+<li>Bij <strong>Op mijn Yoto zetten</strong> leest de browser de Yoto-ZIP van het boek in stukken uit het kanaal (of het bericht zelf als dat een ZIP of één audiobestand is) en uploadt elke track rechtstreeks naar Yoto. Het lid moet lid zijn van het kanaal; is dat niet zo, dan zegt de pagina dat. RAR- en 7z-berichten zonder Yoto-ZIP kunnen niet in de browser worden gelezen.</li>
+<li>Leden kunnen in plaats daarvan ook een Yoto-ZIP of audiobestanden kiezen die op hun apparaat staan.</li>
 </ul>
-<p>The browser client is <a href="https://github.com/mtcute/mtcute">mtcute</a> (MIT), bundled in <code>app/static/vendor/</code> by <code>tools/tg-client/build.sh</code>; it loads only when someone taps the button. It only asks Yoto for the one-time upload addresses, then uploads the cover and an icon per track and creates the <em>Make Your Own</em> card. Books over 100 tracks become several cards. The member links the card to a blank Yoto card in the Yoto app. Progress shows on the book page and the member gets a notification when it is done.</p>
-<p>The page's Content-Security-Policy then allows the browser to connect to Yoto's upload address (<code>YOTO_UPLOAD_ORIGIN</code>, default <code>https://yoto-media-api-prod-uploads.s3.eu-west-2.amazonaws.com</code>) and to Telegram's web servers (<code>wss://*.web.telegram.org</code>), plus WebAssembly (<code>'wasm-unsafe-eval'</code>, for Telegram's encryption), and nothing else. Should Yoto ever move it, uploads fail with "Yoto gave an unexpected upload address" in the log; set <code>YOTO_UPLOAD_ORIGIN</code> to the new address.</p>
+<p>De browserclient is <a href="https://github.com/mtcute/mtcute">mtcute</a> (MIT), gebundeld in <code>app/static/vendor/</code> door <code>tools/tg-client/build.sh</code>; hij laadt alleen als iemand op de knop tikt. Hij vraagt Yoto alleen om de eenmalige uploadadressen, uploadt dan de cover en een icoon per track en maakt de <em>Make Your Own</em>-kaart aan. Boeken met meer dan 100 tracks worden meerdere kaarten. Het lid koppelt de kaart aan een lege Yoto-kaart in de Yoto-app. De voortgang staat op de boekpagina en het lid krijgt een melding als het klaar is.</p>
+<p>De Content-Security-Policy van de pagina staat de browser dan toe verbinding te maken met het uploadadres van Yoto (<code>YOTO_UPLOAD_ORIGIN</code>, standaard <code>https://yoto-media-api-prod-uploads.s3.eu-west-2.amazonaws.com</code>) en met de webservers van Telegram (<code>wss://*.web.telegram.org</code>), plus WebAssembly (<code>'wasm-unsafe-eval'</code>, voor de versleuteling van Telegram), en verder niets. Mocht Yoto het ooit verplaatsen, dan mislukken uploads met "Yoto gave an unexpected upload address" in de log; zet <code>YOTO_UPLOAD_ORIGIN</code> dan op het nieuwe adres.</p>
 <ol>
-<li>Sign in at <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a> and create an app (or use the one you have).</li>
-<li>Add <code>https://&lt;your SITE_URL&gt;/yoto/callback</code> as an <strong>Allowed Callback URL</strong>.</li>
-<li>Put its client ID in <code>.env</code> as <code>YOTO_CLIENT_ID</code> and restart.</li>
+<li>Log in op <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a> en maak een app aan (of gebruik de app die je al hebt).</li>
+<li>Voeg <code>https://&lt;your SITE_URL&gt;/yoto/callback</code> toe als <strong>Allowed Callback URL</strong>.</li>
+<li>Zet de client-ID in <code>.env</code> als <code>YOTO_CLIENT_ID</code> en herstart.</li>
 </ol>
-<p>Members sign in at Yoto itself (OAuth with PKCE); the library never sees their Yoto password. It asks for <code>user:content:manage offline_access</code> only, stores the tokens encrypted with a key derived from <code>SECRET_KEY</code> (changing <code>SECRET_KEY</code> means everyone connects again), and uses them only for that member's own cards; they never reach the browser. <em>Disconnect Yoto</em> deletes them. Each member can have three books on their way at a time; an upload the browser does not finish is given up after 6 hours.</p>
-<p>Track icons: the icon an editor or administrator chose for that track (tap an icon in a book's track list; a contributor can do this for the books they added: an icon from Yoto's library, or an image of their own), else a matching icon from Yoto's public library when the icon pack is installed (no upload needed), else the icon the website shows for that track, else a pixel number. Each custom icon is uploaded once per member.</p>
-<p><strong>One card with several books (My cards).</strong> Members can put several books on one card: a whole series (<em>Make one Yoto card of this series</em> on a series page), or a few short stories (<em>Add to a card with more books</em> on a book's page). Every book becomes one chapter holding its tracks, so the player's skip button goes to the next book. A member can also choose some tracks of a book (<em>Or choose tracks</em>), for example a few songs of an album: each chosen track becomes a chapter of its own, and only the chosen tracks are put on the member's Yoto. The card's description lists its books and chosen tracks. Nothing is uploaded twice (the card page asks the server just before uploading what is still missing, per track). Yoto does not say how long it keeps uploads that are on no card, so before a card is put on Yoto the server asks Yoto, at most once a day per track, whether the tracks it uses are still there; tracks that are gone are uploaded again first: the card reuses the tracks that <em>Put on my Yoto</em> left on the member's account. A book that is not on the member's Yoto yet is put there first when they put the card on Yoto, by their browser with their own Telegram account (without a card of the book itself); without browser Telegram they put it on Yoto from its own page first. Yoto allows 100 tracks per card. Changing the card (order, books, cover) and pressing <em>Update the card on my Yoto</em> changes the same card. Deleting a card asks whether to delete it from the member's Yoto account too (ticked by default); the uploaded tracks stay on their account, so a new card can use them again.</p>
-<p>When someone changes a track icon, the cards that members made with <em>Put on my Yoto</em> are sent to Yoto again with the new icons, a minute after the last change. Only the icons change; the audio stays on Yoto. This also overwrites changes a member made to that card in the Yoto app (title, order). Cards made with the Yoto ZIP and the MYO Magic extension cannot be reached: those members import the ZIP again (an administrator can rebuild it with <em>Make Yoto ZIP again</em>).</p>
-<h2 id="data-directory">Data directory<a class="anchor" href="#data-directory" title="Permanent link">#</a></h2>
+<p>Leden loggen in bij Yoto zelf (OAuth met PKCE); de bibliotheek ziet nooit hun Yoto-wachtwoord. Ze vraagt alleen om <code>user:content:manage offline_access</code>, slaat de tokens versleuteld op met een sleutel die is afgeleid van <code>SECRET_KEY</code> (<code>SECRET_KEY</code> wijzigen betekent dat iedereen opnieuw koppelt), en gebruikt ze alleen voor de eigen kaarten van dat lid; ze komen nooit in de browser. <em>Yoto ontkoppelen</em> verwijdert ze. Elk lid kan drie boeken tegelijk onderweg hebben; een upload die de browser niet afmaakt wordt na 6 uur opgegeven.</p>
+<p>Trackiconen: het icoon dat een redacteur of beheerder voor die track heeft gekozen (tik op een icoon in de tracklijst van een boek; een bijdrager kan dat doen voor de boeken die hij heeft toegevoegd: een icoon uit de bibliotheek van Yoto, of een eigen afbeelding), anders een passend icoon uit de openbare bibliotheek van Yoto als het iconenpakket is geïnstalleerd (geen upload nodig), anders het icoon dat de website voor die track toont, anders een pixelcijfer. Elk eigen icoon wordt één keer per lid geüpload.</p>
+<p><strong>Eén kaart met meerdere boeken (Mijn kaarten).</strong> Leden kunnen meerdere boeken op één kaart zetten: een hele serie (<em>Maak één Yoto-kaart van deze reeks</em> op een seriepagina), of een paar korte verhalen (<em>Aan een kaart met meer boeken toevoegen</em> op de pagina van een boek). Elk boek wordt één hoofdstuk met zijn tracks, zodat de skipknop van de speler naar het volgende boek gaat. Een lid kan ook een paar tracks van een boek kiezen (<em>Of kies tracks</em>), bijvoorbeeld een paar nummers van een album: elke gekozen track wordt een eigen hoofdstuk, en alleen de gekozen tracks komen op de Yoto van het lid. De beschrijving van de kaart noemt de boeken en gekozen tracks. Niets wordt twee keer geüpload (de kaartpagina vraagt de server vlak voor het uploaden wat er per track nog ontbreekt). Yoto zegt niet hoe lang het uploads bewaart die op geen enkele kaart staan, dus voordat een kaart op Yoto wordt gezet vraagt de server Yoto, hooguit één keer per dag per track, of de gebruikte tracks er nog zijn; verdwenen tracks worden eerst opnieuw geüpload: de kaart hergebruikt de tracks die <em>Op mijn Yoto zetten</em> op het account van het lid heeft achtergelaten. Een boek dat nog niet op de Yoto van het lid staat, wordt daar eerst op gezet als het lid de kaart op Yoto zet, door de eigen browser met het eigen Telegram-account (zonder een kaart van het boek zelf); zonder Telegram in de browser zet het lid het eerst vanaf de eigen pagina van het boek op Yoto. Yoto staat 100 tracks per kaart toe. De kaart wijzigen (volgorde, boeken, cover) en op <em>De kaart op mijn Yoto bijwerken</em> drukken wijzigt dezelfde kaart. Bij het verwijderen van een kaart wordt gevraagd of hij ook van het Yoto-account van het lid moet worden verwijderd (standaard aangevinkt); de geüploade tracks blijven op het account, zodat een nieuwe kaart ze weer kan gebruiken.</p>
+<p>Als iemand een trackicoon wijzigt, worden de kaarten die leden met <em>Op mijn Yoto zetten</em> hebben gemaakt opnieuw naar Yoto gestuurd met de nieuwe iconen, een minuut na de laatste wijziging. Alleen de iconen veranderen; de audio blijft op Yoto. Dit overschrijft ook wijzigingen die een lid in de Yoto-app aan die kaart heeft gedaan (titel, volgorde). Kaarten die met de Yoto-ZIP en de extensie MYO Magic zijn gemaakt, zijn niet te bereiken: die leden importeren de ZIP opnieuw (een beheerder kan hem opnieuw maken met <em>Yoto-ZIP opnieuw maken</em>).</p>
+<h2 id="data-directory">Datamap<a class="anchor" href="#data-directory" title="Permanent link">#</a></h2>
 <pre><code>data/
 ├── library.db            SQLite database (members, books, reviews, …)
 ├── library.db-wal/-shm   SQLite write-ahead log
@@ -418,7 +418,7 @@ scp -r yoto-icons server:/opt/story-shelf/data/      # → DATA_DIR/yoto-icons/i
 ├── yoto-local/           Yoto ZIPs of local test imports (not in the channel)
 └── tmp/                  Working folder while processing (emptied automatically)
 </code></pre>
-<p>Owned by uid/gid <code>10001</code>, mode <code>700</code>.</p></div></article></div>
+<p>Eigendom van uid/gid <code>10001</code>, modus <code>700</code>.</p></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · een besloten luisterboekenbibliotheek voor gezinnen</span>

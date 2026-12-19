@@ -38,292 +38,292 @@
     <ul><li><a href="../../docs/configuration.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/configuration.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/configuration.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/configuration.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/configuration.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/configuration.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/configuration.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/configuration.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/configuration.html" hreflang="ja" lang="ja" aria-current=true>日本語</a></li><li><a href="../../nl/docs/configuration.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/configuration.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/configuration.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/configuration.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/configuration.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="ドキュメント"><ul><li><a href="index.html">概要</a></li></ul><h4>メンバー向け</h4><ul><li><a href="help-start.html">はじめに</a></li><li><a href="help-yoto.html">本をYotoに入れる</a></li><li><a href="help-cards.html">1枚のカードに複数の本</a></li><li><a href="help-problems.html">うまくいかないとき</a></li></ul><h4>管理者向け</h4><ul><li><a href="admin-guide.html">管理者ガイド</a></li><li><a href="telegram.html">Telegramの設定</a></li><li><a href="configuration.html" aria-current=page>構成</a></li><li><a href="security.html">セキュリティ</a></li><li><a href="operations.html">運用</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="configuration">Configuration</h1><p class="note" lang="ja">このページはまだ翻訳されていないため、英語で表示しています。</p><nav class="toc" aria-label="このページの内容">
+<div class="wrap docs"><aside aria-label="ドキュメント"><ul><li><a href="index.html">概要</a></li></ul><h4>メンバー向け</h4><ul><li><a href="help-start.html">はじめに</a></li><li><a href="help-yoto.html">本をYotoに入れる</a></li><li><a href="help-cards.html">1枚のカードに複数の本</a></li><li><a href="help-problems.html">うまくいかないとき</a></li></ul><h4>管理者向け</h4><ul><li><a href="admin-guide.html">管理者ガイド</a></li><li><a href="telegram.html">Telegramの設定</a></li><li><a href="configuration.html" aria-current=page>構成</a></li><li><a href="security.html">セキュリティ</a></li><li><a href="operations.html">運用</a></li></ul></aside><article class="doc"><h1 id="configuration">設定</h1><nav class="toc" aria-label="このページの内容">
 <ul>
-<li><a href="#metadata-sources">Metadata sources</a><ul>
+<li><a href="#metadata-sources">メタデータソース</a><ul>
 <li><a href="#muziekweb">Muziekweb</a></li>
-<li><a href="#fixing-a-source-that-changed">Fixing a source that changed</a></li>
-<li><a href="#adding-your-own-sources">Adding your own sources</a></li>
+<li><a href="#fixing-a-source-that-changed">変わってしまったソースを直す</a></li>
+<li><a href="#adding-your-own-sources">独自のソースを追加する</a></li>
 </ul>
 </li>
-<li><a href="#yoto-icon-pack">Yoto icon pack</a></li>
-<li><a href="#put-on-my-yoto">Put on my Yoto</a></li>
-<li><a href="#data-directory">Data directory</a></li>
+<li><a href="#yoto-icon-pack">Yoto アイコンパック</a></li>
+<li><a href="#put-on-my-yoto">Yotoに入れる</a></li>
+<li><a href="#data-directory">データディレクトリ</a></li>
 </ul>
 </nav>
-<p>All settings are environment variables, normally in <code>.env</code> (see <code>.env.example</code>). Restart the container after changing them.</p>
+<p>すべての設定は環境変数で、通常は <code>.env</code> に書きます（<code>.env.example</code> を参照）。変更したらコンテナを再起動してください。</p>
 <table>
 <thead>
 <tr>
-<th>Variable</th>
-<th>Required</th>
-<th>Default</th>
-<th>Description</th>
+<th>変数</th>
+<th>必須</th>
+<th>既定値</th>
+<th>説明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>SITE_URL</code></td>
-<td>yes</td>
+<td>はい</td>
 <td>–</td>
-<td>Public URL incl. <code>https://</code>. Enables secure cookies and HSTS, and is used in notification links.</td>
+<td><code>https://</code> を含む公開 URL。セキュアな Cookie と HSTS を有効にし、通知内のリンクにも使われます。</td>
 </tr>
 <tr>
 <td><code>SECRET_KEY</code></td>
-<td>yes</td>
+<td>はい</td>
 <td>–</td>
-<td>≥ 32 random characters (<code>openssl rand -hex 32</code>). Signs session cookies. Changing it signs everyone out. The app refuses to start without it.</td>
+<td>32 文字以上のランダムな文字列（<code>openssl rand -hex 32</code>）。セッション Cookie に署名します。変更すると全員がサインアウトされます。これがないとアプリは起動しません。</td>
 </tr>
 <tr>
 <td><code>SETUP_TOKEN</code></td>
-<td>first run</td>
+<td>初回</td>
 <td>–</td>
-<td>One-time token for <code>/setup</code>. Remove after the first admin exists.</td>
+<td><code>/setup</code> 用の 1 回限りのトークン。最初の管理者ができたら削除します。</td>
 </tr>
 <tr>
 <td><code>SITE_NAME</code></td>
 <td></td>
 <td><code>Story Shelf</code></td>
-<td>Name shown everywhere and in the installed app.</td>
+<td>あらゆる場所とインストールしたアプリに表示される名前。</td>
 </tr>
 <tr>
 <td><code>SITE_TAGLINE</code></td>
 <td></td>
 <td>–</td>
-<td>Line under the name on the sign-in page.</td>
+<td>サインインページで名前の下に表示される 1 行。</td>
 </tr>
 <tr>
 <td><code>DEFAULT_UI_LANG</code></td>
 <td></td>
 <td><code>en</code></td>
-<td>Interface language for visitors who haven't chosen one and whose browser asks for none of the available languages (<code>en</code>, or any language in <code>app/locales</code>, see translating).</td>
+<td>まだ言語を選んでおらず、ブラウザーも利用可能な言語のいずれも要求しない訪問者向けの画面の言語（<code>en</code>、または <code>app/locales</code> にある任意の言語。翻訳 を参照）。</td>
 </tr>
 <tr>
 <td><code>DEFAULT_LANGUAGE</code></td>
 <td></td>
 <td><code>en</code></td>
-<td>Book language when a post doesn't specify one. New members also start with this language and English as their preferred book languages.</td>
+<td>投稿で指定されていないときの本の言語。新しいメンバーも、この言語と英語を好みの本の言語として始めます。</td>
 </tr>
 <tr>
 <td><code>TG_API_ID</code> / <code>TG_API_HASH</code></td>
-<td>for Telegram</td>
+<td>Telegram 用</td>
 <td>–</td>
-<td>From my.telegram.org.</td>
+<td>my.telegram.org から取得。</td>
 </tr>
 <tr>
 <td><code>TG_BOT_TOKEN</code></td>
-<td>for Telegram</td>
+<td>Telegram 用</td>
 <td>–</td>
-<td>From @BotFather.</td>
+<td>@BotFather から取得。</td>
 </tr>
 <tr>
 <td><code>TG_CHANNEL</code></td>
-<td>for Telegram</td>
+<td>Telegram 用</td>
 <td>–</td>
-<td><code>-100…</code> id (private) or <code>@name</code> (public). Several channels: separate them with commas; the first is the main channel (<a href="telegram.html#more-than-one-channel">details</a>).</td>
+<td><code>-100…</code> の id（非公開）または <code>@name</code>（公開）。複数のチャンネルはカンマで区切ります。最初のものがメインです（<a href="telegram.html#more-than-one-channel">詳細</a>）。</td>
 </tr>
 <tr>
 <td><code>TG_SOURCE_CHANNEL</code></td>
 <td></td>
 <td>–</td>
-<td>Read-only channel(s) whose books are copied into the first <code>TG_CHANNEL</code> (<a href="telegram.html#copy-books-from-a-read-only-channel">details</a>). The bot never posts there.</td>
+<td>本が最初の <code>TG_CHANNEL</code> にコピーされる、読み取り専用のチャンネル（<a href="telegram.html#copy-books-from-a-read-only-channel">詳細</a>）。ボットはそこに投稿しません。</td>
 </tr>
 <tr>
 <td><code>TG_CHANNEL_INVITE</code></td>
 <td></td>
 <td>–</td>
-<td>Invite link shown on book pages and in Settings. With several channels: one per channel, comma-separated, in the same order as <code>TG_CHANNEL</code>.</td>
+<td>本のページと設定に表示される招待リンク。チャンネルが複数ある場合は、チャンネルごとに 1 つずつ、<code>TG_CHANNEL</code> と同じ順にカンマ区切りで指定します。</td>
 </tr>
 <tr>
 <td><code>TG_ADMIN_CHAT</code></td>
 <td></td>
 <td>–</td>
-<td>Your Telegram user id for notifications.</td>
+<td>通知を受け取るあなたの Telegram ユーザー id。</td>
 </tr>
 <tr>
 <td><code>AUDIOBOOK_DL</code></td>
 <td></td>
 <td><code>/opt/audiobook-dl/bin/audiobook-dl</code></td>
-<td>The audiobook-dl program for <em>Import from a link</em> (installed in the Docker image). Empty: the feature is off.</td>
+<td><em>Import from a link</em> 用の audiobook-dl プログラム（Docker イメージにインストール済み）。空にすると機能はオフ。</td>
 </tr>
 <tr>
 <td><code>IMPORT_TIMEOUT_MIN</code></td>
 <td></td>
 <td><code>180</code></td>
-<td>An import's download is stopped after this many minutes.</td>
+<td>インポートのダウンロードはこの分数で停止します。</td>
 </tr>
 <tr>
 <td><code>SPOTDL</code></td>
 <td></td>
 <td><code>/opt/spotdl/bin/spotdl</code></td>
-<td>spotDL, for Spotify links in <em>Import from a link</em> (installed in the Docker image). Each member imports with the keys of their own Spotify app (saved under <em>Logins</em>); administrators may use <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> instead.</td>
+<td><em>Import from a link</em> で Spotify のリンクを扱うための spotDL（Docker イメージにインストール済み）。各メンバーは自分の Spotify アプリのキー（<em>Logins</em> に保存）でインポートします。管理者は代わりに <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> を使えます。</td>
 </tr>
 <tr>
 <td><code>SPOTDL_COOKIES</code></td>
 <td></td>
 <td><code>&lt;DATA_DIR&gt;/spotdl-cookies.txt</code></td>
-<td>Optional YouTube cookies file (Netscape format) for songs YouTube only gives to a signed-in visitor. Used when the file exists, for administrators only (other members can save their own under <em>Logins</em>).</td>
+<td>YouTube がサインインした訪問者にしか渡さない曲のための、任意の YouTube Cookie ファイル（Netscape 形式）。ファイルがあれば管理者に限り使われます（ほかのメンバーは <em>Logins</em> に自分のものを保存できます）。</td>
 </tr>
 <tr>
 <td><code>SPOTDL_TIMEOUT_MIN</code></td>
 <td></td>
 <td><code>10</code></td>
-<td>A song's download is stopped after this many minutes (and tried once more).</td>
+<td>曲のダウンロードはこの分数で停止します（そしてもう一度試します）。</td>
 </tr>
 <tr>
 <td><code>MAX_FILE_MB</code></td>
 <td></td>
 <td><code>2000</code></td>
-<td>Files larger than this are not downloaded (marked failed).</td>
+<td>これより大きいファイルはダウンロードされません（失敗として記録）。</td>
 </tr>
 <tr>
 <td><code>MAX_EXTRACT_MB</code></td>
 <td></td>
 <td><code>6000</code></td>
-<td>Archives that would unpack to more are refused (zip-bomb protection).</td>
+<td>展開後これを超えるアーカイブは拒否されます（zip 爆弾対策）。</td>
 </tr>
 <tr>
 <td><code>MAX_EXTRACT_FILES</code></td>
 <td></td>
 <td><code>3000</code></td>
-<td>Archives with more entries are refused.</td>
+<td>これより多くのエントリーを含むアーカイブは拒否されます。</td>
 </tr>
 <tr>
 <td><code>METADATA_SOURCES</code></td>
 <td></td>
 <td><code>storytel,bookbeat,spotify,apple,muziekweb,librivox,openlibrary</code></td>
-<td>Where book details are looked up, in order of preference. Leave empty to switch online lookups off. Admins can also switch sources on and off and change their order under <em>Admin → Metadata sources</em>; that choice then wins over this setting until <em>Use the server setting</em> is pressed. See below.</td>
+<td>本の情報を探す場所（優先順）。空にするとオンライン検索をオフにします。管理者は <em>管理 → Metadata sources</em> でソースのオン・オフや順番も変更でき、その選択は <em>Use the server setting</em> が押されるまでこの設定より優先されます。下記を参照。</td>
 </tr>
 <tr>
 <td><code>METADATA_COUNTRY</code></td>
 <td></td>
 <td><code>us</code></td>
-<td>Two-letter country code whose stores are searched (Storytel, Spotify, Apple).</td>
+<td>ストアを検索する国の 2 文字のコード（Storytel、Spotify、Apple）。</td>
 </tr>
 <tr>
 <td><code>BOOKBEAT_MARKET</code></td>
 <td></td>
 <td>–</td>
-<td>BookBeat's name for its market in your country, such as <code>germany</code> or <code>sweden</code>. Without it BookBeat is skipped.</td>
+<td>BookBeat があなたの国の市場に付けている名前（<code>germany</code>、<code>sweden</code> など）。ないと BookBeat はスキップされます。</td>
 </tr>
 <tr>
 <td><code>PREVIEW_SECONDS</code></td>
 <td></td>
 <td><code>30</code></td>
-<td>Length of the preview clip.</td>
+<td>プレビューの長さ。</td>
 </tr>
 <tr>
 <td><code>YOTO_ZIPS</code></td>
 <td></td>
 <td><code>1</code></td>
-<td><code>0</code> stops the bot from posting <a href="telegram.html#yoto-zips">Yoto ZIPs</a>.</td>
+<td><code>0</code> にするとボットは <a href="telegram.html#yoto-zips">Yoto ZIP</a> を投稿しません。</td>
 </tr>
 <tr>
 <td><code>YOTO_MAX_ZIP_MB</code></td>
 <td></td>
 <td><code>1900</code></td>
-<td>Largest Yoto ZIP; bigger books are split into parts. Telegram bots can upload at most 2000 MB.</td>
+<td>Yoto ZIP の最大サイズ。これより大きい本はパートに分割されます。Telegram のボットがアップロードできるのは最大 2000 MB です。</td>
 </tr>
 <tr>
 <td><code>YOTO_CLIENT_ID</code></td>
 <td></td>
 <td>–</td>
-<td>Client ID of your app on <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a>. Turns on <strong>Put on my Yoto</strong>; see <a href="#put-on-my-yoto">below</a>.</td>
+<td><a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a> にあるあなたのアプリのクライアント ID。<strong>Yotoに入れる</strong> を有効にします。<a href="#put-on-my-yoto">下記</a> を参照。</td>
 </tr>
 <tr>
 <td><code>YOTO_CLIENT_SECRET</code></td>
 <td></td>
 <td>–</td>
-<td>Only if your Yoto app has a secret. Apps that use PKCE (the usual kind) don't.</td>
+<td>Yoto アプリにシークレットがある場合のみ。PKCE を使うアプリ（一般的な種類）にはありません。</td>
 </tr>
 <tr>
 <td><code>SPOTIFY_CLIENT_ID</code> / <code>SPOTIFY_CLIENT_SECRET</code></td>
 <td></td>
 <td>–</td>
-<td>An app from <a href="https://developer.spotify.com/dashboard">developer.spotify.com</a> (any name, no redirect URL needed) to use Spotify as a <a href="#metadata-sources">metadata source</a>. Only the app signs in; no Spotify account is linked.</td>
+<td>Spotify を <a href="#metadata-sources">メタデータソース</a> として使うための <a href="https://developer.spotify.com/dashboard">developer.spotify.com</a> のアプリ（名前は自由、リダイレクト URL 不要）。サインインするのはアプリだけで、Spotify アカウントは連携されません。</td>
 </tr>
 <tr>
 <td><code>TG_WEB_API_ID</code> / <code>TG_WEB_API_HASH</code></td>
 <td></td>
 <td><code>TG_API_ID</code> / <code>TG_API_HASH</code></td>
-<td>App id that members' browsers use to sign in to Telegram with their own account for <em>Put on my Yoto</em>. You can make a separate app for it on <a href="https://my.telegram.org">my.telegram.org</a>.</td>
+<td><em>Yotoに入れる</em> のために、メンバーのブラウザーが本人のアカウントで Telegram にサインインするときに使うアプリ id。<a href="https://my.telegram.org">my.telegram.org</a> で専用のアプリを作ることもできます。</td>
 </tr>
 <tr>
 <td><code>YOTO_UPLOAD_ORIGIN</code></td>
 <td></td>
-<td>Yoto's upload host</td>
-<td>Where browsers upload tracks; only change it if Yoto moves it (see <a href="#put-on-my-yoto">below</a>).</td>
+<td>Yoto のアップロード先ホスト</td>
+<td>ブラウザーがトラックをアップロードする先。Yoto が移転した場合にのみ変更します（<a href="#put-on-my-yoto">下記</a> を参照）。</td>
 </tr>
 <tr>
 <td><code>FORWARDED_ALLOW_IPS</code></td>
 <td></td>
 <td><code>127.0.0.1</code></td>
-<td>Proxy addresses whose <code>X-Forwarded-For</code> is trusted (for rate limiting by IP). Set to your proxy's address/subnet, never <code>*</code> if the app port is reachable.</td>
+<td><code>X-Forwarded-For</code> を信頼するプロキシのアドレス（IP ごとのレート制限用）。プロキシのアドレス/サブネットを指定し、アプリのポートに到達できる場合は決して <code>*</code> にしないでください。</td>
 </tr>
 <tr>
 <td><code>DATA_DIR</code></td>
 <td></td>
 <td><code>/data</code></td>
-<td>Where the database and media live (inside the container).</td>
+<td>データベースとメディアの置き場所（コンテナ内）。</td>
 </tr>
 <tr>
 <td><code>DEV_MODE</code></td>
 <td></td>
 <td>–</td>
-<td><code>1</code> allows running without <code>SECRET_KEY</code>. <strong>Development only.</strong></td>
+<td><code>1</code> にすると <code>SECRET_KEY</code> なしで動かせます。<strong>開発専用。</strong></td>
 </tr>
 </tbody>
 </table>
-<h2 id="metadata-sources">Metadata sources<a class="anchor" href="#metadata-sources" title="Permanent link">#</a></h2>
+<h2 id="metadata-sources">メタデータソース<a class="anchor" href="#metadata-sources" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Source</th>
-<th>Good for</th>
-<th>Notes</th>
+<th>ソース</th>
+<th>得意なもの</th>
+<th>備考</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>storytel</code></td>
-<td>Audiobooks in many languages: narrator, series and part, description, publisher, ISBN, 640 px cover</td>
-<td>Public search endpoint, not an official API</td>
+<td>多くの言語のオーディオブック：ナレーター、シリーズと巻、説明、出版社、ISBN、640 px のカバー</td>
+<td>公開されている検索エンドポイント。公式 API ではありません</td>
 </tr>
 <tr>
 <td><code>bookbeat</code></td>
-<td>Same kind of data; a second opinion</td>
-<td>Public search endpoint, max. 10 searches a minute (the app waits)</td>
+<td>同じ種類のデータ。セカンドオピニオン</td>
+<td>公開されている検索エンドポイント。1 分あたり最大 10 回の検索（アプリが待機）</td>
 </tr>
 <tr>
 <td><code>spotify</code></td>
-<td>Children's music and radio plays as albums (number of songs, year, 640 px cover) and audiobooks (author, narrator, description)</td>
-<td>Official Web API; needs <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> (skipped without them)</td>
+<td>アルバムとしての子ども向け音楽・オーディオドラマ（曲数、年、640 px のカバー）とオーディオブック（著者、ナレーター、説明）</td>
+<td>公式 Web API。<code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> が必要（ないとスキップ）</td>
 </tr>
 <tr>
 <td><code>apple</code></td>
-<td>Children's music albums (songs, with number of songs, genre and a 1000 px cover) and audiobooks from Apple's store in <code>METADATA_COUNTRY</code></td>
-<td>Official public iTunes Search API, no key; about 20 searches a minute (the app waits)</td>
+<td>子ども向け音楽アルバム（曲、曲数、ジャンル、1000 px のカバー）と <code>METADATA_COUNTRY</code> の Apple ストアのオーディオブック</td>
+<td>公式の公開 iTunes Search API、キー不要。1 分あたり約 20 回の検索（アプリが待機）</td>
 </tr>
 <tr>
 <td><code>librivox</code></td>
-<td>Free public-domain recordings</td>
-<td>Official API</td>
+<td>無料のパブリックドメイン録音</td>
+<td>公式 API</td>
 </tr>
 <tr>
 <td><code>openlibrary</code></td>
-<td>Books in general, mostly English</td>
-<td>Official API</td>
+<td>本全般、主に英語</td>
+<td>公式 API</td>
 </tr>
 </tbody>
 </table>
-<p>The Storytel and BookBeat endpoints are what their own websites use. They can change without notice. When a source fails, the others still work and imports never stop. One search per book is done on import, plus whatever an admin searches for by hand.</p>
-<p>Every source, the ones above included, is a JSON file that describes where to search and where the details are in the answer. The app's own files are in <code>app/metadata_sources/</code>.</p>
+<p>Storytel と BookBeat のエンドポイントは、それぞれの公式サイト自身が使っているものです。予告なく変わることがあります。あるソースが失敗しても、ほかのソースは動き続け、インポートが止まることはありません。インポート時には本ごとに 1 回の検索が行われ、それに加えて管理者が手動で検索したぶんがあります。</p>
+<p>上記のものも含め、各ソースは、どこを検索し、答えのどこに情報があるかを記述した JSON ファイルです。アプリ自身のファイルは <code>app/metadata_sources/</code> にあります。</p>
 <h3 id="muziekweb">Muziekweb<a class="anchor" href="#muziekweb" title="Permanent link">#</a></h3>
-<p>Muziekweb, the music library of the Netherlands, has CDs of children's songs, stories and radio plays with their track lists. Albums are found through its open data (data.muziekweb.nl, licence ODC-By: the data comes from Muziekweb); the track list is read from the album's page. It is offered in <em>Find details</em> (cover, year, length) and <em>Get track titles</em>, but never fills a book's details by itself: a CD with the same title is often another recording. Track lists that only repeat the album's title are skipped.</p>
-<h3 id="fixing-a-source-that-changed">Fixing a source that changed<a class="anchor" href="#fixing-a-source-that-changed" title="Permanent link">#</a></h3>
-<p>When a site changes its answers and a source stops finding things, you don't need a new version of the app: copy the source's file from <code>app/metadata_sources/</code> to <code>DATA_DIR/sources/</code> (same file name), fix it there and restart. A file in <code>DATA_DIR/sources/</code> always wins over the app's file with the same name; when it has a mistake, the app's own file is used and the mistake is logged. A pull request with the fix is welcome, so everyone gets it.</p>
-<h3 id="adding-your-own-sources">Adding your own sources<a class="anchor" href="#adding-your-own-sources" title="Permanent link">#</a></h3>
-<p>A library catalogue or a store that is only available in your country can be added the same way: describe it in a JSON file <code>DATA_DIR/sources/&lt;name&gt;.json</code> and add <code>&lt;name&gt;</code> to <code>METADATA_SOURCES</code> (or switch it on under <em>Admin → Metadata sources</em>). The files are read on start; a file with a mistake is skipped and logged. Example (a made-up catalogue):</p>
+<p>オランダの音楽図書館 Muziekweb には、子どもの歌、お話、オーディオドラマの CD がトラックリスト付きで揃っています。アルバムはオープンデータ（data.muziekweb.nl、ライセンス ODC-By：データは Muziekweb 提供）から見つけ、トラックリストはアルバムのページから読み取ります。<em>情報を探す</em>（カバー、年、長さ）と <em>Get track titles</em> で提示されますが、本の情報を自動で埋めることはありません。同じタイトルの CD でも別の録音であることが多いためです。アルバムのタイトルを繰り返すだけのトラックリストはスキップされます。</p>
+<h3 id="fixing-a-source-that-changed">変わってしまったソースを直す<a class="anchor" href="#fixing-a-source-that-changed" title="Permanent link">#</a></h3>
+<p>サイトが答えの形式を変えてソースが何も見つけられなくなっても、アプリの新しいバージョンは必要ありません。ソースのファイルを <code>app/metadata_sources/</code> から <code>DATA_DIR/sources/</code> に（同じファイル名で）コピーし、そこで修正して再起動します。<code>DATA_DIR/sources/</code> のファイルは、同じ名前のアプリのファイルより常に優先されます。誤りがある場合はアプリ自身のファイルが使われ、誤りはログに記録されます。修正を含むプルリクエストは歓迎です。そうすれば全員が恩恵を受けられます。</p>
+<h3 id="adding-your-own-sources">独自のソースを追加する<a class="anchor" href="#adding-your-own-sources" title="Permanent link">#</a></h3>
+<p>自国にしかない図書館の目録やストアも同じ方法で追加できます。JSON ファイル <code>DATA_DIR/sources/&lt;name&gt;.json</code> に記述し、<code>&lt;name&gt;</code> を <code>METADATA_SOURCES</code> に加えます（または <em>管理 → Metadata sources</em> でオンにします）。ファイルは起動時に読み込まれ、誤りのあるファイルはスキップされてログに記録されます。例（架空の目録）：</p>
 <pre><code class="language-json">{
  &quot;name&quot;: &quot;Example Library&quot;,
  &quot;interval&quot;: 2,
@@ -360,54 +360,54 @@
 }
 </code></pre>
 <ul>
-<li><strong><code>name</code></strong> is shown in <em>Find details</em>; <strong><code>interval</code></strong> is the least number of seconds between two requests; <strong><code>language</code></strong> is the language of its books when a result doesn't say; <strong><code>gives_ages</code></strong> makes it one of the sources <em>Complete missing details</em> asks for ages; <strong><code>themes_from_text</code></strong> also takes themes from words in the title and description (otherwise they come from the source's subjects and tags); <strong><code>requires</code></strong> lists settings (such as <code>BOOKBEAT_MARKET</code>) without which the source is skipped.</li>
-<li><strong><code>hosts</code></strong>: the only hosts the source may contact: <code>site</code> (searches, and the links shown to members), <code>api</code> (searches only) and <code>covers</code> (images). Everything goes over https.</li>
-<li><strong><code>search</code></strong>: one request, or a list of requests whose results are put together.</li>
-<li><code>url</code> and <code>params</code>. Parameters can use <code>{title}</code>, <code>{author}</code>, <code>{simple_title}</code> (the title without filler words), <code>{norm_title}</code> (lower case, no punctuation), <code>{author_slug}</code> (the first author as sites write names in addresses: <code>annie-m-g-schmidt</code>), <code>{country}</code> / <code>{COUNTRY}</code> (<code>METADATA_COUNTRY</code>) and <code>{setting:NAME}</code> (a setting from <code>.env</code>; secrets are refused). A parameter that ends up empty is left out. The path of <code>url</code> may use the same values except settings, for sites that list books per author (<code>https://shop.example.org/author/{author_slug}</code>); the request is skipped when one of them is empty. Values never go in the host name or the query of <code>url</code>: put query values in <code>params</code>.</li>
-<li><code>retry_params</code> are tried when nothing is found; requests with <code>"fallback": true</code> only after that; <code>"if": "author"</code> skips a request when there is no author.</li>
-<li><code>type</code> is <code>html</code> or <code>json</code>. <code>items</code> cuts the answer into results: a regular expression (its first group is one result) for HTML, a path such as <code>results</code> for JSON; <code>limit</code> is how many results are used. With several kinds of results in one answer, give <code>results</code>: a list of <code>{"items": …, "fields": …}</code>.</li>
-<li><strong><code>fields</code></strong> (at the top of the file): fields that every request of the source shares.</li>
-<li><strong><code>details</code></strong> (optional): for the best <code>max</code> results, the page at the result's <code>url</code> is read for more fields. With <code>"lazy": true</code> it is read only for a match that is about to be used (Storytel's tags work this way).</li>
-<li><strong><code>tracks</code></strong> (optional): how to list the tracks (episodes, chapters, songs) of an item a book was matched to, for <em>Get track titles</em> in the admin area. A list of entries; the first whose <code>link</code> pattern matches the book's link and that returns tracks is used. Each entry has <code>link</code> (a regular expression with a group named <code>id</code>), <code>url</code> and <code>params</code> (JSON; they may use <code>{id}</code>, <code>{country}</code> and <code>{COUNTRY}</code>), <code>items</code> (the path to the list), <code>fields</code> (<code>title</code>, and optionally <code>duration</code> in seconds, <code>date</code> and <code>number</code>), optionally <code>next</code> (the path to the address of the next page, on the source's own hosts) and <code>sort</code> (<code>date</code> or <code>number</code>). The titles are matched to the book's tracks on title and length, never on order:</li>
+<li><strong><code>name</code></strong> は <em>情報を探す</em> に表示されます。<strong><code>interval</code></strong> は 2 つのリクエストの間の最小秒数です。<strong><code>language</code></strong> は結果に言語がないときのその本の言語です。<strong><code>gives_ages</code></strong> を指定すると、<em>Complete missing details</em> が年齢を問い合わせるソースの 1 つになります。<strong><code>themes_from_text</code></strong> はタイトルと説明の単語からもテーマを取ります（指定しない場合はソースの主題とタグから取ります）。<strong><code>requires</code></strong> には、それがないとソースがスキップされる設定（<code>BOOKBEAT_MARKET</code> など）を並べます。</li>
+<li><strong><code>hosts</code></strong>：ソースが接続してよい唯一のホスト。<code>site</code>（検索と、メンバーに表示するリンク）、<code>api</code>（検索のみ）、<code>covers</code>（画像）。すべて https を通ります。</li>
+<li><strong><code>search</code></strong>：1 つのリクエスト、または結果をまとめる複数リクエストのリスト。</li>
+<li><code>url</code> と <code>params</code>。パラメーターには <code>{title}</code>、<code>{author}</code>、<code>{simple_title}</code>（つなぎの語を除いたタイトル）、<code>{norm_title}</code>（小文字、句読点なし）、<code>{author_slug}</code>（サイトがアドレスに名前を書くときの形での最初の著者：<code>annie-m-g-schmidt</code>）、<code>{country}</code> / <code>{COUNTRY}</code>（<code>METADATA_COUNTRY</code>）、<code>{setting:NAME}</code>（<code>.env</code> の設定。シークレットは拒否されます）を使えます。空になったパラメーターは省かれます。著者ごとに本を並べるサイト向けに、<code>url</code> のパスでも設定以外の同じ値を使えます（<code>https://shop.example.org/author/{author_slug}</code>）。そのいずれかが空ならリクエストはスキップされます。値がホスト名や <code>url</code> のクエリに入ることはありません。クエリの値は <code>params</code> に書きます。</li>
+<li><code>retry_params</code> は何も見つからなかったときに試されます。<code>"fallback": true</code> のリクエストはその後でのみ試されます。<code>"if": "author"</code> は著者がいないときにリクエストをスキップします。</li>
+<li><code>type</code> は <code>html</code> か <code>json</code> です。<code>items</code> は答えを結果に切り分けます。HTML なら正規表現（その最初のグループが 1 つの結果）、JSON なら <code>results</code> のようなパスです。<code>limit</code> は使う結果の数です。1 つの答えに複数の種類の結果がある場合は <code>results</code> に <code>{"items": …, "fields": …}</code> のリストを指定します。</li>
+<li><strong><code>fields</code></strong>（ファイルの先頭）：ソースのすべてのリクエストで共通のフィールド。</li>
+<li><strong><code>details</code></strong>（任意）：上位 <code>max</code> 件の結果について、結果の <code>url</code> のページを読み込んでさらにフィールドを得ます。<code>"lazy": true</code> にすると、使われる直前の一致についてのみ読み込みます（Storytel のタグはこの方式です）。</li>
+<li><strong><code>tracks</code></strong>（任意）：本が一致したアイテムのトラック（エピソード、チャプター、曲）を一覧にする方法。管理画面の <em>Get track titles</em> で使います。エントリーのリストで、<code>link</code> のパターンが本のリンクに一致し、トラックを返す最初のエントリーが使われます。各エントリーには <code>link</code>（<code>id</code> という名前のグループを持つ正規表現）、<code>url</code> と <code>params</code>（JSON。<code>{id}</code>、<code>{country}</code>、<code>{COUNTRY}</code> を使えます）、<code>items</code>（リストへのパス）、<code>fields</code>（<code>title</code>、任意で秒単位の <code>duration</code>、<code>date</code>、<code>number</code>）があり、任意で <code>next</code>（ソース自身のホスト上の次ページのアドレスへのパス）と <code>sort</code>（<code>date</code> または <code>number</code>）があります。タイトルは本のトラックにタイトルと長さで対応付けられ、順番で対応付けられることはありません：</li>
 </ul>
 <p><code>json
   "tracks": [{"link": "podcasts\\.example\\.org/show/(?P&lt;id&gt;\\d+)", "url": "https://api.example.org/shows/{id}/episodes",
               "items": "episodes", "next": "next", "sort": "date",
               "fields": {"title": "name", "duration": {"path": "length_ms", "divide": 1000}, "date": "published"}}]</code>
-- <strong>Fields</strong>: <code>id</code>, <code>title</code>, <code>author</code>, <code>narrator</code>, <code>description</code>, <code>series</code>, <code>series_part</code>, <code>publisher</code>, <code>isbn</code>, <code>language</code> (a code, a language name or a MARC code), <code>year</code>, <code>cover_url</code>, <code>url</code>, <code>category</code>, <code>tracks</code>, <code>duration</code> (seconds), plus <code>age_groups</code> and <code>subjects</code> (lists: ages such as <code>2-4</code>, and subjects or tags that become themes, a category and an age). A field is
-  - a regular expression (HTML; the first group, or the whole match),
-  - a path (JSON): <code>name</code>, <code>authors[].name</code>, <code>people[role=author].name</code> (only list items whose <code>role</code> is, or contains, <code>author</code>),
-  - <code>{"after_label": "Age"}</code> (HTML): the lines of text after that label on the page, up to the next of the <code>labels</code>; a list of labels reads them all,
-  - or a list of these: the first that finds something is used.</p>
-<p>A field written as an object can also have: <code>pattern</code> (keep only what matches; its first group if it has one), <code>before</code> (cut at a character), <code>replace</code> (a list of <code>[pattern, replacement]</code>), <code>format</code> (<code>"https://example.org{}"</code>, or <code>"{first_name} {last_name}"</code> for an object), <code>join</code> (<code>true</code> for <code>", "</code>, or a separator), <code>limit</code> (the first few values), <code>single</code> (only when there is exactly one value), <code>largest</code> + <code>take</code> (the object with the largest value of a key, then one of its keys: the largest image), <code>divide</code> (milliseconds to seconds) and <code>json</code> (the text is a JSON list).
-- <strong><code>auth</code></strong> (optional) for APIs that need a key: <code>{"type": "client_credentials", "token_url": "https://…", "id_env": "EXAMPLE_ID", "secret_env": "EXAMPLE_SECRET"}</code>; the key and secret are read from those settings, never from the file.</p>
-<p>The files in <code>app/metadata_sources/</code> show every option in use, and ready-made files for some countries are in <code>examples/sources/</code>. Ages, themes and category are derived the same way for every source. Read a site's terms before you add it, and keep <code>interval</code> friendly.</p>
-<h2 id="yoto-icon-pack">Yoto icon pack<a class="anchor" href="#yoto-icon-pack" title="Permanent link">#</a></h2>
-<p>Track icons for the Yoto ZIPs come from Yoto's public icon library (about 500 pixel icons of animals, vehicles, the moon…). The server does not need a Yoto account: you download the pack once on any computer and copy it to the data directory.</p>
+- <strong>フィールド</strong>：<code>id</code>、<code>title</code>、<code>author</code>、<code>narrator</code>、<code>description</code>、<code>series</code>、<code>series_part</code>、<code>publisher</code>、<code>isbn</code>、<code>language</code>（コード、言語名、または MARC コード）、<code>year</code>、<code>cover_url</code>、<code>url</code>、<code>category</code>、<code>tracks</code>、<code>duration</code>（秒）、さらに <code>age_groups</code> と <code>subjects</code>（リスト：<code>2-4</code> のような年齢と、テーマ・カテゴリー・年齢になる主題やタグ）。フィールドは次のいずれかです：
+  - 正規表現（HTML。最初のグループ、または一致全体）
+  - パス（JSON）：<code>name</code>、<code>authors[].name</code>、<code>people[role=author].name</code>（<code>role</code> が <code>author</code> と等しいか、それを含むリスト項目のみ）
+  - <code>{"after_label": "Age"}</code>（HTML）：ページ上でそのラベルの後に続く、<code>labels</code> の次のラベルまでのテキスト行。ラベルのリストを指定するとすべて読み取ります
+  - またはこれらのリスト：最初に何かを見つけたものが使われます。</p>
+<p>オブジェクトとして書いたフィールドには、さらに次を指定できます：<code>pattern</code>（一致した部分だけを残す。グループがあれば最初のグループ）、<code>before</code>（ある文字で切る）、<code>replace</code>（<code>[pattern, replacement]</code> のリスト）、<code>format</code>（<code>"https://example.org{}"</code>、オブジェクトなら <code>"{first_name} {last_name}"</code>）、<code>join</code>（<code>", "</code> なら <code>true</code>、または区切り文字）、<code>limit</code>（最初のいくつかの値）、<code>single</code>（値がちょうど 1 つのときのみ）、<code>largest</code> + <code>take</code>（あるキーの値が最大のオブジェクトを選び、そのキーの 1 つを取る：最大の画像）、<code>divide</code>（ミリ秒を秒に）、<code>json</code>（テキストが JSON のリスト）。
+- <strong><code>auth</code></strong>（任意）キーが必要な API 向け：<code>{"type": "client_credentials", "token_url": "https://…", "id_env": "EXAMPLE_ID", "secret_env": "EXAMPLE_SECRET"}</code>。キーとシークレットはそれらの設定から読み込まれ、ファイルから読まれることはありません。</p>
+<p><code>app/metadata_sources/</code> のファイルですべてのオプションの使用例を見られます。いくつかの国向けの既製ファイルは <code>examples/sources/</code> にあります。年齢、テーマ、カテゴリーはどのソースでも同じ方法で導き出されます。サイトを追加する前に利用規約を読み、<code>interval</code> は控えめにしてください。</p>
+<h2 id="yoto-icon-pack">Yoto アイコンパック<a class="anchor" href="#yoto-icon-pack" title="Permanent link">#</a></h2>
+<p>Yoto ZIP のトラックアイコンは、Yoto の公開アイコンライブラリ（動物、乗り物、月など約 500 個のピクセルアイコン）から取ります。サーバーには Yoto アカウントは必要ありません。任意のパソコンでパックを 1 回ダウンロードし、データディレクトリにコピーします。</p>
 <pre><code class="language-bash"># any Yoto API access token, e.g. from a Yoto MYO tool you already use; it is not stored
 YOTO_TOKEN=… python tools/fetch_yoto_icons.py ./yoto-icons
 scp -r yoto-icons server:/opt/story-shelf/data/      # → DATA_DIR/yoto-icons/index.json + *.png
 </code></pre>
-<p>Without the pack, every track gets a pixel number. The icons are Yoto's; they are only used inside the ZIPs for your own Yoto cards.</p>
-<h2 id="put-on-my-yoto">Put on my Yoto<a class="anchor" href="#put-on-my-yoto" title="Permanent link">#</a></h2>
-<p>With <code>YOTO_CLIENT_ID</code> set, members can connect their <strong>own</strong> Yoto account (Settings → Yoto, or the button on a book page) and put a book on it with one tap, without a browser extension. <strong>The server never downloads or handles the audio</strong>, not even temporarily:</p>
+<p>パックがない場合、各トラックにはピクセルの数字が付きます。アイコンは Yoto のもので、あなた自身の Yoto カード用の ZIP の中でのみ使われます。</p>
+<h2 id="put-on-my-yoto">Yotoに入れる<a class="anchor" href="#put-on-my-yoto" title="Permanent link">#</a></h2>
+<p><code>YOTO_CLIENT_ID</code> を設定すると、メンバーは <strong>自分の</strong> Yoto アカウントを連携し（設定 → Yoto、または本のページのボタン）、ブラウザー拡張機能なしで 1 タップで本を入れられます。<strong>サーバーが音声をダウンロードしたり扱ったりすることは、一時的にも一切ありません</strong>：</p>
 <ul>
-<li>The first time, the member signs in to Telegram <strong>in their browser, with their own account</strong> (phone number, code, and their two-step password if they have one). The browser talks to Telegram directly; the session is kept in that browser only (IndexedDB) and never reaches the server. <em>Sign out of Telegram on this device</em> ends it.</li>
-<li>On <strong>Put on my Yoto</strong>, the browser reads the book's Yoto ZIP from the channel in pieces (or the post itself when it is a ZIP or one audio file) and uploads every track straight to Yoto. The member has to be in the channel; when they are not, the page says so. RAR and 7z posts without a Yoto ZIP cannot be read in the browser.</li>
-<li>Members can also choose a Yoto ZIP or audio files saved on their device instead.</li>
+<li>初回、メンバーは <strong>自分のブラウザーで、自分のアカウントで</strong> Telegram にサインインします（電話番号、コード、設定していれば 2 段階認証のパスワード）。ブラウザーは Telegram と直接通信し、セッションはそのブラウザー（IndexedDB）にだけ保存され、サーバーには届きません。<em>Sign out of Telegram on this device</em> で終了します。</li>
+<li><strong>Yotoに入れる</strong> では、ブラウザーが本の Yoto ZIP をチャンネルから少しずつ読み込み（投稿自体が ZIP か音声ファイル 1 つならその投稿を）、各トラックを Yoto に直接アップロードします。メンバーはチャンネルに参加している必要があり、参加していなければページにそう表示されます。Yoto ZIP のない RAR や 7z の投稿はブラウザーでは読み込めません。</li>
+<li>代わりに、端末に保存した Yoto ZIP や音声ファイルを選ぶこともできます。</li>
 </ul>
-<p>The browser client is <a href="https://github.com/mtcute/mtcute">mtcute</a> (MIT), bundled in <code>app/static/vendor/</code> by <code>tools/tg-client/build.sh</code>; it loads only when someone taps the button. It only asks Yoto for the one-time upload addresses, then uploads the cover and an icon per track and creates the <em>Make Your Own</em> card. Books over 100 tracks become several cards. The member links the card to a blank Yoto card in the Yoto app. Progress shows on the book page and the member gets a notification when it is done.</p>
-<p>The page's Content-Security-Policy then allows the browser to connect to Yoto's upload address (<code>YOTO_UPLOAD_ORIGIN</code>, default <code>https://yoto-media-api-prod-uploads.s3.eu-west-2.amazonaws.com</code>) and to Telegram's web servers (<code>wss://*.web.telegram.org</code>), plus WebAssembly (<code>'wasm-unsafe-eval'</code>, for Telegram's encryption), and nothing else. Should Yoto ever move it, uploads fail with "Yoto gave an unexpected upload address" in the log; set <code>YOTO_UPLOAD_ORIGIN</code> to the new address.</p>
+<p>ブラウザー側のクライアントは <a href="https://github.com/mtcute/mtcute">mtcute</a>（MIT）で、<code>tools/tg-client/build.sh</code> によって <code>app/static/vendor/</code> にバンドルされます。誰かがボタンをタップしたときにだけ読み込まれます。Yoto には 1 回限りのアップロード先アドレスだけを問い合わせ、カバーとトラックごとのアイコンをアップロードして <em>Make Your Own</em> カードを作ります。100 トラックを超える本は複数のカードになります。メンバーは Yoto アプリでそのカードを空の Yoto カードにリンクします。進行状況は本のページに表示され、完了するとメンバーに通知が届きます。</p>
+<p>このときページの Content-Security-Policy は、ブラウザーが Yoto のアップロード先アドレス（<code>YOTO_UPLOAD_ORIGIN</code>、既定値 <code>https://yoto-media-api-prod-uploads.s3.eu-west-2.amazonaws.com</code>）と Telegram の Web サーバー（<code>wss://*.web.telegram.org</code>）に接続すること、そして WebAssembly（<code>'wasm-unsafe-eval'</code>、Telegram の暗号化用）だけを許可し、それ以外は何も許可しません。Yoto がいつか移転した場合、アップロードはログに「Yoto gave an unexpected upload address」と出て失敗します。そのときは <code>YOTO_UPLOAD_ORIGIN</code> に新しいアドレスを設定してください。</p>
 <ol>
-<li>Sign in at <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a> and create an app (or use the one you have).</li>
-<li>Add <code>https://&lt;your SITE_URL&gt;/yoto/callback</code> as an <strong>Allowed Callback URL</strong>.</li>
-<li>Put its client ID in <code>.env</code> as <code>YOTO_CLIENT_ID</code> and restart.</li>
+<li><a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a> にサインインしてアプリを作ります（または既存のものを使います）。</li>
+<li><code>https://&lt;your SITE_URL&gt;/yoto/callback</code> を <strong>Allowed Callback URL</strong> に追加します。</li>
+<li>そのクライアント ID を <code>.env</code> の <code>YOTO_CLIENT_ID</code> に設定し、再起動します。</li>
 </ol>
-<p>Members sign in at Yoto itself (OAuth with PKCE); the library never sees their Yoto password. It asks for <code>user:content:manage offline_access</code> only, stores the tokens encrypted with a key derived from <code>SECRET_KEY</code> (changing <code>SECRET_KEY</code> means everyone connects again), and uses them only for that member's own cards; they never reach the browser. <em>Disconnect Yoto</em> deletes them. Each member can have three books on their way at a time; an upload the browser does not finish is given up after 6 hours.</p>
-<p>Track icons: the icon an editor or administrator chose for that track (tap an icon in a book's track list; a contributor can do this for the books they added: an icon from Yoto's library, or an image of their own), else a matching icon from Yoto's public library when the icon pack is installed (no upload needed), else the icon the website shows for that track, else a pixel number. Each custom icon is uploaded once per member.</p>
-<p><strong>One card with several books (My cards).</strong> Members can put several books on one card: a whole series (<em>Make one Yoto card of this series</em> on a series page), or a few short stories (<em>Add to a card with more books</em> on a book's page). Every book becomes one chapter holding its tracks, so the player's skip button goes to the next book. A member can also choose some tracks of a book (<em>Or choose tracks</em>), for example a few songs of an album: each chosen track becomes a chapter of its own, and only the chosen tracks are put on the member's Yoto. The card's description lists its books and chosen tracks. Nothing is uploaded twice (the card page asks the server just before uploading what is still missing, per track). Yoto does not say how long it keeps uploads that are on no card, so before a card is put on Yoto the server asks Yoto, at most once a day per track, whether the tracks it uses are still there; tracks that are gone are uploaded again first: the card reuses the tracks that <em>Put on my Yoto</em> left on the member's account. A book that is not on the member's Yoto yet is put there first when they put the card on Yoto, by their browser with their own Telegram account (without a card of the book itself); without browser Telegram they put it on Yoto from its own page first. Yoto allows 100 tracks per card. Changing the card (order, books, cover) and pressing <em>Update the card on my Yoto</em> changes the same card. Deleting a card asks whether to delete it from the member's Yoto account too (ticked by default); the uploaded tracks stay on their account, so a new card can use them again.</p>
-<p>When someone changes a track icon, the cards that members made with <em>Put on my Yoto</em> are sent to Yoto again with the new icons, a minute after the last change. Only the icons change; the audio stays on Yoto. This also overwrites changes a member made to that card in the Yoto app (title, order). Cards made with the Yoto ZIP and the MYO Magic extension cannot be reached: those members import the ZIP again (an administrator can rebuild it with <em>Make Yoto ZIP again</em>).</p>
-<h2 id="data-directory">Data directory<a class="anchor" href="#data-directory" title="Permanent link">#</a></h2>
+<p>メンバーは Yoto 自体でサインインします（PKCE 付き OAuth）。ライブラリが Yoto のパスワードを見ることはありません。要求するのは <code>user:content:manage offline_access</code> だけで、トークンは <code>SECRET_KEY</code> から導いた鍵で暗号化して保存し（<code>SECRET_KEY</code> を変えると全員が連携し直すことになります）、そのメンバー自身のカードにのみ使います。トークンがブラウザーに渡ることはありません。<em>Disconnect Yoto</em> で削除されます。各メンバーが同時に送れる本は 3 冊までで、ブラウザーが完了しなかったアップロードは 6 時間後に打ち切られます。</p>
+<p>トラックアイコン：編集者または管理者がそのトラックに選んだアイコン（本のトラック一覧でアイコンをタップ。寄稿者は自分が追加した本についてこれを行えます：Yoto のライブラリのアイコン、または自分の画像）、なければアイコンパックがインストールされている場合は Yoto の公開ライブラリから合うアイコン（アップロード不要）、なければサイトがそのトラックに表示しているアイコン、なければピクセルの数字です。独自のアイコンはメンバーごとに 1 回アップロードされます。</p>
+<p><strong>複数の本を 1 枚のカードに（My cards）。</strong> メンバーは複数の本を 1 枚のカードにまとめられます：シリーズ全体（シリーズページの <em>Make one Yoto card of this series</em>）、または短いお話をいくつか（本のページの <em>Add to a card with more books</em>）。各本はそのトラックを含む 1 つのチャプターになるので、プレーヤーのスキップボタンで次の本に進みます。本の一部のトラックだけを選ぶこともできます（<em>Or choose tracks</em>）。たとえばアルバムの数曲です。選んだトラックはそれぞれ独立したチャプターになり、選んだトラックだけがメンバーの Yoto に入ります。カードの説明には本と選んだトラックが並びます。同じものが 2 回アップロードされることはありません（カードのページはアップロードの直前に、トラックごとにまだ足りないものをサーバーに尋ねます）。Yoto は、どのカードにも入っていないアップロードをどれだけ保持するかを公表していないため、カードを Yoto に入れる前に、サーバーは Yoto に使用するトラックがまだあるかを（トラックごとに 1 日 1 回まで）問い合わせます。消えていたトラックは先にアップロードし直します。カードは、<em>Yotoに入れる</em> がメンバーのアカウントに残したトラックを再利用します。メンバーの Yoto にまだない本は、カードを Yoto に入れるときに、本人のブラウザーが本人の Telegram アカウントで先に入れます（その本単独のカードは作りません）。ブラウザーで Telegram を使っていない場合は、先にその本のページから Yoto に入れます。Yoto では 1 枚のカードに 100 トラックまで入ります。カードを変更して（順番、本、カバー）<em>Yotoのカードを更新</em> を押すと、同じカードが更新されます。カードを削除するときは、メンバーの Yoto アカウントからも削除するかを尋ねます（既定でチェック済み）。アップロード済みのトラックはアカウントに残るので、新しいカードで再び使えます。</p>
+<p>誰かがトラックアイコンを変更すると、メンバーが <em>Yotoに入れる</em> で作ったカードは、最後の変更から 1 分後に新しいアイコンで Yoto に再送されます。変わるのはアイコンだけで、音声は Yoto に残ったままです。これにより、メンバーが Yoto アプリでそのカードに加えた変更（タイトル、順番）も上書きされます。Yoto ZIP と MYO Magic 拡張機能で作ったカードには手が届きません。そうしたメンバーは ZIP をもう一度インポートします（管理者は <em>Yoto ZIP を作り直す</em> で作り直せます）。</p>
+<h2 id="data-directory">データディレクトリ<a class="anchor" href="#data-directory" title="Permanent link">#</a></h2>
 <pre><code>data/
 ├── library.db            SQLite database (members, books, reviews, …)
 ├── library.db-wal/-shm   SQLite write-ahead log
@@ -418,7 +418,7 @@ scp -r yoto-icons server:/opt/story-shelf/data/      # → DATA_DIR/yoto-icons/i
 ├── yoto-local/           Yoto ZIPs of local test imports (not in the channel)
 └── tmp/                  Working folder while processing (emptied automatically)
 </code></pre>
-<p>Owned by uid/gid <code>10001</code>, mode <code>700</code>.</p></div></article></div>
+<p>所有者は uid/gid <code>10001</code>、モードは <code>700</code>。</p></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · 家族のためのプライベートなオーディオブック図書館</span>

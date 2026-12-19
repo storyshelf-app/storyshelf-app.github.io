@@ -38,292 +38,292 @@
     <ul><li><a href="../../docs/configuration.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/configuration.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/configuration.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/configuration.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/configuration.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/configuration.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/configuration.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/configuration.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/configuration.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/configuration.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/configuration.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/configuration.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/configuration.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/configuration.html" hreflang="zh" lang="zh" aria-current=true>中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="文档"><ul><li><a href="index.html">概览</a></li></ul><h4>成员指南</h4><ul><li><a href="help-start.html">入门</a></li><li><a href="help-yoto.html">把一本书放到你的 Yoto 上</a></li><li><a href="help-cards.html">一张卡片放多本书</a></li><li><a href="help-problems.html">遇到问题</a></li></ul><h4>管理员指南</h4><ul><li><a href="admin-guide.html">管理指南</a></li><li><a href="telegram.html">设置 Telegram</a></li><li><a href="configuration.html" aria-current=page>配置</a></li><li><a href="security.html">安全</a></li><li><a href="operations.html">运维</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="configuration">Configuration</h1><p class="note" lang="zh">本页尚未翻译，因此以英文显示。</p><nav class="toc" aria-label="本页内容">
+<div class="wrap docs"><aside aria-label="文档"><ul><li><a href="index.html">概览</a></li></ul><h4>成员指南</h4><ul><li><a href="help-start.html">入门</a></li><li><a href="help-yoto.html">把一本书放到你的 Yoto 上</a></li><li><a href="help-cards.html">一张卡片放多本书</a></li><li><a href="help-problems.html">遇到问题</a></li></ul><h4>管理员指南</h4><ul><li><a href="admin-guide.html">管理指南</a></li><li><a href="telegram.html">设置 Telegram</a></li><li><a href="configuration.html" aria-current=page>配置</a></li><li><a href="security.html">安全</a></li><li><a href="operations.html">运维</a></li></ul></aside><article class="doc"><h1 id="configuration">配置</h1><nav class="toc" aria-label="本页内容">
 <ul>
-<li><a href="#metadata-sources">Metadata sources</a><ul>
+<li><a href="#metadata-sources">元数据来源</a><ul>
 <li><a href="#muziekweb">Muziekweb</a></li>
-<li><a href="#fixing-a-source-that-changed">Fixing a source that changed</a></li>
-<li><a href="#adding-your-own-sources">Adding your own sources</a></li>
+<li><a href="#fixing-a-source-that-changed">修复发生变化的来源</a></li>
+<li><a href="#adding-your-own-sources">添加你自己的来源</a></li>
 </ul>
 </li>
-<li><a href="#yoto-icon-pack">Yoto icon pack</a></li>
-<li><a href="#put-on-my-yoto">Put on my Yoto</a></li>
-<li><a href="#data-directory">Data directory</a></li>
+<li><a href="#yoto-icon-pack">Yoto 图标包</a></li>
+<li><a href="#put-on-my-yoto">放到我的 Yoto</a></li>
+<li><a href="#data-directory">数据目录</a></li>
 </ul>
 </nav>
-<p>All settings are environment variables, normally in <code>.env</code> (see <code>.env.example</code>). Restart the container after changing them.</p>
+<p>所有设置都是环境变量，通常写在 <code>.env</code> 中（见 <code>.env.example</code>）。修改后请重启容器。</p>
 <table>
 <thead>
 <tr>
-<th>Variable</th>
-<th>Required</th>
-<th>Default</th>
-<th>Description</th>
+<th>变量</th>
+<th>必填</th>
+<th>默认值</th>
+<th>说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>SITE_URL</code></td>
-<td>yes</td>
+<td>是</td>
 <td>–</td>
-<td>Public URL incl. <code>https://</code>. Enables secure cookies and HSTS, and is used in notification links.</td>
+<td>公开 URL，包含 <code>https://</code>。启用安全 Cookie 和 HSTS，并用于通知中的链接。</td>
 </tr>
 <tr>
 <td><code>SECRET_KEY</code></td>
-<td>yes</td>
+<td>是</td>
 <td>–</td>
-<td>≥ 32 random characters (<code>openssl rand -hex 32</code>). Signs session cookies. Changing it signs everyone out. The app refuses to start without it.</td>
+<td>≥ 32 个随机字符（<code>openssl rand -hex 32</code>）。用于签名会话 Cookie。修改它会让所有人退出登录。没有它应用不会启动。</td>
 </tr>
 <tr>
 <td><code>SETUP_TOKEN</code></td>
-<td>first run</td>
+<td>首次运行</td>
 <td>–</td>
-<td>One-time token for <code>/setup</code>. Remove after the first admin exists.</td>
+<td><code>/setup</code> 的一次性令牌。第一个管理员创建后请删除。</td>
 </tr>
 <tr>
 <td><code>SITE_NAME</code></td>
 <td></td>
 <td><code>Story Shelf</code></td>
-<td>Name shown everywhere and in the installed app.</td>
+<td>在各处以及已安装应用中显示的名称。</td>
 </tr>
 <tr>
 <td><code>SITE_TAGLINE</code></td>
 <td></td>
 <td>–</td>
-<td>Line under the name on the sign-in page.</td>
+<td>登录页名称下方的一行文字。</td>
 </tr>
 <tr>
 <td><code>DEFAULT_UI_LANG</code></td>
 <td></td>
 <td><code>en</code></td>
-<td>Interface language for visitors who haven't chosen one and whose browser asks for none of the available languages (<code>en</code>, or any language in <code>app/locales</code>, see translating).</td>
+<td>适用于尚未选择语言、且浏览器请求的语言都不在可用语言之列的访客的界面语言（<code>en</code>，或 <code>app/locales</code> 中的任意语言，见翻译）。</td>
 </tr>
 <tr>
 <td><code>DEFAULT_LANGUAGE</code></td>
 <td></td>
 <td><code>en</code></td>
-<td>Book language when a post doesn't specify one. New members also start with this language and English as their preferred book languages.</td>
+<td>帖子未注明时的图书语言。新成员也会以该语言和英语作为偏好的图书语言。</td>
 </tr>
 <tr>
 <td><code>TG_API_ID</code> / <code>TG_API_HASH</code></td>
-<td>for Telegram</td>
+<td>Telegram 需要</td>
 <td>–</td>
-<td>From my.telegram.org.</td>
+<td>来自 my.telegram.org。</td>
 </tr>
 <tr>
 <td><code>TG_BOT_TOKEN</code></td>
-<td>for Telegram</td>
+<td>Telegram 需要</td>
 <td>–</td>
-<td>From @BotFather.</td>
+<td>来自 @BotFather。</td>
 </tr>
 <tr>
 <td><code>TG_CHANNEL</code></td>
-<td>for Telegram</td>
+<td>Telegram 需要</td>
 <td>–</td>
-<td><code>-100…</code> id (private) or <code>@name</code> (public). Several channels: separate them with commas; the first is the main channel (<a href="telegram.html#more-than-one-channel">details</a>).</td>
+<td><code>-100…</code> id（私密）或 <code>@name</code>（公开）。多个频道：用逗号分隔；第一个是主频道（<a href="telegram.html#more-than-one-channel">详情</a>）。</td>
 </tr>
 <tr>
 <td><code>TG_SOURCE_CHANNEL</code></td>
 <td></td>
 <td>–</td>
-<td>Read-only channel(s) whose books are copied into the first <code>TG_CHANNEL</code> (<a href="telegram.html#copy-books-from-a-read-only-channel">details</a>). The bot never posts there.</td>
+<td>只读频道，其中的图书会被复制到第一个 <code>TG_CHANNEL</code>（<a href="telegram.html#copy-books-from-a-read-only-channel">详情</a>）。机器人从不在那里发帖。</td>
 </tr>
 <tr>
 <td><code>TG_CHANNEL_INVITE</code></td>
 <td></td>
 <td>–</td>
-<td>Invite link shown on book pages and in Settings. With several channels: one per channel, comma-separated, in the same order as <code>TG_CHANNEL</code>.</td>
+<td>显示在图书页面和设置中的邀请链接。有多个频道时：每个频道一个，用逗号分隔，顺序与 <code>TG_CHANNEL</code> 相同。</td>
 </tr>
 <tr>
 <td><code>TG_ADMIN_CHAT</code></td>
 <td></td>
 <td>–</td>
-<td>Your Telegram user id for notifications.</td>
+<td>用于接收通知的你的 Telegram 用户 id。</td>
 </tr>
 <tr>
 <td><code>AUDIOBOOK_DL</code></td>
 <td></td>
 <td><code>/opt/audiobook-dl/bin/audiobook-dl</code></td>
-<td>The audiobook-dl program for <em>Import from a link</em> (installed in the Docker image). Empty: the feature is off.</td>
+<td>用于 <em>Import from a link</em> 的 audiobook-dl 程序（已安装在 Docker 镜像中）。留空：关闭该功能。</td>
 </tr>
 <tr>
 <td><code>IMPORT_TIMEOUT_MIN</code></td>
 <td></td>
 <td><code>180</code></td>
-<td>An import's download is stopped after this many minutes.</td>
+<td>导入的下载在这么多分钟后停止。</td>
 </tr>
 <tr>
 <td><code>SPOTDL</code></td>
 <td></td>
 <td><code>/opt/spotdl/bin/spotdl</code></td>
-<td>spotDL, for Spotify links in <em>Import from a link</em> (installed in the Docker image). Each member imports with the keys of their own Spotify app (saved under <em>Logins</em>); administrators may use <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> instead.</td>
+<td>spotDL，用于 <em>Import from a link</em> 中的 Spotify 链接（已安装在 Docker 镜像中）。每位成员用自己 Spotify 应用的密钥导入（保存在 <em>Logins</em> 下）；管理员也可以改用 <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code>。</td>
 </tr>
 <tr>
 <td><code>SPOTDL_COOKIES</code></td>
 <td></td>
 <td><code>&lt;DATA_DIR&gt;/spotdl-cookies.txt</code></td>
-<td>Optional YouTube cookies file (Netscape format) for songs YouTube only gives to a signed-in visitor. Used when the file exists, for administrators only (other members can save their own under <em>Logins</em>).</td>
+<td>可选的 YouTube Cookie 文件（Netscape 格式），用于 YouTube 只提供给已登录访客的歌曲。文件存在时使用，仅限管理员（其他成员可以在 <em>Logins</em> 下保存自己的）。</td>
 </tr>
 <tr>
 <td><code>SPOTDL_TIMEOUT_MIN</code></td>
 <td></td>
 <td><code>10</code></td>
-<td>A song's download is stopped after this many minutes (and tried once more).</td>
+<td>一首歌的下载在这么多分钟后停止（并再试一次）。</td>
 </tr>
 <tr>
 <td><code>MAX_FILE_MB</code></td>
 <td></td>
 <td><code>2000</code></td>
-<td>Files larger than this are not downloaded (marked failed).</td>
+<td>更大的文件不会下载（标记为失败）。</td>
 </tr>
 <tr>
 <td><code>MAX_EXTRACT_MB</code></td>
 <td></td>
 <td><code>6000</code></td>
-<td>Archives that would unpack to more are refused (zip-bomb protection).</td>
+<td>解压后会超过此大小的压缩包会被拒绝（防 zip 炸弹）。</td>
 </tr>
 <tr>
 <td><code>MAX_EXTRACT_FILES</code></td>
 <td></td>
 <td><code>3000</code></td>
-<td>Archives with more entries are refused.</td>
+<td>条目更多的压缩包会被拒绝。</td>
 </tr>
 <tr>
 <td><code>METADATA_SOURCES</code></td>
 <td></td>
 <td><code>storytel,bookbeat,spotify,apple,muziekweb,librivox,openlibrary</code></td>
-<td>Where book details are looked up, in order of preference. Leave empty to switch online lookups off. Admins can also switch sources on and off and change their order under <em>Admin → Metadata sources</em>; that choice then wins over this setting until <em>Use the server setting</em> is pressed. See below.</td>
+<td>查找图书详情的位置，按优先顺序排列。留空则关闭在线查找。管理员也可以在 <em>管理 → Metadata sources</em> 中开关来源并调整顺序；在按下 <em>Use the server setting</em> 之前，该选择优先于此设置。见下文。</td>
 </tr>
 <tr>
 <td><code>METADATA_COUNTRY</code></td>
 <td></td>
 <td><code>us</code></td>
-<td>Two-letter country code whose stores are searched (Storytel, Spotify, Apple).</td>
+<td>搜索其商店的两位字母国家代码（Storytel、Spotify、Apple）。</td>
 </tr>
 <tr>
 <td><code>BOOKBEAT_MARKET</code></td>
 <td></td>
 <td>–</td>
-<td>BookBeat's name for its market in your country, such as <code>germany</code> or <code>sweden</code>. Without it BookBeat is skipped.</td>
+<td>BookBeat 对你所在国家市场的命名，例如 <code>germany</code> 或 <code>sweden</code>。没有它则跳过 BookBeat。</td>
 </tr>
 <tr>
 <td><code>PREVIEW_SECONDS</code></td>
 <td></td>
 <td><code>30</code></td>
-<td>Length of the preview clip.</td>
+<td>试听片段的长度。</td>
 </tr>
 <tr>
 <td><code>YOTO_ZIPS</code></td>
 <td></td>
 <td><code>1</code></td>
-<td><code>0</code> stops the bot from posting <a href="telegram.html#yoto-zips">Yoto ZIPs</a>.</td>
+<td><code>0</code> 让机器人不再发布 <a href="telegram.html#yoto-zips">Yoto ZIP</a>。</td>
 </tr>
 <tr>
 <td><code>YOTO_MAX_ZIP_MB</code></td>
 <td></td>
 <td><code>1900</code></td>
-<td>Largest Yoto ZIP; bigger books are split into parts. Telegram bots can upload at most 2000 MB.</td>
+<td>Yoto ZIP 的最大大小；更大的图书会拆分成多个部分。Telegram 机器人最多可上传 2000 MB。</td>
 </tr>
 <tr>
 <td><code>YOTO_CLIENT_ID</code></td>
 <td></td>
 <td>–</td>
-<td>Client ID of your app on <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a>. Turns on <strong>Put on my Yoto</strong>; see <a href="#put-on-my-yoto">below</a>.</td>
+<td>你在 <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a> 上的应用的客户端 ID。启用 <strong>放到我的 Yoto</strong>；见<a href="#put-on-my-yoto">下文</a>。</td>
 </tr>
 <tr>
 <td><code>YOTO_CLIENT_SECRET</code></td>
 <td></td>
 <td>–</td>
-<td>Only if your Yoto app has a secret. Apps that use PKCE (the usual kind) don't.</td>
+<td>仅当你的 Yoto 应用有 secret 时需要。使用 PKCE 的应用（常见类型）没有。</td>
 </tr>
 <tr>
 <td><code>SPOTIFY_CLIENT_ID</code> / <code>SPOTIFY_CLIENT_SECRET</code></td>
 <td></td>
 <td>–</td>
-<td>An app from <a href="https://developer.spotify.com/dashboard">developer.spotify.com</a> (any name, no redirect URL needed) to use Spotify as a <a href="#metadata-sources">metadata source</a>. Only the app signs in; no Spotify account is linked.</td>
+<td>来自 <a href="https://developer.spotify.com/dashboard">developer.spotify.com</a> 的应用（名称任意，无需重定向 URL），用于把 Spotify 作为<a href="#metadata-sources">元数据来源</a>。只有应用登录；不会关联任何 Spotify 账号。</td>
 </tr>
 <tr>
 <td><code>TG_WEB_API_ID</code> / <code>TG_WEB_API_HASH</code></td>
 <td></td>
 <td><code>TG_API_ID</code> / <code>TG_API_HASH</code></td>
-<td>App id that members' browsers use to sign in to Telegram with their own account for <em>Put on my Yoto</em>. You can make a separate app for it on <a href="https://my.telegram.org">my.telegram.org</a>.</td>
+<td>成员浏览器为了 <em>放到我的 Yoto</em> 用自己的账号登录 Telegram 时使用的应用 id。你可以在 <a href="https://my.telegram.org">my.telegram.org</a> 上为此单独创建一个应用。</td>
 </tr>
 <tr>
 <td><code>YOTO_UPLOAD_ORIGIN</code></td>
 <td></td>
-<td>Yoto's upload host</td>
-<td>Where browsers upload tracks; only change it if Yoto moves it (see <a href="#put-on-my-yoto">below</a>).</td>
+<td>Yoto 的上传主机</td>
+<td>浏览器上传音轨的地址；只有在 Yoto 迁移它时才需要修改（见<a href="#put-on-my-yoto">下文</a>）。</td>
 </tr>
 <tr>
 <td><code>FORWARDED_ALLOW_IPS</code></td>
 <td></td>
 <td><code>127.0.0.1</code></td>
-<td>Proxy addresses whose <code>X-Forwarded-For</code> is trusted (for rate limiting by IP). Set to your proxy's address/subnet, never <code>*</code> if the app port is reachable.</td>
+<td>信任其 <code>X-Forwarded-For</code> 的代理地址（用于按 IP 限流）。设为你的代理的地址/子网；如果应用端口可被访问，切勿设为 <code>*</code>。</td>
 </tr>
 <tr>
 <td><code>DATA_DIR</code></td>
 <td></td>
 <td><code>/data</code></td>
-<td>Where the database and media live (inside the container).</td>
+<td>数据库和媒体文件的位置（容器内）。</td>
 </tr>
 <tr>
 <td><code>DEV_MODE</code></td>
 <td></td>
 <td>–</td>
-<td><code>1</code> allows running without <code>SECRET_KEY</code>. <strong>Development only.</strong></td>
+<td><code>1</code> 允许在没有 <code>SECRET_KEY</code> 的情况下运行。<strong>仅用于开发。</strong></td>
 </tr>
 </tbody>
 </table>
-<h2 id="metadata-sources">Metadata sources<a class="anchor" href="#metadata-sources" title="Permanent link">#</a></h2>
+<h2 id="metadata-sources">元数据来源<a class="anchor" href="#metadata-sources" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Source</th>
-<th>Good for</th>
-<th>Notes</th>
+<th>来源</th>
+<th>适用于</th>
+<th>备注</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>storytel</code></td>
-<td>Audiobooks in many languages: narrator, series and part, description, publisher, ISBN, 640 px cover</td>
-<td>Public search endpoint, not an official API</td>
+<td>多种语言的有声书：朗读者、系列与册数、简介、出版社、ISBN、640 px 封面</td>
+<td>公开搜索端点，不是官方 API</td>
 </tr>
 <tr>
 <td><code>bookbeat</code></td>
-<td>Same kind of data; a second opinion</td>
-<td>Public search endpoint, max. 10 searches a minute (the app waits)</td>
+<td>同类数据；第二意见</td>
+<td>公开搜索端点，每分钟最多 10 次搜索（应用会等待）</td>
 </tr>
 <tr>
 <td><code>spotify</code></td>
-<td>Children's music and radio plays as albums (number of songs, year, 640 px cover) and audiobooks (author, narrator, description)</td>
-<td>Official Web API; needs <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code> (skipped without them)</td>
+<td>以专辑形式出现的儿童音乐和广播剧（歌曲数、年份、640 px 封面）以及有声书（作者、朗读者、简介）</td>
+<td>官方 Web API；需要 <code>SPOTIFY_CLIENT_ID</code>/<code>SPOTIFY_CLIENT_SECRET</code>（没有则跳过）</td>
 </tr>
 <tr>
 <td><code>apple</code></td>
-<td>Children's music albums (songs, with number of songs, genre and a 1000 px cover) and audiobooks from Apple's store in <code>METADATA_COUNTRY</code></td>
-<td>Official public iTunes Search API, no key; about 20 searches a minute (the app waits)</td>
+<td>儿童音乐专辑（歌曲，含歌曲数、流派和 1000 px 封面）以及 <code>METADATA_COUNTRY</code> 中 Apple 商店的有声书</td>
+<td>官方公开 iTunes Search API，无需密钥；每分钟约 20 次搜索（应用会等待）</td>
 </tr>
 <tr>
 <td><code>librivox</code></td>
-<td>Free public-domain recordings</td>
-<td>Official API</td>
+<td>免费的公有领域录音</td>
+<td>官方 API</td>
 </tr>
 <tr>
 <td><code>openlibrary</code></td>
-<td>Books in general, mostly English</td>
-<td>Official API</td>
+<td>一般图书，以英语为主</td>
+<td>官方 API</td>
 </tr>
 </tbody>
 </table>
-<p>The Storytel and BookBeat endpoints are what their own websites use. They can change without notice. When a source fails, the others still work and imports never stop. One search per book is done on import, plus whatever an admin searches for by hand.</p>
-<p>Every source, the ones above included, is a JSON file that describes where to search and where the details are in the answer. The app's own files are in <code>app/metadata_sources/</code>.</p>
+<p>Storytel 和 BookBeat 的端点就是它们自己的网站在用的端点，可能会在没有通知的情况下变化。某个来源出错时，其他来源仍能工作，导入也永远不会停止。导入时每本书搜索一次，再加上管理员手动进行的搜索。</p>
+<p>每个来源（包括上面这些）都是一个 JSON 文件，描述去哪里搜索以及答案中的详情在哪里。应用自带的文件在 <code>app/metadata_sources/</code>。</p>
 <h3 id="muziekweb">Muziekweb<a class="anchor" href="#muziekweb" title="Permanent link">#</a></h3>
-<p>Muziekweb, the music library of the Netherlands, has CDs of children's songs, stories and radio plays with their track lists. Albums are found through its open data (data.muziekweb.nl, licence ODC-By: the data comes from Muziekweb); the track list is read from the album's page. It is offered in <em>Find details</em> (cover, year, length) and <em>Get track titles</em>, but never fills a book's details by itself: a CD with the same title is often another recording. Track lists that only repeat the album's title are skipped.</p>
-<h3 id="fixing-a-source-that-changed">Fixing a source that changed<a class="anchor" href="#fixing-a-source-that-changed" title="Permanent link">#</a></h3>
-<p>When a site changes its answers and a source stops finding things, you don't need a new version of the app: copy the source's file from <code>app/metadata_sources/</code> to <code>DATA_DIR/sources/</code> (same file name), fix it there and restart. A file in <code>DATA_DIR/sources/</code> always wins over the app's file with the same name; when it has a mistake, the app's own file is used and the mistake is logged. A pull request with the fix is welcome, so everyone gets it.</p>
-<h3 id="adding-your-own-sources">Adding your own sources<a class="anchor" href="#adding-your-own-sources" title="Permanent link">#</a></h3>
-<p>A library catalogue or a store that is only available in your country can be added the same way: describe it in a JSON file <code>DATA_DIR/sources/&lt;name&gt;.json</code> and add <code>&lt;name&gt;</code> to <code>METADATA_SOURCES</code> (or switch it on under <em>Admin → Metadata sources</em>). The files are read on start; a file with a mistake is skipped and logged. Example (a made-up catalogue):</p>
+<p>Muziekweb 是荷兰的音乐图书馆，收藏有儿歌、故事和广播剧的 CD 及其曲目列表。专辑通过其开放数据查找（data.muziekweb.nl，许可 ODC-By：数据来自 Muziekweb）；曲目列表从专辑页面读取。它出现在 <em>查找详情</em>（封面、年份、时长）和 <em>Get track titles</em> 中，但从不自行填写图书的详情：同名的 CD 常常是另一个录音版本。只是重复专辑标题的曲目列表会被跳过。</p>
+<h3 id="fixing-a-source-that-changed">修复发生变化的来源<a class="anchor" href="#fixing-a-source-that-changed" title="Permanent link">#</a></h3>
+<p>当某个网站改变了返回内容、来源再也找不到东西时，不需要新版本的应用：把来源文件从 <code>app/metadata_sources/</code> 复制到 <code>DATA_DIR/sources/</code>（文件名相同），在那里修复并重启。<code>DATA_DIR/sources/</code> 中的文件总是优先于应用中同名的文件；如果其中有错误，则使用应用自带的文件并记录错误。欢迎提交包含修复的 pull request，让所有人都能用上。</p>
+<h3 id="adding-your-own-sources">添加你自己的来源<a class="anchor" href="#adding-your-own-sources" title="Permanent link">#</a></h3>
+<p>只在你所在国家存在的图书馆目录或商店也可以用同样的方式添加：在 JSON 文件 <code>DATA_DIR/sources/&lt;name&gt;.json</code> 中描述它，并把 <code>&lt;name&gt;</code> 加入 <code>METADATA_SOURCES</code>（或在 <em>管理 → Metadata sources</em> 中开启）。文件在启动时读取；有错误的文件会被跳过并记录。示例（一个虚构的目录）：</p>
 <pre><code class="language-json">{
  &quot;name&quot;: &quot;Example Library&quot;,
  &quot;interval&quot;: 2,
@@ -360,54 +360,54 @@
 }
 </code></pre>
 <ul>
-<li><strong><code>name</code></strong> is shown in <em>Find details</em>; <strong><code>interval</code></strong> is the least number of seconds between two requests; <strong><code>language</code></strong> is the language of its books when a result doesn't say; <strong><code>gives_ages</code></strong> makes it one of the sources <em>Complete missing details</em> asks for ages; <strong><code>themes_from_text</code></strong> also takes themes from words in the title and description (otherwise they come from the source's subjects and tags); <strong><code>requires</code></strong> lists settings (such as <code>BOOKBEAT_MARKET</code>) without which the source is skipped.</li>
-<li><strong><code>hosts</code></strong>: the only hosts the source may contact: <code>site</code> (searches, and the links shown to members), <code>api</code> (searches only) and <code>covers</code> (images). Everything goes over https.</li>
-<li><strong><code>search</code></strong>: one request, or a list of requests whose results are put together.</li>
-<li><code>url</code> and <code>params</code>. Parameters can use <code>{title}</code>, <code>{author}</code>, <code>{simple_title}</code> (the title without filler words), <code>{norm_title}</code> (lower case, no punctuation), <code>{author_slug}</code> (the first author as sites write names in addresses: <code>annie-m-g-schmidt</code>), <code>{country}</code> / <code>{COUNTRY}</code> (<code>METADATA_COUNTRY</code>) and <code>{setting:NAME}</code> (a setting from <code>.env</code>; secrets are refused). A parameter that ends up empty is left out. The path of <code>url</code> may use the same values except settings, for sites that list books per author (<code>https://shop.example.org/author/{author_slug}</code>); the request is skipped when one of them is empty. Values never go in the host name or the query of <code>url</code>: put query values in <code>params</code>.</li>
-<li><code>retry_params</code> are tried when nothing is found; requests with <code>"fallback": true</code> only after that; <code>"if": "author"</code> skips a request when there is no author.</li>
-<li><code>type</code> is <code>html</code> or <code>json</code>. <code>items</code> cuts the answer into results: a regular expression (its first group is one result) for HTML, a path such as <code>results</code> for JSON; <code>limit</code> is how many results are used. With several kinds of results in one answer, give <code>results</code>: a list of <code>{"items": …, "fields": …}</code>.</li>
-<li><strong><code>fields</code></strong> (at the top of the file): fields that every request of the source shares.</li>
-<li><strong><code>details</code></strong> (optional): for the best <code>max</code> results, the page at the result's <code>url</code> is read for more fields. With <code>"lazy": true</code> it is read only for a match that is about to be used (Storytel's tags work this way).</li>
-<li><strong><code>tracks</code></strong> (optional): how to list the tracks (episodes, chapters, songs) of an item a book was matched to, for <em>Get track titles</em> in the admin area. A list of entries; the first whose <code>link</code> pattern matches the book's link and that returns tracks is used. Each entry has <code>link</code> (a regular expression with a group named <code>id</code>), <code>url</code> and <code>params</code> (JSON; they may use <code>{id}</code>, <code>{country}</code> and <code>{COUNTRY}</code>), <code>items</code> (the path to the list), <code>fields</code> (<code>title</code>, and optionally <code>duration</code> in seconds, <code>date</code> and <code>number</code>), optionally <code>next</code> (the path to the address of the next page, on the source's own hosts) and <code>sort</code> (<code>date</code> or <code>number</code>). The titles are matched to the book's tracks on title and length, never on order:</li>
+<li><strong><code>name</code></strong> 显示在 <em>查找详情</em> 中；<strong><code>interval</code></strong> 是两次请求之间的最少秒数；<strong><code>language</code></strong> 是结果未注明时该来源图书的语言；<strong><code>gives_ages</code></strong> 让它成为 <em>Complete missing details</em> 询问年龄的来源之一；<strong><code>themes_from_text</code></strong> 也从标题和简介中的词语提取主题（否则主题来自来源的主题词和标签）；<strong><code>requires</code></strong> 列出缺少时会跳过该来源的设置（例如 <code>BOOKBEAT_MARKET</code>）。</li>
+<li><strong><code>hosts</code></strong>：该来源唯一可以连接的主机：<code>site</code>（搜索，以及给成员看的链接）、<code>api</code>（仅搜索）和 <code>covers</code>（图片）。全部通过 https。</li>
+<li><strong><code>search</code></strong>：一个请求，或一组结果会合并在一起的请求。</li>
+<li><code>url</code> 和 <code>params</code>。参数可以使用 <code>{title}</code>、<code>{author}</code>、<code>{simple_title}</code>（去掉填充词的标题）、<code>{norm_title}</code>（小写、无标点）、<code>{author_slug}</code>（第一作者，按网站在地址中书写名字的方式：<code>annie-m-g-schmidt</code>）、<code>{country}</code> / <code>{COUNTRY}</code>（<code>METADATA_COUNTRY</code>）和 <code>{setting:NAME}</code>（<code>.env</code> 中的一个设置；密钥会被拒绝）。最终为空的参数会被省略。对于按作者列出图书的网站，<code>url</code> 的路径可以使用除设置以外的同样的值（<code>https://shop.example.org/author/{author_slug}</code>）；其中任一为空时跳过该请求。值永远不会进入 <code>url</code> 的主机名或查询串：查询值请写在 <code>params</code> 中。</li>
+<li>什么都没找到时会尝试 <code>retry_params</code>；带 <code>"fallback": true</code> 的请求只在那之后才尝试；<code>"if": "author"</code> 在没有作者时跳过请求。</li>
+<li><code>type</code> 为 <code>html</code> 或 <code>json</code>。<code>items</code> 把答案切分成结果：HTML 用正则表达式（其第一个分组是一条结果），JSON 用 <code>results</code> 这样的路径；<code>limit</code> 是使用的结果数量。一个答案中有多种结果时，给出 <code>results</code>：一个 <code>{"items": …, "fields": …}</code> 列表。</li>
+<li><strong><code>fields</code></strong>（文件顶部）：该来源所有请求共享的字段。</li>
+<li><strong><code>details</code></strong>（可选）：对排名前 <code>max</code> 的结果，读取结果 <code>url</code> 处的页面以获取更多字段。设置 <code>"lazy": true</code> 时，只对即将使用的匹配读取（Storytel 的标签就是这样工作的）。</li>
+<li><strong><code>tracks</code></strong>（可选）：如何列出图书所匹配条目的音轨（剧集、章节、歌曲），供管理区的 <em>Get track titles</em> 使用。一个条目列表；使用第一个 <code>link</code> 模式与图书链接匹配且返回了音轨的条目。每个条目有 <code>link</code>（带有名为 <code>id</code> 的分组的正则表达式）、<code>url</code> 和 <code>params</code>（JSON；可以使用 <code>{id}</code>、<code>{country}</code> 和 <code>{COUNTRY}</code>）、<code>items</code>（列表的路径）、<code>fields</code>（<code>title</code>，以及可选的以秒为单位的 <code>duration</code>、<code>date</code> 和 <code>number</code>），可选的 <code>next</code>（下一页地址的路径，位于来源自己的主机上）和 <code>sort</code>（<code>date</code> 或 <code>number</code>）。标题按标题和时长与图书的音轨对应，从不按顺序对应：</li>
 </ul>
 <p><code>json
   "tracks": [{"link": "podcasts\\.example\\.org/show/(?P&lt;id&gt;\\d+)", "url": "https://api.example.org/shows/{id}/episodes",
               "items": "episodes", "next": "next", "sort": "date",
               "fields": {"title": "name", "duration": {"path": "length_ms", "divide": 1000}, "date": "published"}}]</code>
-- <strong>Fields</strong>: <code>id</code>, <code>title</code>, <code>author</code>, <code>narrator</code>, <code>description</code>, <code>series</code>, <code>series_part</code>, <code>publisher</code>, <code>isbn</code>, <code>language</code> (a code, a language name or a MARC code), <code>year</code>, <code>cover_url</code>, <code>url</code>, <code>category</code>, <code>tracks</code>, <code>duration</code> (seconds), plus <code>age_groups</code> and <code>subjects</code> (lists: ages such as <code>2-4</code>, and subjects or tags that become themes, a category and an age). A field is
-  - a regular expression (HTML; the first group, or the whole match),
-  - a path (JSON): <code>name</code>, <code>authors[].name</code>, <code>people[role=author].name</code> (only list items whose <code>role</code> is, or contains, <code>author</code>),
-  - <code>{"after_label": "Age"}</code> (HTML): the lines of text after that label on the page, up to the next of the <code>labels</code>; a list of labels reads them all,
-  - or a list of these: the first that finds something is used.</p>
-<p>A field written as an object can also have: <code>pattern</code> (keep only what matches; its first group if it has one), <code>before</code> (cut at a character), <code>replace</code> (a list of <code>[pattern, replacement]</code>), <code>format</code> (<code>"https://example.org{}"</code>, or <code>"{first_name} {last_name}"</code> for an object), <code>join</code> (<code>true</code> for <code>", "</code>, or a separator), <code>limit</code> (the first few values), <code>single</code> (only when there is exactly one value), <code>largest</code> + <code>take</code> (the object with the largest value of a key, then one of its keys: the largest image), <code>divide</code> (milliseconds to seconds) and <code>json</code> (the text is a JSON list).
-- <strong><code>auth</code></strong> (optional) for APIs that need a key: <code>{"type": "client_credentials", "token_url": "https://…", "id_env": "EXAMPLE_ID", "secret_env": "EXAMPLE_SECRET"}</code>; the key and secret are read from those settings, never from the file.</p>
-<p>The files in <code>app/metadata_sources/</code> show every option in use, and ready-made files for some countries are in <code>examples/sources/</code>. Ages, themes and category are derived the same way for every source. Read a site's terms before you add it, and keep <code>interval</code> friendly.</p>
-<h2 id="yoto-icon-pack">Yoto icon pack<a class="anchor" href="#yoto-icon-pack" title="Permanent link">#</a></h2>
-<p>Track icons for the Yoto ZIPs come from Yoto's public icon library (about 500 pixel icons of animals, vehicles, the moon…). The server does not need a Yoto account: you download the pack once on any computer and copy it to the data directory.</p>
+- <strong>字段</strong>：<code>id</code>、<code>title</code>、<code>author</code>、<code>narrator</code>、<code>description</code>、<code>series</code>、<code>series_part</code>、<code>publisher</code>、<code>isbn</code>、<code>language</code>（代码、语言名称或 MARC 代码）、<code>year</code>、<code>cover_url</code>、<code>url</code>、<code>category</code>、<code>tracks</code>、<code>duration</code>（秒），以及 <code>age_groups</code> 和 <code>subjects</code>（列表：<code>2-4</code> 这样的年龄，以及会变成主题、分类和年龄的主题词或标签）。一个字段可以是
+  - 正则表达式（HTML；第一个分组，或整个匹配），
+  - 路径（JSON）：<code>name</code>、<code>authors[].name</code>、<code>people[role=author].name</code>（仅限 <code>role</code> 等于或包含 <code>author</code> 的列表项），
+  - <code>{"after_label": "Age"}</code>（HTML）：页面上该标签之后、直到 <code>labels</code> 中下一个标签之前的文本行；标签列表会全部读取，
+  - 或者以上这些的列表：使用第一个找到内容的。</p>
+<p>写成对象的字段还可以有：<code>pattern</code>（只保留匹配的部分；有分组时取第一个分组）、<code>before</code>（在某个字符处截断）、<code>replace</code>（<code>[pattern, replacement]</code> 列表）、<code>format</code>（<code>"https://example.org{}"</code>，对象则用 <code>"{first_name} {last_name}"</code>）、<code>join</code>（<code>true</code> 表示 <code>", "</code>，或一个分隔符）、<code>limit</code>（前几个值）、<code>single</code>（仅当恰好有一个值时）、<code>largest</code> + <code>take</code>（取某个键值最大的对象，再取它的某个键：最大的图片）、<code>divide</code>（毫秒换算为秒）和 <code>json</code>（文本是一个 JSON 列表）。
+- <strong><code>auth</code></strong>（可选）用于需要密钥的 API：<code>{"type": "client_credentials", "token_url": "https://…", "id_env": "EXAMPLE_ID", "secret_env": "EXAMPLE_SECRET"}</code>；密钥和 secret 从这些设置中读取，从不从文件中读取。</p>
+<p><code>app/metadata_sources/</code> 中的文件展示了每个选项的用法，一些国家的现成文件在 <code>examples/sources/</code> 中。年龄、主题和分类对所有来源都以同样的方式推导。添加网站前请阅读其条款，并让 <code>interval</code> 保持友好。</p>
+<h2 id="yoto-icon-pack">Yoto 图标包<a class="anchor" href="#yoto-icon-pack" title="Permanent link">#</a></h2>
+<p>Yoto ZIP 的音轨图标来自 Yoto 的公开图标库（约 500 个动物、交通工具、月亮等像素图标）。服务器不需要 Yoto 账号：你在任意一台电脑上下载一次图标包，然后复制到数据目录。</p>
 <pre><code class="language-bash"># any Yoto API access token, e.g. from a Yoto MYO tool you already use; it is not stored
 YOTO_TOKEN=… python tools/fetch_yoto_icons.py ./yoto-icons
 scp -r yoto-icons server:/opt/story-shelf/data/      # → DATA_DIR/yoto-icons/index.json + *.png
 </code></pre>
-<p>Without the pack, every track gets a pixel number. The icons are Yoto's; they are only used inside the ZIPs for your own Yoto cards.</p>
-<h2 id="put-on-my-yoto">Put on my Yoto<a class="anchor" href="#put-on-my-yoto" title="Permanent link">#</a></h2>
-<p>With <code>YOTO_CLIENT_ID</code> set, members can connect their <strong>own</strong> Yoto account (Settings → Yoto, or the button on a book page) and put a book on it with one tap, without a browser extension. <strong>The server never downloads or handles the audio</strong>, not even temporarily:</p>
+<p>没有图标包时，每条音轨都使用像素数字。这些图标属于 Yoto；它们只用于你自己的 Yoto 卡片的 ZIP 中。</p>
+<h2 id="put-on-my-yoto">放到我的 Yoto<a class="anchor" href="#put-on-my-yoto" title="Permanent link">#</a></h2>
+<p>设置 <code>YOTO_CLIENT_ID</code> 后，成员可以连接<strong>自己的</strong> Yoto 账号（设置 → Yoto，或图书页面上的按钮），点一下就能把书放上去，无需浏览器扩展。<strong>服务器从不下载或处理音频</strong>，哪怕是临时的：</p>
 <ul>
-<li>The first time, the member signs in to Telegram <strong>in their browser, with their own account</strong> (phone number, code, and their two-step password if they have one). The browser talks to Telegram directly; the session is kept in that browser only (IndexedDB) and never reaches the server. <em>Sign out of Telegram on this device</em> ends it.</li>
-<li>On <strong>Put on my Yoto</strong>, the browser reads the book's Yoto ZIP from the channel in pieces (or the post itself when it is a ZIP or one audio file) and uploads every track straight to Yoto. The member has to be in the channel; when they are not, the page says so. RAR and 7z posts without a Yoto ZIP cannot be read in the browser.</li>
-<li>Members can also choose a Yoto ZIP or audio files saved on their device instead.</li>
+<li>第一次使用时，成员<strong>在自己的浏览器中、用自己的账号</strong>登录 Telegram（手机号、验证码，以及两步验证密码，如果有的话）。浏览器直接与 Telegram 通信；会话只保存在该浏览器中（IndexedDB），从不到达服务器。<em>Sign out of Telegram on this device</em> 会结束会话。</li>
+<li>点击 <strong>放到我的 Yoto</strong> 时，浏览器从频道中分块读取该书的 Yoto ZIP（如果帖子本身就是 ZIP 或单个音频文件，则读取帖子本身），并把每条音轨直接上传到 Yoto。成员必须在频道中；不在时页面会提示。没有 Yoto ZIP 的 RAR 和 7z 帖子无法在浏览器中读取。</li>
+<li>成员也可以改为选择保存在自己设备上的 Yoto ZIP 或音频文件。</li>
 </ul>
-<p>The browser client is <a href="https://github.com/mtcute/mtcute">mtcute</a> (MIT), bundled in <code>app/static/vendor/</code> by <code>tools/tg-client/build.sh</code>; it loads only when someone taps the button. It only asks Yoto for the one-time upload addresses, then uploads the cover and an icon per track and creates the <em>Make Your Own</em> card. Books over 100 tracks become several cards. The member links the card to a blank Yoto card in the Yoto app. Progress shows on the book page and the member gets a notification when it is done.</p>
-<p>The page's Content-Security-Policy then allows the browser to connect to Yoto's upload address (<code>YOTO_UPLOAD_ORIGIN</code>, default <code>https://yoto-media-api-prod-uploads.s3.eu-west-2.amazonaws.com</code>) and to Telegram's web servers (<code>wss://*.web.telegram.org</code>), plus WebAssembly (<code>'wasm-unsafe-eval'</code>, for Telegram's encryption), and nothing else. Should Yoto ever move it, uploads fail with "Yoto gave an unexpected upload address" in the log; set <code>YOTO_UPLOAD_ORIGIN</code> to the new address.</p>
+<p>浏览器客户端是 <a href="https://github.com/mtcute/mtcute">mtcute</a>（MIT），由 <code>tools/tg-client/build.sh</code> 打包到 <code>app/static/vendor/</code> 中；只有当有人点按按钮时才会加载。它只向 Yoto 请求一次性上传地址，然后上传封面和每条音轨的图标，并创建 <em>Make Your Own</em> 卡片。超过 100 条音轨的图书会变成多张卡片。成员在 Yoto 应用中把这张卡片关联到一张空白 Yoto 卡片。进度显示在图书页面上，完成后成员会收到通知。</p>
+<p>此时页面的 Content-Security-Policy 允许浏览器连接 Yoto 的上传地址（<code>YOTO_UPLOAD_ORIGIN</code>，默认 <code>https://yoto-media-api-prod-uploads.s3.eu-west-2.amazonaws.com</code>）和 Telegram 的 Web 服务器（<code>wss://*.web.telegram.org</code>），外加 WebAssembly（<code>'wasm-unsafe-eval'</code>，用于 Telegram 的加密），除此之外一概不允许。如果 Yoto 将来迁移该地址，上传会失败，日志中出现“Yoto gave an unexpected upload address”；此时请把 <code>YOTO_UPLOAD_ORIGIN</code> 设为新地址。</p>
 <ol>
-<li>Sign in at <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a> and create an app (or use the one you have).</li>
-<li>Add <code>https://&lt;your SITE_URL&gt;/yoto/callback</code> as an <strong>Allowed Callback URL</strong>.</li>
-<li>Put its client ID in <code>.env</code> as <code>YOTO_CLIENT_ID</code> and restart.</li>
+<li>登录 <a href="https://dashboard.yoto.dev">dashboard.yoto.dev</a> 并创建一个应用（或使用已有的）。</li>
+<li>添加 <code>https://&lt;your SITE_URL&gt;/yoto/callback</code> 作为 <strong>Allowed Callback URL</strong>。</li>
+<li>把它的客户端 ID 写入 <code>.env</code> 的 <code>YOTO_CLIENT_ID</code>，然后重启。</li>
 </ol>
-<p>Members sign in at Yoto itself (OAuth with PKCE); the library never sees their Yoto password. It asks for <code>user:content:manage offline_access</code> only, stores the tokens encrypted with a key derived from <code>SECRET_KEY</code> (changing <code>SECRET_KEY</code> means everyone connects again), and uses them only for that member's own cards; they never reach the browser. <em>Disconnect Yoto</em> deletes them. Each member can have three books on their way at a time; an upload the browser does not finish is given up after 6 hours.</p>
-<p>Track icons: the icon an editor or administrator chose for that track (tap an icon in a book's track list; a contributor can do this for the books they added: an icon from Yoto's library, or an image of their own), else a matching icon from Yoto's public library when the icon pack is installed (no upload needed), else the icon the website shows for that track, else a pixel number. Each custom icon is uploaded once per member.</p>
-<p><strong>One card with several books (My cards).</strong> Members can put several books on one card: a whole series (<em>Make one Yoto card of this series</em> on a series page), or a few short stories (<em>Add to a card with more books</em> on a book's page). Every book becomes one chapter holding its tracks, so the player's skip button goes to the next book. A member can also choose some tracks of a book (<em>Or choose tracks</em>), for example a few songs of an album: each chosen track becomes a chapter of its own, and only the chosen tracks are put on the member's Yoto. The card's description lists its books and chosen tracks. Nothing is uploaded twice (the card page asks the server just before uploading what is still missing, per track). Yoto does not say how long it keeps uploads that are on no card, so before a card is put on Yoto the server asks Yoto, at most once a day per track, whether the tracks it uses are still there; tracks that are gone are uploaded again first: the card reuses the tracks that <em>Put on my Yoto</em> left on the member's account. A book that is not on the member's Yoto yet is put there first when they put the card on Yoto, by their browser with their own Telegram account (without a card of the book itself); without browser Telegram they put it on Yoto from its own page first. Yoto allows 100 tracks per card. Changing the card (order, books, cover) and pressing <em>Update the card on my Yoto</em> changes the same card. Deleting a card asks whether to delete it from the member's Yoto account too (ticked by default); the uploaded tracks stay on their account, so a new card can use them again.</p>
-<p>When someone changes a track icon, the cards that members made with <em>Put on my Yoto</em> are sent to Yoto again with the new icons, a minute after the last change. Only the icons change; the audio stays on Yoto. This also overwrites changes a member made to that card in the Yoto app (title, order). Cards made with the Yoto ZIP and the MYO Magic extension cannot be reached: those members import the ZIP again (an administrator can rebuild it with <em>Make Yoto ZIP again</em>).</p>
-<h2 id="data-directory">Data directory<a class="anchor" href="#data-directory" title="Permanent link">#</a></h2>
+<p>成员在 Yoto 本身登录（带 PKCE 的 OAuth）；图书馆从不接触他们的 Yoto 密码。它只请求 <code>user:content:manage offline_access</code>，用从 <code>SECRET_KEY</code> 派生的密钥加密保存令牌（修改 <code>SECRET_KEY</code> 意味着所有人都要重新连接），并且只把令牌用于该成员自己的卡片；令牌从不到达浏览器。<em>Disconnect Yoto</em> 会删除它们。每位成员同时最多可以有三本书在传送中；浏览器没有完成的上传会在 6 小时后放弃。</p>
+<p>音轨图标：编辑或管理员为该音轨选择的图标（在图书的音轨列表中点按图标；贡献者可以为自己添加的书这样做：选择 Yoto 图标库中的图标，或自己的图片）；否则，在安装了图标包时，使用 Yoto 公开图标库中匹配的图标（无需上传）；否则使用网站为该音轨显示的图标；否则使用像素数字。每个自定义图标对每位成员只上传一次。</p>
+<p><strong>一张卡片放多本书（My cards）。</strong> 成员可以把多本书放到一张卡片上：整个系列（系列页面上的 <em>Make one Yoto card of this series</em>），或几个短故事（图书页面上的 <em>Add to a card with more books</em>）。每本书成为一个包含其音轨的章节，因此播放器的跳过按钮会跳到下一本书。成员也可以选择一本书中的部分音轨（<em>Or choose tracks</em>），例如一张专辑里的几首歌：每条选中的音轨成为一个独立章节，只有选中的音轨会放到成员的 Yoto 上。卡片的说明会列出其中的书和选中的音轨。不会重复上传任何内容（卡片页面会在上传前逐条音轨询问服务器还缺什么）。Yoto 没有说明不在任何卡片上的上传内容会保留多久，因此在把卡片放到 Yoto 之前，服务器会询问 Yoto（每条音轨每天最多一次）所用的音轨是否还在；已经消失的音轨会先重新上传：卡片会复用 <em>放到我的 Yoto</em> 留在成员账号中的音轨。尚未在成员 Yoto 上的书，会在成员把卡片放到 Yoto 时先由其浏览器用其自己的 Telegram 账号放上去（不为该书单独创建卡片）；如果浏览器中没有 Telegram，成员需要先从该书自己的页面把它放到 Yoto。Yoto 每张卡片最多允许 100 条音轨。修改卡片（顺序、图书、封面）后按 <em>更新我 Yoto 上的卡片</em> 会更新同一张卡片。删除卡片时会询问是否也从成员的 Yoto 账号中删除（默认勾选）；已上传的音轨仍保留在账号中，新卡片可以再次使用它们。</p>
+<p>有人修改音轨图标后，成员通过 <em>放到我的 Yoto</em> 创建的卡片会在最后一次修改一分钟后带着新图标重新发送到 Yoto。只有图标会变化；音频仍留在 Yoto 上。这也会覆盖成员在 Yoto 应用中对该卡片所做的修改（标题、顺序）。用 Yoto ZIP 和 MYO Magic 扩展创建的卡片无法触及：这些成员需要重新导入 ZIP（管理员可以用 <em>重新生成 Yoto ZIP</em> 重建它）。</p>
+<h2 id="data-directory">数据目录<a class="anchor" href="#data-directory" title="Permanent link">#</a></h2>
 <pre><code>data/
 ├── library.db            SQLite database (members, books, reviews, …)
 ├── library.db-wal/-shm   SQLite write-ahead log
@@ -418,7 +418,7 @@ scp -r yoto-icons server:/opt/story-shelf/data/      # → DATA_DIR/yoto-icons/i
 ├── yoto-local/           Yoto ZIPs of local test imports (not in the channel)
 └── tmp/                  Working folder while processing (emptied automatically)
 </code></pre>
-<p>Owned by uid/gid <code>10001</code>, mode <code>700</code>.</p></div></article></div>
+<p>属主为 uid/gid <code>10001</code>，权限 <code>700</code>。</p></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · 面向家庭的私人有声书图书馆</span>
