@@ -38,142 +38,142 @@
     <ul><li><a href="../../docs/telegram.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/telegram.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/telegram.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/telegram.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/telegram.html" hreflang="es" lang="es" aria-current=true>Español</a></li><li><a href="../../fr/docs/telegram.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/telegram.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/telegram.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/telegram.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/telegram.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/telegram.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/telegram.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/telegram.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/telegram.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="Documentación"><ul><li><a href="index.html">Resumen</a></li></ul><h4>Para miembros</h4><ul><li><a href="help-start.html">Primeros pasos</a></li><li><a href="help-yoto.html">Poner un libro en tu Yoto</a></li><li><a href="help-cards.html">Varios libros en una tarjeta</a></li><li><a href="help-problems.html">Algo no funciona</a></li></ul><h4>Para administradores</h4><ul><li><a href="admin-guide.html">Guía de administración</a></li><li><a href="telegram.html" aria-current=page>Configurar Telegram</a></li><li><a href="configuration.html">Configuración</a></li><li><a href="security.html">Seguridad</a></li><li><a href="operations.html">Operación</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="telegram-setup">Telegram setup</h1><p class="note" lang="es">Esta página aún no está traducida, por eso se muestra en inglés.</p><nav class="toc" aria-label="En esta página">
+<div class="wrap docs"><aside aria-label="Documentación"><ul><li><a href="index.html">Resumen</a></li></ul><h4>Para miembros</h4><ul><li><a href="help-start.html">Primeros pasos</a></li><li><a href="help-yoto.html">Poner un libro en tu Yoto</a></li><li><a href="help-cards.html">Varios libros en una tarjeta</a></li><li><a href="help-problems.html">Algo no funciona</a></li></ul><h4>Para administradores</h4><ul><li><a href="admin-guide.html">Guía de administración</a></li><li><a href="telegram.html" aria-current=page>Configurar Telegram</a></li><li><a href="configuration.html">Configuración</a></li><li><a href="security.html">Seguridad</a></li><li><a href="operations.html">Operación</a></li></ul></aside><article class="doc"><h1 id="telegram-setup">Configurar Telegram</h1><nav class="toc" aria-label="En esta página">
 <ul>
-<li><a href="#1-api-id-and-hash">1. API id and hash</a></li>
-<li><a href="#2-create-the-bot">2. Create the bot</a></li>
-<li><a href="#3-create-the-channel">3. Create the channel</a><ul>
-<li><a href="#members-and-the-channel">Members and the channel</a></li>
+<li><a href="#1-api-id-and-hash">1. Id y hash de la API</a></li>
+<li><a href="#2-create-the-bot">2. Crea el bot</a></li>
+<li><a href="#3-create-the-channel">3. Crea el canal</a><ul>
+<li><a href="#members-and-the-channel">Los miembros y el canal</a></li>
 </ul>
 </li>
-<li><a href="#4-find-the-channel-id">4. Find the channel id</a><ul>
-<li><a href="#more-than-one-channel">More than one channel</a></li>
-<li><a href="#copy-books-from-a-read-only-channel">Copy books from a read-only channel</a></li>
-<li><a href="#one-off-copy-from-a-channel-where-you-cant-add-the-bot">One-off copy from a channel where you can't add the bot</a></li>
+<li><a href="#4-find-the-channel-id">4. Busca el id del canal</a><ul>
+<li><a href="#more-than-one-channel">Más de un canal</a></li>
+<li><a href="#copy-books-from-a-read-only-channel">Copiar libros de un canal de solo lectura</a></li>
+<li><a href="#one-off-copy-from-a-channel-where-you-cant-add-the-bot">Copia única de un canal al que no puedes añadir el bot</a></li>
 </ul>
 </li>
-<li><a href="#5-notifications-optional">5. Notifications (optional)</a><ul>
-<li><a href="#notifications-for-members">Notifications for members</a></li>
+<li><a href="#5-notifications-optional">5. Notificaciones (opcional)</a><ul>
+<li><a href="#notifications-for-members">Notificaciones para miembros</a></li>
 </ul>
 </li>
-<li><a href="#6-restart-and-check">6. Restart and check</a></li>
-<li><a href="#posting-books">Posting books</a></li>
-<li><a href="#yoto-zips">Yoto ZIPs</a></li>
+<li><a href="#6-restart-and-check">6. Reinicia y comprueba</a></li>
+<li><a href="#posting-books">Publicar libros</a></li>
+<li><a href="#yoto-zips">ZIP de Yoto</a></li>
 </ul>
 </nav>
-<p>Story Shelf reads one or more Telegram channels through a <strong>bot</strong>. The bot posts one kind of message there: a <strong>Yoto ZIP</strong> for each audiobook, as a reply to the original post (see <a href="#yoto-zips">Yoto ZIPs</a>). It never edits or deletes anyone else's posts. Four values are needed: <code>TG_API_ID</code>, <code>TG_API_HASH</code>, <code>TG_BOT_TOKEN</code> and <code>TG_CHANNEL</code>.</p>
+<p>Story Shelf lee uno o varios canales de Telegram a través de un <strong>bot</strong>. El bot solo publica allí un tipo de mensaje: un <strong>ZIP de Yoto</strong> para cada audiolibro, como respuesta a la publicación original (ver <a href="#yoto-zips">ZIP de Yoto</a>). Nunca edita ni borra publicaciones de otras personas. Necesitas cuatro valores: <code>TG_API_ID</code>, <code>TG_API_HASH</code>, <code>TG_BOT_TOKEN</code> y <code>TG_CHANNEL</code>.</p>
 <blockquote>
-<p>Why API keys <em>and</em> a bot? The normal Bot API can't download files larger than 20 MB. Story Shelf uses Telegram's MTProto protocol (via Telethon) with a bot login, which handles files up to 2 GB. MTProto needs an app id/hash, but the login itself is the bot, not your personal account.</p>
+<p>¿Por qué claves de API <em>y</em> un bot? La Bot API normal no puede descargar archivos de más de 20 MB. Story Shelf usa el protocolo MTProto de Telegram (con Telethon) con inicio de sesión de bot, que admite archivos de hasta 2 GB. MTProto necesita un id/hash de app, pero quien inicia sesión es el bot, no tu cuenta personal.</p>
 </blockquote>
-<h2 id="1-api-id-and-hash">1. API id and hash<a class="anchor" href="#1-api-id-and-hash" title="Permanent link">#</a></h2>
+<h2 id="1-api-id-and-hash">1. Id y hash de la API<a class="anchor" href="#1-api-id-and-hash" title="Permanent link">#</a></h2>
 <ol>
-<li>Go to <a href="https://my.telegram.org">https://my.telegram.org</a> and sign in with your phone number.</li>
-<li>Open <strong>API development tools</strong> and create an app (any name, e.g. "Story Shelf"; platform "Other").</li>
-<li>Copy <strong>App api_id</strong> → <code>TG_API_ID</code> and <strong>App api_hash</strong> → <code>TG_API_HASH</code>.</li>
+<li>Ve a <a href="https://my.telegram.org">https://my.telegram.org</a> e inicia sesión con tu número de teléfono.</li>
+<li>Abre <strong>API development tools</strong> y crea una app (cualquier nombre, p. ej. "Story Shelf"; plataforma "Other").</li>
+<li>Copia <strong>App api_id</strong> → <code>TG_API_ID</code> y <strong>App api_hash</strong> → <code>TG_API_HASH</code>.</li>
 </ol>
-<p>Treat the hash like a password. It is tied to your Telegram account.</p>
-<h2 id="2-create-the-bot">2. Create the bot<a class="anchor" href="#2-create-the-bot" title="Permanent link">#</a></h2>
+<p>Trata el hash como una contraseña. Está ligado a tu cuenta de Telegram.</p>
+<h2 id="2-create-the-bot">2. Crea el bot<a class="anchor" href="#2-create-the-bot" title="Permanent link">#</a></h2>
 <ol>
-<li>Open <strong>@BotFather</strong> in Telegram and send <code>/newbot</code>.</li>
-<li>Choose a name and a username (must end in <code>bot</code>).</li>
-<li>Copy the token → <code>TG_BOT_TOKEN</code>.</li>
-<li>Recommended hardening, also in @BotFather:
-   - <code>/setjoingroups</code> → <strong>Disable</strong>, so nobody can add your bot to other groups
+<li>Abre <strong>@BotFather</strong> en Telegram y envía <code>/newbot</code>.</li>
+<li>Elige un nombre y un nombre de usuario (debe terminar en <code>bot</code>).</li>
+<li>Copia el token → <code>TG_BOT_TOKEN</code>.</li>
+<li>Refuerzo recomendado, también en @BotFather:
+   - <code>/setjoingroups</code> → <strong>Disable</strong>, para que nadie pueda añadir tu bot a otros grupos
    - <code>/setprivacy</code> → <strong>Enable</strong></li>
 </ol>
-<h2 id="3-create-the-channel">3. Create the channel<a class="anchor" href="#3-create-the-channel" title="Permanent link">#</a></h2>
+<h2 id="3-create-the-channel">3. Crea el canal<a class="anchor" href="#3-create-the-channel" title="Permanent link">#</a></h2>
 <ol>
-<li>New Channel → choose a name → <strong>Private</strong>.</li>
-<li>Channel settings:
-   - <strong>Sign messages: off.</strong> Your name then doesn't appear under posts.
-   - <strong>Restrict saving content: off.</strong> Otherwise members can't download.
-   - Create an <strong>invite link</strong> (Invite links → Create). You can make one that requires admin approval ("Request admin approval") for extra control. Put it in <code>TG_CHANNEL_INVITE</code>.</li>
-<li><strong>Add the bot as administrator</strong>: Channel → Administrators → Add admin → search your bot. Give it only these rights, and switch every other one off:
-   - <strong>Post messages</strong>, for the Yoto ZIPs. Without it everything still works, but no Yoto ZIPs are made (the book shows the error in <em>Admin → Books</em>).
-   - <strong>Invite users via link</strong>, so members get in by themselves (see <em>Members and the channel</em> below).
-   - <strong>Ban users</strong>, so someone you delete or block in the library is also removed from the channel.</li>
+<li>Nuevo canal → elige un nombre → <strong>Privado</strong>.</li>
+<li>Ajustes del canal:
+   - <strong>Firmar mensajes: desactivado.</strong> Así tu nombre no aparece bajo las publicaciones.
+   - <strong>Restringir el guardado de contenido: desactivado.</strong> Si no, los miembros no pueden descargar.
+   - Crea un <strong>enlace de invitación</strong> (Enlaces de invitación → Crear). Puedes crear uno que requiera aprobación de un administrador ("Request admin approval") para tener más control. Ponlo en <code>TG_CHANNEL_INVITE</code>.</li>
+<li><strong>Añade el bot como administrador</strong>: Canal → Administradores → Añadir administrador → busca tu bot. Dale solo estos permisos y desactiva todos los demás:
+   - <strong>Publicar mensajes</strong>, para los ZIP de Yoto. Sin él todo sigue funcionando, pero no se generan ZIP de Yoto (el libro muestra el error en <em>Administración → Libros</em>).
+   - <strong>Invitar usuarios mediante enlace</strong>, para que los miembros entren por sí mismos (ver <em>Los miembros y el canal</em> más abajo).
+   - <strong>Expulsar usuarios</strong>, para que alguien a quien eliminas o bloqueas en la biblioteca también salga del canal.</li>
 </ol>
-<p>Leave <em>Edit messages of others</em> and <em>Delete messages of others</em> <strong>off</strong>: the bot can still remove its own posts, and nothing else. A bot only receives channel posts when it is an administrator. <em>Admin → Channel</em> warns when a right is missing.</p>
-<h3 id="members-and-the-channel">Members and the channel<a class="anchor" href="#members-and-the-channel" title="Permanent link">#</a></h3>
-<p>A member who connects Telegram (<em>Settings → Notifications → Connect Telegram</em>, one tap on a link that opens the bot) is known to the bot by their Telegram account. Nobody has to type a Telegram username.</p>
+<p>Deja <em>Editar mensajes de otros</em> y <em>Eliminar mensajes de otros</em> <strong>desactivados</strong>: el bot puede seguir quitando sus propias publicaciones, y nada más. Un bot solo recibe las publicaciones del canal si es administrador. <em>Administración → Canal</em> avisa cuando falta un permiso.</p>
+<h3 id="members-and-the-channel">Los miembros y el canal<a class="anchor" href="#members-and-the-channel" title="Permanent link">#</a></h3>
+<p>Un miembro que conecta Telegram (<em>Ajustes → Notifications → Connect Telegram</em>, un toque en un enlace que abre el bot) es conocido por el bot a través de su cuenta de Telegram. Nadie tiene que escribir un nombre de usuario de Telegram.</p>
 <ul>
-<li>The bot then sends them a <strong>personal invite link</strong> for every library channel. The link asks to join, and the bot <strong>lets them in at once</strong> because it knows the account. A join request from anyone else waits for you, as before.</li>
-<li>When you <strong>block</strong>, <strong>delete</strong> or <strong>decline</strong> someone in <em>Admin → Members</em>, or they delete their own account, the bot removes them from every library channel and voids their personal invite links. They stay banned there, so an old link does not bring them back; unblocking or approving them again lifts it and sends a fresh invite.</li>
-<li>A member who joins without the bot (with the general <code>TG_CHANNEL_INVITE</code> link) is still fine, but the library does not know which Telegram account is theirs: the member page says so, and you remove them from the channel yourself. Ask such members to connect Telegram in <em>Settings</em>; once everyone has, you can revoke the general link in Telegram.</li>
+<li>El bot le envía entonces un <strong>enlace de invitación personal</strong> para cada canal de la biblioteca. El enlace pide unirse, y el bot <strong>le deja entrar al instante</strong> porque conoce la cuenta. Una solicitud de cualquier otra persona espera a que la apruebes, como antes.</li>
+<li>Cuando <strong>bloqueas</strong>, <strong>eliminas</strong> o <strong>rechazas</strong> a alguien en <em>Administración → Miembros</em>, o esa persona elimina su propia cuenta, el bot la saca de cada canal de la biblioteca y anula sus enlaces de invitación personales. Queda expulsada allí, así que un enlace antiguo no la devuelve; desbloquearla o aprobarla de nuevo lo levanta y le envía una invitación nueva.</li>
+<li>Un miembro que se une sin el bot (con el enlace general <code>TG_CHANNEL_INVITE</code>) también está bien, pero la biblioteca no sabe qué cuenta de Telegram es la suya: la página del miembro lo indica, y tú lo sacas del canal manualmente. Pide a esos miembros que conecten Telegram en <em>Ajustes</em>; cuando todos lo hayan hecho, puedes revocar el enlace general en Telegram.</li>
 </ul>
-<h2 id="4-find-the-channel-id">4. Find the channel id<a class="anchor" href="#4-find-the-channel-id" title="Permanent link">#</a></h2>
-<p>Easiest: forward any post from the channel to <strong>@userinfobot</strong> or <strong>@RawDataBot</strong>. It shows an id like <code>-1001234567890</code>. Put that in <code>TG_CHANNEL</code>.</p>
-<p>For a public channel you can use <code>@channelname</code> instead.</p>
-<h3 id="more-than-one-channel">More than one channel<a class="anchor" href="#more-than-one-channel" title="Permanent link">#</a></h3>
-<p>List several channels, separated by commas. Give the invite links in the same order (leave a place empty for a channel without one):</p>
+<h2 id="4-find-the-channel-id">4. Busca el id del canal<a class="anchor" href="#4-find-the-channel-id" title="Permanent link">#</a></h2>
+<p>Lo más fácil: reenvía cualquier publicación del canal a <strong>@userinfobot</strong> o <strong>@RawDataBot</strong>. Te mostrará un id como <code>-1001234567890</code>. Ponlo en <code>TG_CHANNEL</code>.</p>
+<p>Para un canal público puedes usar <code>@channelname</code> en su lugar.</p>
+<h3 id="more-than-one-channel">Más de un canal<a class="anchor" href="#more-than-one-channel" title="Permanent link">#</a></h3>
+<p>Indica varios canales separados por comas. Da los enlaces de invitación en el mismo orden (deja un hueco vacío para un canal sin enlace):</p>
 <pre><code>TG_CHANNEL=-1001234567890,-1009876543210,@publicchannel
 TG_CHANNEL_INVITE=https://t.me/+AbCd,,https://t.me/publicchannel
 </code></pre>
 <ul>
-<li>Do steps 2–3 in <strong>every</strong> channel: the bot has to be an administrator of each one. A channel the bot cannot open is skipped and listed in <em>Admin → Channel</em>; the others keep working.</li>
-<li>All channels fill one library. The same file posted in two channels is imported once (the second post is a <em>skipped duplicate</em>).</li>
-<li>The Yoto ZIP is posted in the channel the book came from, and <em>Open in Telegram</em> links there. Members need to join that channel to open the post; <em>Settings</em> shows every invite link.</li>
-<li>The first channel is the main one: books imported before version 1.4 belong to it, so keep your existing channel first.</li>
+<li>Haz los pasos 2–3 en <strong>cada</strong> canal: el bot tiene que ser administrador de todos. Un canal que el bot no puede abrir se omite y aparece en <em>Administración → Canal</em>; los demás siguen funcionando.</li>
+<li>Todos los canales llenan una sola biblioteca. El mismo archivo publicado en dos canales se importa una vez (la segunda publicación es un <em>duplicado omitido</em>).</li>
+<li>El ZIP de Yoto se publica en el canal del que vino el libro, y <em>Abrir en Telegram</em> enlaza allí. Los miembros tienen que unirse a ese canal para abrir la publicación; <em>Ajustes</em> muestra todos los enlaces de invitación.</li>
+<li>El primer canal es el principal: los libros importados antes de la versión 1.4 le pertenecen, así que mantén tu canal actual en primer lugar.</li>
 </ul>
-<h3 id="copy-books-from-a-read-only-channel">Copy books from a read-only channel<a class="anchor" href="#copy-books-from-a-read-only-channel" title="Permanent link">#</a></h3>
-<p>If you already keep audiobooks in a channel of your own and want the bot to leave it untouched, list it in <code>TG_SOURCE_CHANNEL</code> instead (comma-separated for several):</p>
+<h3 id="copy-books-from-a-read-only-channel">Copiar libros de un canal de solo lectura<a class="anchor" href="#copy-books-from-a-read-only-channel" title="Permanent link">#</a></h3>
+<p>Si ya guardas audiolibros en un canal propio y quieres que el bot no lo toque, ponlo en <code>TG_SOURCE_CHANNEL</code> (separados por comas si son varios):</p>
 <pre><code>TG_CHANNEL=-1001234567890          # the library channel (members join this one)
 TG_SOURCE_CHANNEL=-1005555555555   # your own channel: read only
 </code></pre>
 <ul>
-<li>The bot <strong>never posts, edits or deletes anything</strong> in a source channel. It copies each book post there (the file, its caption and its cover photo) into the first <code>TG_CHANNEL</code> as a plain post, without a <em>Forwarded from</em> header, so members never see the source channel. The copy is imported like any other post and gets its Yoto ZIP there.</li>
-<li>On start the bot copies every book that is already in the source channel (oldest first, once each, a few seconds apart to stay within Telegram's limits), then copies new posts as they arrive. Editing a caption in the source channel updates the copy. Deleting a post in the source channel does <strong>not</strong> remove the copy.</li>
-<li>Only audiobook and book files are copied (with the cover photo that belongs to them), not chat messages or other photos. Files are re-sent by reference, so nothing is downloaded for the copy and there is no size limit.</li>
-<li>Only use channels whose files you may share with your members: everything in a source channel ends up in the library channel.</li>
-<li>Add the bot to the source channel as an administrator (a bot only sees channel posts as an administrator). It needs <strong>no rights</strong> there: switch them all off.</li>
+<li>El bot <strong>nunca publica, edita ni borra nada</strong> en un canal de origen. Copia cada publicación de libro de allí (el archivo, su texto y su foto de portada) al primer <code>TG_CHANNEL</code> como publicación normal, sin la cabecera <em>Reenviado de</em>, así que los miembros nunca ven el canal de origen. La copia se importa como cualquier otra publicación y recibe allí su ZIP de Yoto.</li>
+<li>Al arrancar, el bot copia todos los libros que ya están en el canal de origen (los más antiguos primero, cada uno una vez, con unos segundos entre ellos para respetar los límites de Telegram), y después copia las publicaciones nuevas a medida que llegan. Editar un texto en el canal de origen actualiza la copia. Borrar una publicación en el canal de origen <strong>no</strong> elimina la copia.</li>
+<li>Solo se copian archivos de audiolibros y libros (con la foto de portada que les corresponde), no mensajes de chat ni otras fotos. Los archivos se reenvían por referencia, así que no se descarga nada para la copia y no hay límite de tamaño.</li>
+<li>Usa solo canales cuyos archivos puedas compartir con tus miembros: todo lo que haya en un canal de origen acaba en el canal de la biblioteca.</li>
+<li>Añade el bot al canal de origen como administrador (un bot solo ve las publicaciones del canal siendo administrador). Allí <strong>no necesita ningún permiso</strong>: desactívalos todos.</li>
 </ul>
-<h3 id="one-off-copy-from-a-channel-where-you-cant-add-the-bot">One-off copy from a channel where you can't add the bot<a class="anchor" href="#one-off-copy-from-a-channel-where-you-cant-add-the-bot" title="Permanent link">#</a></h3>
-<p>If you are only a member of a channel (so the bot can't join it), <code>tools/copy_channel.py</code> copies its book posts once into your library channel with <strong>your own account</strong>, on your own computer:</p>
+<h3 id="one-off-copy-from-a-channel-where-you-cant-add-the-bot">Copia única de un canal al que no puedes añadir el bot<a class="anchor" href="#one-off-copy-from-a-channel-where-you-cant-add-the-bot" title="Permanent link">#</a></h3>
+<p>Si solo eres miembro de un canal (así que el bot no puede unirse), <code>tools/copy_channel.py</code> copia una vez sus publicaciones de libros a tu canal de la biblioteca con <strong>tu propia cuenta</strong>, en tu propio ordenador:</p>
 <pre><code>python tools/copy_channel.py --from @somechannel --to -1001234567890 --dry-run   # list first
 python tools/copy_channel.py --from @somechannel --to -1001234567890
 </code></pre>
-<p>It asks for <code>TG_API_ID</code>/<code>TG_API_HASH</code> (or reads them from the environment), your phone number and the login code. The login is kept in memory only and ended when the script finishes; nothing is stored on the server. Running it again copies only new posts. Only copy material you may share with your members.</p>
-<h2 id="5-notifications-optional">5. Notifications (optional)<a class="anchor" href="#5-notifications-optional" title="Permanent link">#</a></h2>
-<p>To get a message for new access requests and feedback:
-1. Send any message to <strong>@userinfobot</strong> to see your own user id → <code>TG_ADMIN_CHAT</code>.
-2. Open <em>your</em> bot and press <strong>Start</strong> once, otherwise the bot isn't allowed to message you.
-3. Test it in <strong>Admin → Channel → Send test notification</strong>.</p>
-<h3 id="notifications-for-members">Notifications for members<a class="anchor" href="#notifications-for-members" title="Permanent link">#</a></h3>
-<p>Members can connect Telegram in <em>Settings → Notifications</em>: they get a one-time link to your bot, press <strong>Start</strong>, and from then on the bot sends them their notifications (new books in series and by authors they follow, news about their requests, a book that is on their Yoto). <code>/stop</code> in the bot turns it off. The bot only answers <code>/start</code> and <code>/stop</code>; it reads no other private messages.</p>
-<h2 id="6-restart-and-check">6. Restart and check<a class="anchor" href="#6-restart-and-check" title="Permanent link">#</a></h2>
-<p>Restart the container. <strong>Admin → Channel</strong> should show <em>Connected</em>, and every existing file in the channel is imported. A large channel can take a while: each file is downloaded once to read its tracks and make a preview, then deleted again.</p>
-<p>The Telegram login session is stored in <code>data/telegram.session</code>. Keep it private, because it acts as the bot's login.</p>
+<p>Te pide <code>TG_API_ID</code>/<code>TG_API_HASH</code> (o los lee del entorno), tu número de teléfono y el código de acceso. La sesión solo se guarda en memoria y se cierra cuando termina el script; no se guarda nada en el servidor. Si lo vuelves a ejecutar, solo copia las publicaciones nuevas. Copia solo material que puedas compartir con tus miembros.</p>
+<h2 id="5-notifications-optional">5. Notificaciones (opcional)<a class="anchor" href="#5-notifications-optional" title="Permanent link">#</a></h2>
+<p>Para recibir un mensaje con las nuevas solicitudes de acceso y los comentarios:
+1. Envía cualquier mensaje a <strong>@userinfobot</strong> para ver tu propio id de usuario → <code>TG_ADMIN_CHAT</code>.
+2. Abre <em>tu</em> bot y pulsa <strong>Start</strong> una vez; si no, el bot no tiene permiso para escribirte.
+3. Pruébalo en <strong>Administración → Canal → Enviar notificación de prueba</strong>.</p>
+<h3 id="notifications-for-members">Notificaciones para miembros<a class="anchor" href="#notifications-for-members" title="Permanent link">#</a></h3>
+<p>Los miembros pueden conectar Telegram en <em>Ajustes → Notifications</em>: reciben un enlace de un solo uso a tu bot, pulsan <strong>Start</strong>, y desde entonces el bot les envía sus notificaciones (libros nuevos de series y autores que siguen, novedades sobre sus solicitudes, un libro que ya está en su Yoto). <code>/stop</code> en el bot lo desactiva. El bot solo responde a <code>/start</code> y <code>/stop</code>; no lee ningún otro mensaje privado.</p>
+<h2 id="6-restart-and-check">6. Reinicia y comprueba<a class="anchor" href="#6-restart-and-check" title="Permanent link">#</a></h2>
+<p>Reinicia el contenedor. <strong>Administración → Canal</strong> debería mostrar <em>Conectado</em>, y se importan todos los archivos que ya hay en el canal. Un canal grande puede tardar un rato: cada archivo se descarga una vez para leer sus pistas y crear un avance, y luego se borra.</p>
+<p>La sesión de Telegram se guarda en <code>data/telegram.session</code>. Mantenla en privado, porque funciona como el inicio de sesión del bot.</p>
 <hr />
-<h2 id="posting-books">Posting books<a class="anchor" href="#posting-books" title="Permanent link">#</a></h2>
-<p>Upload the file to the channel, or use <strong>Admin → Upload a book</strong> on the site: the bot then posts it for you (see the <a href="admin-guide.html#upload-a-book">admin guide</a>).</p>
+<h2 id="posting-books">Publicar libros<a class="anchor" href="#posting-books" title="Permanent link">#</a></h2>
+<p>Sube el archivo al canal, o usa <strong>Administración → Upload a book</strong> en el sitio: el bot lo publica por ti (ver la <a href="admin-guide.html#upload-a-book">guía de administración</a>).</p>
 <table>
 <thead>
 <tr>
-<th>What</th>
-<th>Result</th>
+<th>Qué</th>
+<th>Resultado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ZIP / 7Z / RAR with MP3/M4A/… tracks</td>
-<td>Track list from the files (natural sort), cover from embedded art or an image in the archive</td>
+<td>ZIP / 7Z / RAR con pistas MP3/M4A/…</td>
+<td>Lista de pistas a partir de los archivos (orden natural), portada de la imagen incrustada o de una imagen del archivo</td>
 </tr>
 <tr>
-<td>One MP3 / M4B / M4A</td>
-<td>Chapters from the file (if any), embedded cover</td>
+<td>Un MP3 / M4B / M4A</td>
+<td>Capítulos del archivo (si los tiene), portada incrustada</td>
 </tr>
 <tr>
-<td>ZIP with tracks <strong>and</strong> a PDF/EPUB</td>
-<td>Type <em>Audio + book</em></td>
+<td>ZIP con pistas <strong>y</strong> un PDF/EPUB</td>
+<td>Tipo <em>Audio + libro</em></td>
 </tr>
 <tr>
-<td>PDF / EPUB only</td>
-<td>Type <em>Book</em></td>
+<td>Solo PDF / EPUB</td>
+<td>Tipo <em>Libro</em></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Cover</strong>: post a photo just <em>before</em> the file, in the same album, or as a <em>reply</em> to the file. Without one, the app uses the cover from a confident match in one of the <a href="configuration.html#metadata-sources">metadata sources</a>, then the embedded cover or an image in the archive.</p>
-<p><strong>Title and author</strong> come from the file name <code>Author - Title.zip</code> and the audio tags. Narrator, description, series, publisher, ISBN and category are filled in from the metadata sources when the match is confident (see <a href="configuration.html#metadata-sources">configuration</a>). Override anything with a caption:</p>
+<p><strong>Portada</strong>: publica una foto justo <em>antes</em> del archivo, en el mismo álbum, o como <em>respuesta</em> al archivo. Si no hay, la app usa la portada de una coincidencia segura en una de las <a href="configuration.html#metadata-sources">fuentes de metadatos</a>, y si no, la portada incrustada o una imagen del archivo.</p>
+<p><strong>Título y autor</strong> salen del nombre de archivo <code>Author - Title.zip</code> y de las etiquetas de audio. Narrador, descripción, serie, editorial, ISBN y categoría se completan con las fuentes de metadatos cuando la coincidencia es segura (ver <a href="configuration.html#metadata-sources">configuración</a>). Puedes sobrescribir lo que quieras con un texto:</p>
 <pre><code>Title: The Little Lighthouse
 Author: Mara Holt
 Narrator: Sam Reed
@@ -185,14 +185,14 @@ Part: 1
 
 A small lighthouse keeps the harbour safe through a stormy night…
 </code></pre>
-<p>Keys in other languages work when that language has a word list (its <code>caption_keys</code>). <code>Themes: dinosaurs, space</code> sets the themes; theme words from the word lists are recognised too. Hashtags are a shortcut: <code>#en #fr</code> for the language, <code>#3-5</code> for the age, <code>#bedtime #animals …</code> for the category and themes, <code>#podcast</code> for the type. Any other text becomes the description.</p>
-<p>Without a caption, the age comes from the metadata source (Storytel's "3 to 6 years" tags) or from the description ("from 4 years", "ages 6-8"), the series from the source or from the title ("Moon Fox 3 - …", "… (Harbour Tales #2)", or a series that is already in the library), and the themes from the source's tags and the title.</p>
-<p><strong>Posting the same book twice</strong> is harmless: exact copies are skipped automatically (see the <a href="admin-guide.html#duplicates">admin guide</a>).</p>
-<p><strong>Editing the caption later</strong> updates the library automatically. <strong>Deleting the post</strong> hides the book (and <em>Admin → Maintenance</em> can clean those up).</p>
-<p>Categories: adventure, animals, bedtime, biography, childrens, christian, classics, comics, fairy-tales, fantasy, fiction, history, holidays, humor, learning, music, mystery, mythology, nonfiction, picture-books, poetry, science, science-fiction, sports, travel, young-adult, other.</p>
-<h2 id="yoto-zips">Yoto ZIPs<a class="anchor" href="#yoto-zips" title="Permanent link">#</a></h2>
-<p>For families with Yoto players, every audiobook is also offered as a <strong>Yoto ZIP</strong>: one archive that the free browser extension <a href="https://chromewebstore.google.com/detail/yoto-myo-magic/iehnjhgdgfepcjlbfkpngibijmffcmpp">Yoto MYO Magic</a> imports in one go (on my.yotoplay.com: <em>Make Your Own → Import Playlist</em>). After processing a post, the bot replies to it with that ZIP. On the book page members then see <strong>Download for Yoto</strong>, and the original file stays available next to it.</p>
-<p>What is in the ZIP:</p>
+<p>Las claves en otros idiomas funcionan cuando ese idioma tiene una lista de palabras (sus <code>caption_keys</code>). <code>Themes: dinosaurs, space</code> fija los temas; las palabras de tema de las listas de palabras también se reconocen. Los hashtags son un atajo: <code>#en #fr</code> para el idioma, <code>#3-5</code> para la edad, <code>#bedtime #animals …</code> para la categoría y los temas, <code>#podcast</code> para el tipo. Cualquier otro texto se convierte en la descripción.</p>
+<p>Sin texto, la edad sale de la fuente de metadatos (las etiquetas "de 3 a 6 años" de Storytel) o de la descripción ("a partir de 4 años", "de 6 a 8 años"), la serie de la fuente o del título ("Moon Fox 3 - …", "… (Harbour Tales #2)", o una serie que ya está en la biblioteca), y los temas de las etiquetas de la fuente y del título.</p>
+<p><strong>Publicar el mismo libro dos veces</strong> no pasa nada: las copias exactas se omiten automáticamente (ver la <a href="admin-guide.html#duplicates">guía de administración</a>).</p>
+<p><strong>Editar el texto después</strong> actualiza la biblioteca automáticamente. <strong>Borrar la publicación</strong> oculta el libro (y <em>Administración → Mantenimiento</em> puede limpiarlos).</p>
+<p>Categorías: adventure, animals, bedtime, biography, childrens, christian, classics, comics, fairy-tales, fantasy, fiction, history, holidays, humor, learning, music, mystery, mythology, nonfiction, picture-books, poetry, science, science-fiction, sports, travel, young-adult, other.</p>
+<h2 id="yoto-zips">ZIP de Yoto<a class="anchor" href="#yoto-zips" title="Permanent link">#</a></h2>
+<p>Para las familias con reproductores Yoto, cada audiolibro se ofrece también como <strong>ZIP de Yoto</strong>: un archivo que la extensión gratuita para navegador <a href="https://chromewebstore.google.com/detail/yoto-myo-magic/iehnjhgdgfepcjlbfkpngibijmffcmpp">Yoto MYO Magic</a> importa de una vez (en my.yotoplay.com: <em>Make Your Own → Import Playlist</em>). Después de procesar una publicación, el bot responde a ella con ese ZIP. En la página del libro, los miembros ven entonces <strong>Descargar para Yoto</strong>, y el archivo original sigue disponible al lado.</p>
+<p>Qué contiene el ZIP:</p>
 <pre><code>Book title/
 ├── cover.jpg            the book's cover, large enough for the extension to use it as card art
 ├── 01 - Track title.mp3 the tracks in order (formats Yoto can't play are converted to MP3)
@@ -200,13 +200,13 @@ A small lighthouse keeps the harbour safe through a stormy night…
 └── icons/01.png …       a 16×16 icon per track
 </code></pre>
 <ul>
-<li><strong>Icons</strong>: a track whose title clearly names something (a dragon, the moon, a train…, in English or in the book's language when it has a word list) gets the matching icon from Yoto's public icon library; every other track gets a pixel number. The icon library is an optional pack in <code>DATA_DIR/yoto-icons</code> (see <a href="configuration.html#yoto-icon-pack">configuration</a>); without it, all tracks get numbers.</li>
-<li><strong>One long file</strong> (an M4B, say) is cut at its chapters, or into parts of about an hour when it has none.</li>
-<li><strong>More than 100 tracks</strong> (the limit of a Yoto card) or larger than <code>YOTO_MAX_ZIP_MB</code>: the book is split into several ZIPs, <em>part 1 of 2</em> and so on.</li>
-<li><strong>Already a good Yoto ZIP?</strong> When the uploaded ZIP already has a numbered icon for every track and a cover, it is not repackaged: <em>Download for Yoto</em> points at the original post.</li>
-<li>Changing the audio (a new file in the post) makes a new ZIP and deletes the old one. <em>Admin → Books → Make Yoto ZIP again</em> does that by hand, also in bulk; the overview tells you which books have none yet.</li>
-<li>The bot's own posts are never imported as books.</li>
-</ul></div></article></div>
+<li><strong>Iconos</strong>: una pista cuyo título nombra claramente algo (un dragón, la luna, un tren…, en inglés o en el idioma del libro si tiene una lista de palabras) recibe el icono correspondiente de la biblioteca pública de iconos de Yoto; las demás pistas reciben un número en píxeles. La biblioteca de iconos es un paquete opcional en <code>DATA_DIR/yoto-icons</code> (ver <a href="configuration.html#yoto-icon-pack">configuración</a>); sin él, todas las pistas reciben números.</li>
+<li><strong>Un archivo largo</strong> (un M4B, por ejemplo) se corta por sus capítulos, o en partes de una hora aproximadamente si no tiene.</li>
+<li><strong>Más de 100 pistas</strong> (el límite de una tarjeta Yoto) o más grande que <code>YOTO_MAX_ZIP_MB</code>: el libro se reparte en varios ZIP, <em>parte 1 de 2</em>, etc.</li>
+<li><strong>¿Ya es un buen ZIP de Yoto?</strong> Si el ZIP subido ya tiene un icono numerado para cada pista y una portada, no se vuelve a empaquetar: <em>Descargar para Yoto</em> apunta a la publicación original.</li>
+<li>Si cambia el audio (un archivo nuevo en la publicación), se crea un ZIP nuevo y se borra el antiguo. <em>Administración → Libros → Volver a crear el ZIP de Yoto</em> lo hace a mano, también para muchos libros a la vez; el resumen indica qué libros aún no tienen uno.</li>
+<li>Las publicaciones del propio bot nunca se importan como libros.</li>
+</ul></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · una biblioteca privada de audiolibros para familias</span>

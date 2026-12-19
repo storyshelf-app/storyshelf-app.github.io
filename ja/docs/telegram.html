@@ -38,142 +38,142 @@
     <ul><li><a href="../../docs/telegram.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/telegram.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/telegram.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/telegram.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/telegram.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/telegram.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/telegram.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/telegram.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/telegram.html" hreflang="ja" lang="ja" aria-current=true>日本語</a></li><li><a href="../../nl/docs/telegram.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/telegram.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/telegram.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/telegram.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/telegram.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="ドキュメント"><ul><li><a href="index.html">概要</a></li></ul><h4>メンバー向け</h4><ul><li><a href="help-start.html">はじめに</a></li><li><a href="help-yoto.html">本をYotoに入れる</a></li><li><a href="help-cards.html">1枚のカードに複数の本</a></li><li><a href="help-problems.html">うまくいかないとき</a></li></ul><h4>管理者向け</h4><ul><li><a href="admin-guide.html">管理者ガイド</a></li><li><a href="telegram.html" aria-current=page>Telegramの設定</a></li><li><a href="configuration.html">構成</a></li><li><a href="security.html">セキュリティ</a></li><li><a href="operations.html">運用</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="telegram-setup">Telegram setup</h1><p class="note" lang="ja">このページはまだ翻訳されていないため、英語で表示しています。</p><nav class="toc" aria-label="このページの内容">
+<div class="wrap docs"><aside aria-label="ドキュメント"><ul><li><a href="index.html">概要</a></li></ul><h4>メンバー向け</h4><ul><li><a href="help-start.html">はじめに</a></li><li><a href="help-yoto.html">本をYotoに入れる</a></li><li><a href="help-cards.html">1枚のカードに複数の本</a></li><li><a href="help-problems.html">うまくいかないとき</a></li></ul><h4>管理者向け</h4><ul><li><a href="admin-guide.html">管理者ガイド</a></li><li><a href="telegram.html" aria-current=page>Telegramの設定</a></li><li><a href="configuration.html">構成</a></li><li><a href="security.html">セキュリティ</a></li><li><a href="operations.html">運用</a></li></ul></aside><article class="doc"><h1 id="telegram-setup">Telegram の設定</h1><nav class="toc" aria-label="このページの内容">
 <ul>
-<li><a href="#1-api-id-and-hash">1. API id and hash</a></li>
-<li><a href="#2-create-the-bot">2. Create the bot</a></li>
-<li><a href="#3-create-the-channel">3. Create the channel</a><ul>
-<li><a href="#members-and-the-channel">Members and the channel</a></li>
+<li><a href="#1-api-id-and-hash">1. API の id と hash</a></li>
+<li><a href="#2-create-the-bot">2. ボットを作成する</a></li>
+<li><a href="#3-create-the-channel">3. チャンネルを作成する</a><ul>
+<li><a href="#members-and-the-channel">メンバーとチャンネル</a></li>
 </ul>
 </li>
-<li><a href="#4-find-the-channel-id">4. Find the channel id</a><ul>
-<li><a href="#more-than-one-channel">More than one channel</a></li>
-<li><a href="#copy-books-from-a-read-only-channel">Copy books from a read-only channel</a></li>
-<li><a href="#one-off-copy-from-a-channel-where-you-cant-add-the-bot">One-off copy from a channel where you can't add the bot</a></li>
+<li><a href="#4-find-the-channel-id">4. チャンネル id を調べる</a><ul>
+<li><a href="#more-than-one-channel">複数のチャンネル</a></li>
+<li><a href="#copy-books-from-a-read-only-channel">読み取り専用のチャンネルから本をコピーする</a></li>
+<li><a href="#one-off-copy-from-a-channel-where-you-cant-add-the-bot">ボットを追加できないチャンネルから 1 回だけコピーする</a></li>
 </ul>
 </li>
-<li><a href="#5-notifications-optional">5. Notifications (optional)</a><ul>
-<li><a href="#notifications-for-members">Notifications for members</a></li>
+<li><a href="#5-notifications-optional">5. 通知（任意）</a><ul>
+<li><a href="#notifications-for-members">メンバー向けの通知</a></li>
 </ul>
 </li>
-<li><a href="#6-restart-and-check">6. Restart and check</a></li>
-<li><a href="#posting-books">Posting books</a></li>
-<li><a href="#yoto-zips">Yoto ZIPs</a></li>
+<li><a href="#6-restart-and-check">6. 再起動して確認する</a></li>
+<li><a href="#posting-books">本を投稿する</a></li>
+<li><a href="#yoto-zips">Yoto ZIP</a></li>
 </ul>
 </nav>
-<p>Story Shelf reads one or more Telegram channels through a <strong>bot</strong>. The bot posts one kind of message there: a <strong>Yoto ZIP</strong> for each audiobook, as a reply to the original post (see <a href="#yoto-zips">Yoto ZIPs</a>). It never edits or deletes anyone else's posts. Four values are needed: <code>TG_API_ID</code>, <code>TG_API_HASH</code>, <code>TG_BOT_TOKEN</code> and <code>TG_CHANNEL</code>.</p>
+<p>Story Shelf は <strong>ボット</strong> を通じて 1 つ以上の Telegram チャンネルを読み取ります。ボットがそこに投稿するのは 1 種類のメッセージだけです。オーディオブックごとの <strong>Yoto ZIP</strong> で、元の投稿への返信として投稿します（<a href="#yoto-zips">Yoto ZIP</a> を参照）。他の人の投稿を編集したり削除したりすることはありません。必要な値は 4 つです：<code>TG_API_ID</code>、<code>TG_API_HASH</code>、<code>TG_BOT_TOKEN</code>、<code>TG_CHANNEL</code>。</p>
 <blockquote>
-<p>Why API keys <em>and</em> a bot? The normal Bot API can't download files larger than 20 MB. Story Shelf uses Telegram's MTProto protocol (via Telethon) with a bot login, which handles files up to 2 GB. MTProto needs an app id/hash, but the login itself is the bot, not your personal account.</p>
+<p>なぜ API キー<em>と</em>ボットの両方が必要なのか？ 通常の Bot API では 20 MB を超えるファイルをダウンロードできません。Story Shelf は Telegram の MTProto プロトコル（Telethon 経由）をボットのログインで使うため、2 GB までのファイルを扱えます。MTProto にはアプリの id/hash が必要ですが、ログインするのはボットであり、あなたの個人アカウントではありません。</p>
 </blockquote>
-<h2 id="1-api-id-and-hash">1. API id and hash<a class="anchor" href="#1-api-id-and-hash" title="Permanent link">#</a></h2>
+<h2 id="1-api-id-and-hash">1. API の id と hash<a class="anchor" href="#1-api-id-and-hash" title="Permanent link">#</a></h2>
 <ol>
-<li>Go to <a href="https://my.telegram.org">https://my.telegram.org</a> and sign in with your phone number.</li>
-<li>Open <strong>API development tools</strong> and create an app (any name, e.g. "Story Shelf"; platform "Other").</li>
-<li>Copy <strong>App api_id</strong> → <code>TG_API_ID</code> and <strong>App api_hash</strong> → <code>TG_API_HASH</code>.</li>
+<li><a href="https://my.telegram.org">https://my.telegram.org</a> を開き、電話番号でログインします。</li>
+<li><strong>API development tools</strong> を開いてアプリを作成します（名前は自由、例：「Story Shelf」。プラットフォームは「Other」）。</li>
+<li><strong>App api_id</strong> → <code>TG_API_ID</code>、<strong>App api_hash</strong> → <code>TG_API_HASH</code> にコピーします。</li>
 </ol>
-<p>Treat the hash like a password. It is tied to your Telegram account.</p>
-<h2 id="2-create-the-bot">2. Create the bot<a class="anchor" href="#2-create-the-bot" title="Permanent link">#</a></h2>
+<p>hash はパスワードと同じように扱ってください。あなたの Telegram アカウントに結びついています。</p>
+<h2 id="2-create-the-bot">2. ボットを作成する<a class="anchor" href="#2-create-the-bot" title="Permanent link">#</a></h2>
 <ol>
-<li>Open <strong>@BotFather</strong> in Telegram and send <code>/newbot</code>.</li>
-<li>Choose a name and a username (must end in <code>bot</code>).</li>
-<li>Copy the token → <code>TG_BOT_TOKEN</code>.</li>
-<li>Recommended hardening, also in @BotFather:
-   - <code>/setjoingroups</code> → <strong>Disable</strong>, so nobody can add your bot to other groups
+<li>Telegram で <strong>@BotFather</strong> を開き、<code>/newbot</code> を送ります。</li>
+<li>名前とユーザー名を決めます（ユーザー名は <code>bot</code> で終わる必要があります）。</li>
+<li>トークンをコピー → <code>TG_BOT_TOKEN</code>。</li>
+<li>推奨される強化設定（これも @BotFather で）：
+   - <code>/setjoingroups</code> → <strong>Disable</strong>：誰もあなたのボットを他のグループに追加できなくなります
    - <code>/setprivacy</code> → <strong>Enable</strong></li>
 </ol>
-<h2 id="3-create-the-channel">3. Create the channel<a class="anchor" href="#3-create-the-channel" title="Permanent link">#</a></h2>
+<h2 id="3-create-the-channel">3. チャンネルを作成する<a class="anchor" href="#3-create-the-channel" title="Permanent link">#</a></h2>
 <ol>
-<li>New Channel → choose a name → <strong>Private</strong>.</li>
-<li>Channel settings:
-   - <strong>Sign messages: off.</strong> Your name then doesn't appear under posts.
-   - <strong>Restrict saving content: off.</strong> Otherwise members can't download.
-   - Create an <strong>invite link</strong> (Invite links → Create). You can make one that requires admin approval ("Request admin approval") for extra control. Put it in <code>TG_CHANNEL_INVITE</code>.</li>
-<li><strong>Add the bot as administrator</strong>: Channel → Administrators → Add admin → search your bot. Give it only these rights, and switch every other one off:
-   - <strong>Post messages</strong>, for the Yoto ZIPs. Without it everything still works, but no Yoto ZIPs are made (the book shows the error in <em>Admin → Books</em>).
-   - <strong>Invite users via link</strong>, so members get in by themselves (see <em>Members and the channel</em> below).
-   - <strong>Ban users</strong>, so someone you delete or block in the library is also removed from the channel.</li>
+<li>新しいチャンネル → 名前を決める → <strong>非公開</strong>。</li>
+<li>チャンネルの設定：
+   - <strong>メッセージに署名：オフ。</strong> 投稿の下にあなたの名前が表示されなくなります。
+   - <strong>コンテンツの保存を制限：オフ。</strong> オンだとメンバーがダウンロードできません。
+   - <strong>招待リンク</strong> を作成します（招待リンク → 作成）。より細かく管理したい場合は、管理者の承認が必要なリンク（「Request admin approval」）も作れます。これを <code>TG_CHANNEL_INVITE</code> に設定します。</li>
+<li><strong>ボットを管理者として追加</strong>：チャンネル → 管理者 → 管理者を追加 → ボットを検索。次の権限だけを与え、それ以外はすべてオフにします：
+   - <strong>メッセージの投稿</strong>：Yoto ZIP のため。これがなくてもすべて動きますが、Yoto ZIP は作られません（本の <em>管理 → 本</em> にエラーが表示されます）。
+   - <strong>リンクでユーザーを招待</strong>：メンバーが自分で参加できるようにするため（下の <em>メンバーとチャンネル</em> を参照）。
+   - <strong>ユーザーをBAN</strong>：ライブラリで削除またはブロックした人をチャンネルからも外すため。</li>
 </ol>
-<p>Leave <em>Edit messages of others</em> and <em>Delete messages of others</em> <strong>off</strong>: the bot can still remove its own posts, and nothing else. A bot only receives channel posts when it is an administrator. <em>Admin → Channel</em> warns when a right is missing.</p>
-<h3 id="members-and-the-channel">Members and the channel<a class="anchor" href="#members-and-the-channel" title="Permanent link">#</a></h3>
-<p>A member who connects Telegram (<em>Settings → Notifications → Connect Telegram</em>, one tap on a link that opens the bot) is known to the bot by their Telegram account. Nobody has to type a Telegram username.</p>
+<p><em>他人のメッセージを編集</em> と <em>他人のメッセージを削除</em> は <strong>オフ</strong> のままにします。ボットは自分の投稿を削除することはでき、それ以外は何もできません。ボットがチャンネルの投稿を受け取れるのは管理者のときだけです。権限が足りないときは <em>管理 → チャンネル</em> に警告が出ます。</p>
+<h3 id="members-and-the-channel">メンバーとチャンネル<a class="anchor" href="#members-and-the-channel" title="Permanent link">#</a></h3>
+<p>Telegram を連携したメンバー（<em>設定 → Notifications → Connect Telegram</em>、ボットを開くリンクを 1 回タップ）は、ボットに Telegram アカウントで認識されます。誰も Telegram のユーザー名を入力する必要はありません。</p>
 <ul>
-<li>The bot then sends them a <strong>personal invite link</strong> for every library channel. The link asks to join, and the bot <strong>lets them in at once</strong> because it knows the account. A join request from anyone else waits for you, as before.</li>
-<li>When you <strong>block</strong>, <strong>delete</strong> or <strong>decline</strong> someone in <em>Admin → Members</em>, or they delete their own account, the bot removes them from every library channel and voids their personal invite links. They stay banned there, so an old link does not bring them back; unblocking or approving them again lifts it and sends a fresh invite.</li>
-<li>A member who joins without the bot (with the general <code>TG_CHANNEL_INVITE</code> link) is still fine, but the library does not know which Telegram account is theirs: the member page says so, and you remove them from the channel yourself. Ask such members to connect Telegram in <em>Settings</em>; once everyone has, you can revoke the general link in Telegram.</li>
+<li>ボットはそのメンバーに、ライブラリの各チャンネルの <strong>個人用招待リンク</strong> を送ります。リンクから参加リクエストが送られ、ボットはアカウントを知っているので <strong>すぐに承認します</strong>。それ以外の人からのリクエストは、これまでどおりあなたの承認を待ちます。</li>
+<li><em>管理 → メンバー</em> で誰かを <strong>ブロック</strong>、<strong>削除</strong>、<strong>却下</strong> したとき、またはその人が自分のアカウントを削除したとき、ボットはその人をライブラリのすべてのチャンネルから外し、個人用招待リンクを無効にします。その人はチャンネルで BAN されたままなので、古いリンクでは戻れません。ブロック解除や再承認で BAN が解かれ、新しい招待が送られます。</li>
+<li>ボットを使わずに（共通リンク <code>TG_CHANNEL_INVITE</code> で）参加したメンバーも問題ありませんが、ライブラリはその人の Telegram アカウントがどれかを知りません。メンバーページにその旨が表示され、チャンネルから外すのはあなたが手動で行います。そうしたメンバーには <em>設定</em> で Telegram を連携してもらいましょう。全員が連携したら、Telegram で共通リンクを取り消せます。</li>
 </ul>
-<h2 id="4-find-the-channel-id">4. Find the channel id<a class="anchor" href="#4-find-the-channel-id" title="Permanent link">#</a></h2>
-<p>Easiest: forward any post from the channel to <strong>@userinfobot</strong> or <strong>@RawDataBot</strong>. It shows an id like <code>-1001234567890</code>. Put that in <code>TG_CHANNEL</code>.</p>
-<p>For a public channel you can use <code>@channelname</code> instead.</p>
-<h3 id="more-than-one-channel">More than one channel<a class="anchor" href="#more-than-one-channel" title="Permanent link">#</a></h3>
-<p>List several channels, separated by commas. Give the invite links in the same order (leave a place empty for a channel without one):</p>
+<h2 id="4-find-the-channel-id">4. チャンネル id を調べる<a class="anchor" href="#4-find-the-channel-id" title="Permanent link">#</a></h2>
+<p>いちばん簡単な方法：チャンネルの任意の投稿を <strong>@userinfobot</strong> または <strong>@RawDataBot</strong> に転送します。<code>-1001234567890</code> のような id が表示されます。それを <code>TG_CHANNEL</code> に設定します。</p>
+<p>公開チャンネルなら、代わりに <code>@channelname</code> も使えます。</p>
+<h3 id="more-than-one-channel">複数のチャンネル<a class="anchor" href="#more-than-one-channel" title="Permanent link">#</a></h3>
+<p>複数のチャンネルをカンマ区切りで並べます。招待リンクも同じ順番で指定します（リンクのないチャンネルの位置は空けておきます）：</p>
 <pre><code>TG_CHANNEL=-1001234567890,-1009876543210,@publicchannel
 TG_CHANNEL_INVITE=https://t.me/+AbCd,,https://t.me/publicchannel
 </code></pre>
 <ul>
-<li>Do steps 2–3 in <strong>every</strong> channel: the bot has to be an administrator of each one. A channel the bot cannot open is skipped and listed in <em>Admin → Channel</em>; the others keep working.</li>
-<li>All channels fill one library. The same file posted in two channels is imported once (the second post is a <em>skipped duplicate</em>).</li>
-<li>The Yoto ZIP is posted in the channel the book came from, and <em>Open in Telegram</em> links there. Members need to join that channel to open the post; <em>Settings</em> shows every invite link.</li>
-<li>The first channel is the main one: books imported before version 1.4 belong to it, so keep your existing channel first.</li>
+<li>手順 2〜3 を <strong>すべての</strong> チャンネルで行ってください。ボットはそれぞれの管理者である必要があります。ボットが開けないチャンネルはスキップされ、<em>管理 → チャンネル</em> に表示されます。ほかのチャンネルは引き続き動作します。</li>
+<li>すべてのチャンネルが 1 つのライブラリにまとまります。2 つのチャンネルに投稿された同じファイルは 1 回だけ取り込まれます（2 つ目の投稿は <em>スキップした重複</em> になります）。</li>
+<li>Yoto ZIP は本の元のチャンネルに投稿され、<em>Telegram で開く</em> はそこにリンクします。投稿を開くにはメンバーがそのチャンネルに参加している必要があります。<em>設定</em> にすべての招待リンクが表示されます。</li>
+<li>最初のチャンネルがメインです。バージョン 1.4 より前に取り込まれた本はメインに属するので、既存のチャンネルを先頭にしておいてください。</li>
 </ul>
-<h3 id="copy-books-from-a-read-only-channel">Copy books from a read-only channel<a class="anchor" href="#copy-books-from-a-read-only-channel" title="Permanent link">#</a></h3>
-<p>If you already keep audiobooks in a channel of your own and want the bot to leave it untouched, list it in <code>TG_SOURCE_CHANNEL</code> instead (comma-separated for several):</p>
+<h3 id="copy-books-from-a-read-only-channel">読み取り専用のチャンネルから本をコピーする<a class="anchor" href="#copy-books-from-a-read-only-channel" title="Permanent link">#</a></h3>
+<p>自分のチャンネルにすでにオーディオブックを保存していて、ボットに手を触れさせたくない場合は、代わりに <code>TG_SOURCE_CHANNEL</code> に指定します（複数ならカンマ区切り）：</p>
 <pre><code>TG_CHANNEL=-1001234567890          # the library channel (members join this one)
 TG_SOURCE_CHANNEL=-1005555555555   # your own channel: read only
 </code></pre>
 <ul>
-<li>The bot <strong>never posts, edits or deletes anything</strong> in a source channel. It copies each book post there (the file, its caption and its cover photo) into the first <code>TG_CHANNEL</code> as a plain post, without a <em>Forwarded from</em> header, so members never see the source channel. The copy is imported like any other post and gets its Yoto ZIP there.</li>
-<li>On start the bot copies every book that is already in the source channel (oldest first, once each, a few seconds apart to stay within Telegram's limits), then copies new posts as they arrive. Editing a caption in the source channel updates the copy. Deleting a post in the source channel does <strong>not</strong> remove the copy.</li>
-<li>Only audiobook and book files are copied (with the cover photo that belongs to them), not chat messages or other photos. Files are re-sent by reference, so nothing is downloaded for the copy and there is no size limit.</li>
-<li>Only use channels whose files you may share with your members: everything in a source channel ends up in the library channel.</li>
-<li>Add the bot to the source channel as an administrator (a bot only sees channel posts as an administrator). It needs <strong>no rights</strong> there: switch them all off.</li>
+<li>ボットはソースチャンネルで <strong>何も投稿・編集・削除しません</strong>。そこにある本の投稿（ファイル、キャプション、カバー写真）を、<em>転送元</em> のヘッダーなしの通常の投稿として最初の <code>TG_CHANNEL</code> にコピーするので、メンバーがソースチャンネルを目にすることはありません。コピーはほかの投稿と同じように取り込まれ、そこで Yoto ZIP が付きます。</li>
+<li>起動時、ボットはソースチャンネルにすでにあるすべての本をコピーし（古い順に、各 1 回、Telegram の制限内に収まるよう数秒おきに）、その後は新しい投稿が届くたびにコピーします。ソースチャンネルでキャプションを編集するとコピーも更新されます。ソースチャンネルで投稿を削除してもコピーは <strong>削除されません</strong>。</li>
+<li>コピーされるのはオーディオブックと本のファイルだけで（対応するカバー写真も一緒に）、チャットのメッセージやほかの写真はコピーされません。ファイルは参照で再送されるため、コピーのために何もダウンロードされず、サイズの制限もありません。</li>
+<li>メンバーと共有してよいファイルのあるチャンネルだけを使ってください。ソースチャンネルにあるものはすべてライブラリのチャンネルに入ります。</li>
+<li>ボットをソースチャンネルに管理者として追加します（ボットは管理者でないとチャンネルの投稿を見られません）。そこでは <strong>権限は不要</strong> なので、すべてオフにします。</li>
 </ul>
-<h3 id="one-off-copy-from-a-channel-where-you-cant-add-the-bot">One-off copy from a channel where you can't add the bot<a class="anchor" href="#one-off-copy-from-a-channel-where-you-cant-add-the-bot" title="Permanent link">#</a></h3>
-<p>If you are only a member of a channel (so the bot can't join it), <code>tools/copy_channel.py</code> copies its book posts once into your library channel with <strong>your own account</strong>, on your own computer:</p>
+<h3 id="one-off-copy-from-a-channel-where-you-cant-add-the-bot">ボットを追加できないチャンネルから 1 回だけコピーする<a class="anchor" href="#one-off-copy-from-a-channel-where-you-cant-add-the-bot" title="Permanent link">#</a></h3>
+<p>あるチャンネルの単なるメンバーで、ボットを参加させられない場合は、<code>tools/copy_channel.py</code> で <strong>自分のアカウント</strong> を使い、自分のパソコン上で、そのチャンネルの本の投稿をライブラリのチャンネルに 1 回だけコピーできます：</p>
 <pre><code>python tools/copy_channel.py --from @somechannel --to -1001234567890 --dry-run   # list first
 python tools/copy_channel.py --from @somechannel --to -1001234567890
 </code></pre>
-<p>It asks for <code>TG_API_ID</code>/<code>TG_API_HASH</code> (or reads them from the environment), your phone number and the login code. The login is kept in memory only and ended when the script finishes; nothing is stored on the server. Running it again copies only new posts. Only copy material you may share with your members.</p>
-<h2 id="5-notifications-optional">5. Notifications (optional)<a class="anchor" href="#5-notifications-optional" title="Permanent link">#</a></h2>
-<p>To get a message for new access requests and feedback:
-1. Send any message to <strong>@userinfobot</strong> to see your own user id → <code>TG_ADMIN_CHAT</code>.
-2. Open <em>your</em> bot and press <strong>Start</strong> once, otherwise the bot isn't allowed to message you.
-3. Test it in <strong>Admin → Channel → Send test notification</strong>.</p>
-<h3 id="notifications-for-members">Notifications for members<a class="anchor" href="#notifications-for-members" title="Permanent link">#</a></h3>
-<p>Members can connect Telegram in <em>Settings → Notifications</em>: they get a one-time link to your bot, press <strong>Start</strong>, and from then on the bot sends them their notifications (new books in series and by authors they follow, news about their requests, a book that is on their Yoto). <code>/stop</code> in the bot turns it off. The bot only answers <code>/start</code> and <code>/stop</code>; it reads no other private messages.</p>
-<h2 id="6-restart-and-check">6. Restart and check<a class="anchor" href="#6-restart-and-check" title="Permanent link">#</a></h2>
-<p>Restart the container. <strong>Admin → Channel</strong> should show <em>Connected</em>, and every existing file in the channel is imported. A large channel can take a while: each file is downloaded once to read its tracks and make a preview, then deleted again.</p>
-<p>The Telegram login session is stored in <code>data/telegram.session</code>. Keep it private, because it acts as the bot's login.</p>
+<p>スクリプトは <code>TG_API_ID</code>/<code>TG_API_HASH</code>（または環境変数から読み込み）、電話番号、ログインコードを尋ねます。ログインはメモリ上にだけ保持され、スクリプトの終了時に終わります。サーバーには何も保存されません。もう一度実行すると新しい投稿だけがコピーされます。メンバーと共有してよい素材だけをコピーしてください。</p>
+<h2 id="5-notifications-optional">5. 通知（任意）<a class="anchor" href="#5-notifications-optional" title="Permanent link">#</a></h2>
+<p>新しいアクセス申請やフィードバックが届いたときにメッセージを受け取るには：
+1. <strong>@userinfobot</strong> に何かメッセージを送り、自分のユーザー id を確認 → <code>TG_ADMIN_CHAT</code>。
+2. <em>自分の</em> ボットを開いて <strong>Start</strong> を 1 回押します。押さないとボットはあなたにメッセージを送れません。
+3. <strong>管理 → チャンネル → テスト通知を送る</strong> で試します。</p>
+<h3 id="notifications-for-members">メンバー向けの通知<a class="anchor" href="#notifications-for-members" title="Permanent link">#</a></h3>
+<p>メンバーは <em>設定 → Notifications</em> で Telegram を連携できます。ボットへの 1 回限りのリンクを受け取り、<strong>Start</strong> を押すと、以後ボットから通知が届きます（フォローしているシリーズや作者の新しい本、リクエストの知らせ、Yoto に入った本）。ボットで <code>/stop</code> を送ると止まります。ボットが応答するのは <code>/start</code> と <code>/stop</code> だけで、ほかの個人メッセージは読みません。</p>
+<h2 id="6-restart-and-check">6. 再起動して確認する<a class="anchor" href="#6-restart-and-check" title="Permanent link">#</a></h2>
+<p>コンテナを再起動します。<strong>管理 → チャンネル</strong> に <em>接続済み</em> と表示され、チャンネルにある既存のファイルがすべて取り込まれます。大きなチャンネルでは時間がかかることがあります。各ファイルはトラックを読み取りプレビューを作るために 1 回ダウンロードされ、その後削除されます。</p>
+<p>Telegram のログインセッションは <code>data/telegram.session</code> に保存されます。これはボットのログインとして機能するので、外部に漏らさないでください。</p>
 <hr />
-<h2 id="posting-books">Posting books<a class="anchor" href="#posting-books" title="Permanent link">#</a></h2>
-<p>Upload the file to the channel, or use <strong>Admin → Upload a book</strong> on the site: the bot then posts it for you (see the <a href="admin-guide.html#upload-a-book">admin guide</a>).</p>
+<h2 id="posting-books">本を投稿する<a class="anchor" href="#posting-books" title="Permanent link">#</a></h2>
+<p>ファイルをチャンネルにアップロードするか、サイトの <strong>管理 → Upload a book</strong> を使います。その場合はボットが代わりに投稿します（<a href="admin-guide.html#upload-a-book">管理ガイド</a> を参照）。</p>
 <table>
 <thead>
 <tr>
-<th>What</th>
-<th>Result</th>
+<th>内容</th>
+<th>結果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ZIP / 7Z / RAR with MP3/M4A/… tracks</td>
-<td>Track list from the files (natural sort), cover from embedded art or an image in the archive</td>
+<td>MP3/M4A/… のトラックを含む ZIP / 7Z / RAR</td>
+<td>ファイルからトラック一覧（自然順ソート）、埋め込み画像またはアーカイブ内の画像からカバー</td>
 </tr>
 <tr>
-<td>One MP3 / M4B / M4A</td>
-<td>Chapters from the file (if any), embedded cover</td>
+<td>MP3 / M4B / M4A 1 つ</td>
+<td>ファイルのチャプター（あれば）、埋め込みカバー</td>
 </tr>
 <tr>
-<td>ZIP with tracks <strong>and</strong> a PDF/EPUB</td>
-<td>Type <em>Audio + book</em></td>
+<td>トラック<strong>と</strong> PDF/EPUB を含む ZIP</td>
+<td>種類 <em>音声 + 本</em></td>
 </tr>
 <tr>
-<td>PDF / EPUB only</td>
-<td>Type <em>Book</em></td>
+<td>PDF / EPUB のみ</td>
+<td>種類 <em>本</em></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Cover</strong>: post a photo just <em>before</em> the file, in the same album, or as a <em>reply</em> to the file. Without one, the app uses the cover from a confident match in one of the <a href="configuration.html#metadata-sources">metadata sources</a>, then the embedded cover or an image in the archive.</p>
-<p><strong>Title and author</strong> come from the file name <code>Author - Title.zip</code> and the audio tags. Narrator, description, series, publisher, ISBN and category are filled in from the metadata sources when the match is confident (see <a href="configuration.html#metadata-sources">configuration</a>). Override anything with a caption:</p>
+<p><strong>カバー</strong>：ファイルの直<em>前</em>に同じアルバムで写真を投稿するか、ファイルへの<em>返信</em>として投稿します。写真がない場合、アプリは <a href="configuration.html#metadata-sources">メタデータソース</a> のいずれかで確実に一致したもののカバーを使い、それもなければ埋め込みカバーかアーカイブ内の画像を使います。</p>
+<p><strong>タイトルと著者</strong> は、ファイル名 <code>Author - Title.zip</code> と音声タグから取得します。ナレーター、説明、シリーズ、出版社、ISBN、カテゴリーは、一致が確実な場合にメタデータソースから補われます（<a href="configuration.html#metadata-sources">設定</a> を参照）。キャプションで何でも上書きできます：</p>
 <pre><code>Title: The Little Lighthouse
 Author: Mara Holt
 Narrator: Sam Reed
@@ -185,14 +185,14 @@ Part: 1
 
 A small lighthouse keeps the harbour safe through a stormy night…
 </code></pre>
-<p>Keys in other languages work when that language has a word list (its <code>caption_keys</code>). <code>Themes: dinosaurs, space</code> sets the themes; theme words from the word lists are recognised too. Hashtags are a shortcut: <code>#en #fr</code> for the language, <code>#3-5</code> for the age, <code>#bedtime #animals …</code> for the category and themes, <code>#podcast</code> for the type. Any other text becomes the description.</p>
-<p>Without a caption, the age comes from the metadata source (Storytel's "3 to 6 years" tags) or from the description ("from 4 years", "ages 6-8"), the series from the source or from the title ("Moon Fox 3 - …", "… (Harbour Tales #2)", or a series that is already in the library), and the themes from the source's tags and the title.</p>
-<p><strong>Posting the same book twice</strong> is harmless: exact copies are skipped automatically (see the <a href="admin-guide.html#duplicates">admin guide</a>).</p>
-<p><strong>Editing the caption later</strong> updates the library automatically. <strong>Deleting the post</strong> hides the book (and <em>Admin → Maintenance</em> can clean those up).</p>
-<p>Categories: adventure, animals, bedtime, biography, childrens, christian, classics, comics, fairy-tales, fantasy, fiction, history, holidays, humor, learning, music, mystery, mythology, nonfiction, picture-books, poetry, science, science-fiction, sports, travel, young-adult, other.</p>
-<h2 id="yoto-zips">Yoto ZIPs<a class="anchor" href="#yoto-zips" title="Permanent link">#</a></h2>
-<p>For families with Yoto players, every audiobook is also offered as a <strong>Yoto ZIP</strong>: one archive that the free browser extension <a href="https://chromewebstore.google.com/detail/yoto-myo-magic/iehnjhgdgfepcjlbfkpngibijmffcmpp">Yoto MYO Magic</a> imports in one go (on my.yotoplay.com: <em>Make Your Own → Import Playlist</em>). After processing a post, the bot replies to it with that ZIP. On the book page members then see <strong>Download for Yoto</strong>, and the original file stays available next to it.</p>
-<p>What is in the ZIP:</p>
+<p>ほかの言語のキーも、その言語に 単語リスト（その <code>caption_keys</code>）があれば使えます。<code>Themes: dinosaurs, space</code> でテーマを設定します。単語リストのテーマ語も認識されます。ハッシュタグは近道です：言語は <code>#en #fr</code>、年齢は <code>#3-5</code>、カテゴリーとテーマは <code>#bedtime #animals …</code>、種類は <code>#podcast</code>。それ以外のテキストは説明になります。</p>
+<p>キャプションがない場合、年齢はメタデータソース（Storytel の「3〜6 歳」タグ）か説明（「4 歳から」「6〜8 歳」）から、シリーズはソースかタイトル（「Moon Fox 3 - …」「… (Harbour Tales #2)」、またはすでにライブラリにあるシリーズ）から、テーマはソースのタグとタイトルから取得します。</p>
+<p><strong>同じ本を 2 回投稿しても</strong> 問題ありません。完全に同じコピーは自動的にスキップされます（<a href="admin-guide.html#duplicates">管理ガイド</a> を参照）。</p>
+<p><strong>あとからキャプションを編集すると</strong> ライブラリが自動的に更新されます。<strong>投稿を削除すると</strong> 本は非表示になります（<em>管理 → メンテナンス</em> で整理できます）。</p>
+<p>カテゴリー：adventure, animals, bedtime, biography, childrens, christian, classics, comics, fairy-tales, fantasy, fiction, history, holidays, humor, learning, music, mystery, mythology, nonfiction, picture-books, poetry, science, science-fiction, sports, travel, young-adult, other.</p>
+<h2 id="yoto-zips">Yoto ZIP<a class="anchor" href="#yoto-zips" title="Permanent link">#</a></h2>
+<p>Yoto プレーヤーを持つ家庭向けに、すべてのオーディオブックは <strong>Yoto ZIP</strong> としても提供されます。無料のブラウザー拡張機能 <a href="https://chromewebstore.google.com/detail/yoto-myo-magic/iehnjhgdgfepcjlbfkpngibijmffcmpp">Yoto MYO Magic</a> で一度に取り込めるアーカイブです（my.yotoplay.com の <em>Make Your Own → Import Playlist</em>）。投稿を処理したあと、ボットはその投稿にこの ZIP で返信します。本のページではメンバーに <strong>Yoto 用にダウンロード</strong> が表示され、元のファイルもその隣で引き続き利用できます。</p>
+<p>ZIP の中身：</p>
 <pre><code>Book title/
 ├── cover.jpg            the book's cover, large enough for the extension to use it as card art
 ├── 01 - Track title.mp3 the tracks in order (formats Yoto can't play are converted to MP3)
@@ -200,13 +200,13 @@ A small lighthouse keeps the harbour safe through a stormy night…
 └── icons/01.png …       a 16×16 icon per track
 </code></pre>
 <ul>
-<li><strong>Icons</strong>: a track whose title clearly names something (a dragon, the moon, a train…, in English or in the book's language when it has a word list) gets the matching icon from Yoto's public icon library; every other track gets a pixel number. The icon library is an optional pack in <code>DATA_DIR/yoto-icons</code> (see <a href="configuration.html#yoto-icon-pack">configuration</a>); without it, all tracks get numbers.</li>
-<li><strong>One long file</strong> (an M4B, say) is cut at its chapters, or into parts of about an hour when it has none.</li>
-<li><strong>More than 100 tracks</strong> (the limit of a Yoto card) or larger than <code>YOTO_MAX_ZIP_MB</code>: the book is split into several ZIPs, <em>part 1 of 2</em> and so on.</li>
-<li><strong>Already a good Yoto ZIP?</strong> When the uploaded ZIP already has a numbered icon for every track and a cover, it is not repackaged: <em>Download for Yoto</em> points at the original post.</li>
-<li>Changing the audio (a new file in the post) makes a new ZIP and deletes the old one. <em>Admin → Books → Make Yoto ZIP again</em> does that by hand, also in bulk; the overview tells you which books have none yet.</li>
-<li>The bot's own posts are never imported as books.</li>
-</ul></div></article></div>
+<li><strong>アイコン</strong>：タイトルが何かをはっきり示しているトラック（ドラゴン、月、電車など。英語、または本の言語に 単語リスト があればその言語）には、Yoto の公開アイコンライブラリから合うアイコンが付きます。それ以外のトラックにはピクセルの数字が付きます。アイコンライブラリは <code>DATA_DIR/yoto-icons</code> に置く任意のパックです（<a href="configuration.html#yoto-icon-pack">設定</a> を参照）。ない場合、すべてのトラックに数字が付きます。</li>
+<li><strong>長いファイル 1 つ</strong>（たとえば M4B）はチャプターで分割され、チャプターがなければ約 1 時間ずつに分割されます。</li>
+<li><strong>100 トラックを超える</strong>（Yoto カードの上限）か <code>YOTO_MAX_ZIP_MB</code> より大きい場合：本は複数の ZIP に分けられます（<em>パート 1/2</em> など）。</li>
+<li><strong>すでに良い Yoto ZIP？</strong> アップロードされた ZIP にすべてのトラックの番号付きアイコンとカバーがすでにあれば、作り直しはしません。<em>Yoto 用にダウンロード</em> は元の投稿を指します。</li>
+<li>音声が変わる（投稿に新しいファイル）と新しい ZIP が作られ、古いものは削除されます。<em>管理 → 本 → Yoto ZIP を作り直す</em> で手動でも行え、まとめて処理もできます。概要にはまだ ZIP のない本が表示されます。</li>
+<li>ボット自身の投稿が本として取り込まれることはありません。</li>
+</ul></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · 家族のためのプライベートなオーディオブック図書館</span>
