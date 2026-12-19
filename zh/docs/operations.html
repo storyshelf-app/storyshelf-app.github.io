@@ -38,118 +38,118 @@
     <ul><li><a href="../../docs/operations.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/operations.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/operations.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/operations.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/operations.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/operations.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/operations.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/operations.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/operations.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/operations.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/operations.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/operations.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/operations.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/operations.html" hreflang="zh" lang="zh" aria-current=true>中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="文档"><ul><li><a href="index.html">概览</a></li></ul><h4>成员指南</h4><ul><li><a href="help-start.html">入门</a></li><li><a href="help-yoto.html">把一本书放到你的 Yoto 上</a></li><li><a href="help-cards.html">一张卡片放多本书</a></li><li><a href="help-problems.html">遇到问题</a></li></ul><h4>管理员指南</h4><ul><li><a href="admin-guide.html">管理指南</a></li><li><a href="telegram.html">设置 Telegram</a></li><li><a href="configuration.html">配置</a></li><li><a href="security.html">安全</a></li><li><a href="operations.html" aria-current=page>运维</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="operations">Operations</h1><p class="note" lang="zh">本页尚未翻译，因此以英文显示。</p><nav class="toc" aria-label="本页内容">
+<div class="wrap docs"><aside aria-label="文档"><ul><li><a href="index.html">概览</a></li></ul><h4>成员指南</h4><ul><li><a href="help-start.html">入门</a></li><li><a href="help-yoto.html">把一本书放到你的 Yoto 上</a></li><li><a href="help-cards.html">一张卡片放多本书</a></li><li><a href="help-problems.html">遇到问题</a></li></ul><h4>管理员指南</h4><ul><li><a href="admin-guide.html">管理指南</a></li><li><a href="telegram.html">设置 Telegram</a></li><li><a href="configuration.html">配置</a></li><li><a href="security.html">安全</a></li><li><a href="operations.html" aria-current=page>运维</a></li></ul></aside><article class="doc"><h1 id="operations">运维</h1><nav class="toc" aria-label="本页内容">
 <ul>
-<li><a href="#backups">Backups</a></li>
-<li><a href="#updating">Updating</a></li>
-<li><a href="#monitoring">Monitoring</a></li>
-<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#backups">备份</a></li>
+<li><a href="#updating">更新</a></li>
+<li><a href="#monitoring">监控</a></li>
+<li><a href="#troubleshooting">故障排除</a></li>
 </ul>
 </nav>
-<h2 id="backups">Backups<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
-<p>What matters:</p>
+<h2 id="backups">备份<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
+<p>重要的内容：</p>
 <table>
 <thead>
 <tr>
-<th>Path</th>
-<th>Why</th>
-<th>Rebuildable?</th>
+<th>路径</th>
+<th>原因</th>
+<th>能否重建？</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>data/library.db</code></td>
-<td>members, books (incl. manual edits), reviews, favourites</td>
-<td><strong>No, back it up</strong></td>
+<td>成员、图书（包括手动修改）、评价、收藏</td>
+<td><strong>不能，务必备份</strong></td>
 </tr>
 <tr>
 <td><code>data/telegram.session</code></td>
-<td>bot login</td>
-<td>Yes (log in again automatically)</td>
+<td>机器人登录</td>
+<td>能（会自动重新登录）</td>
 </tr>
 <tr>
 <td><code>data/media/</code></td>
-<td>covers &amp; previews</td>
-<td>Yes (<em>Process again</em>); uploaded covers are lost</td>
+<td>封面和试听</td>
+<td>能（<em>重新处理</em>）；上传的封面会丢失</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Nightly backup (any Docker host):</strong></p>
+<p><strong>每晚备份（任何 Docker 主机）：</strong></p>
 <pre><code class="language-bash">sudo crontab -e
 # 02:15 every night, keep 14 days
 15 2 * * * BASE=/opt/story-shelf /opt/story-shelf/src/deploy/backup.sh &gt;/dev/null
 </code></pre>
-<p>This writes <code>library-YYYY-MM-DD.db</code> with SQLite's online backup, so it is consistent even while the app runs. Then copy <code>/opt/story-shelf/backups</code> <strong>off-site and encrypted</strong>, for example with restic to S3-compatible storage. Backups contain personal data and password hashes.</p>
-<p>You can also download a backup any time from <strong>Admin → Maintenance</strong>.</p>
-<p><strong>Restore</strong></p>
+<p>它用 SQLite 的在线备份写出 <code>library-YYYY-MM-DD.db</code>，因此即使应用正在运行，备份也是一致的。然后把 <code>/opt/story-shelf/backups</code> <strong>加密后复制到异地</strong>，例如用 restic 复制到兼容 S3 的存储。备份中含有个人数据和密码哈希。</p>
+<p>你也可以随时在 <strong>管理 → 维护</strong> 中下载备份。</p>
+<p><strong>恢复</strong></p>
 <pre><code class="language-bash">docker stop story-shelf
 cp backups/library-2026-12-01.db data/library.db
 rm -f data/library.db-wal data/library.db-shm
 chown 10001:10001 data/library.db
 docker start story-shelf
 </code></pre>
-<h2 id="updating">Updating<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
-<p>Traefik script: run it again. It pulls, rebuilds (with fresh base-image security updates) and restarts:</p>
+<h2 id="updating">更新<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
+<p>Traefik 脚本：再运行一次即可。它会拉取代码、重新构建（包含基础镜像最新的安全更新）并重启：</p>
 <pre><code class="language-bash">sudo bash /opt/story-shelf/src/deploy/traefik/run.sh
 </code></pre>
-<p>Docker Compose:</p>
+<p>Docker Compose：</p>
 <pre><code class="language-bash">cd /opt/story-shelf/src &amp;&amp; git pull &amp;&amp; docker compose up -d --build
 </code></pre>
-<p>The database schema is created and upgraded automatically on start. Rebuild at least monthly, even without code changes, so the base image and ffmpeg get security patches. Dependabot opens pull requests for new Python packages, Docker base images and GitHub Actions.</p>
-<h2 id="monitoring">Monitoring<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
+<p>数据库结构会在启动时自动创建和升级。即使代码没有变化，也请至少每月重新构建一次，让基础镜像和 ffmpeg 获得安全补丁。Dependabot 会为新的 Python 包、Docker 基础镜像和 GitHub Actions 打开拉取请求。</p>
+<h2 id="monitoring">监控<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
 <ul>
-<li><code>GET /health</code> returns <code>{"ok": true}</code>. Point Uptime Kuma (or similar) at <code>https://HOST/health</code>.</li>
-<li>The container has a Docker <code>HEALTHCHECK</code>; <code>docker ps</code> shows <em>healthy</em>.</li>
-<li>Logs: <code>docker logs -f story-shelf</code>. Failed logins and account locks are logged as warnings.</li>
-<li><strong>Admin → Overview</strong> shows alerts for anything that needs attention.</li>
+<li><code>GET /health</code> 返回 <code>{"ok": true}</code>。用 Uptime Kuma（或类似工具）监控 <code>https://HOST/health</code>。</li>
+<li>容器带有 Docker <code>HEALTHCHECK</code>；<code>docker ps</code> 会显示 <em>healthy</em>。</li>
+<li>日志：<code>docker logs -f story-shelf</code>。登录失败和账户锁定会记录为警告。</li>
+<li><strong>管理 → 概览</strong> 会对所有需要处理的事项显示提醒。</li>
 </ul>
-<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
+<h2 id="troubleshooting">故障排除<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Symptom</th>
-<th>Fix</th>
+<th>现象</th>
+<th>解决办法</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Container exits with <em>SECRET_KEY must be set</em></td>
-<td>Put a 32+ character <code>SECRET_KEY</code> in <code>.env</code>.</td>
+<td>容器退出并提示 <em>SECRET_KEY must be set</em></td>
+<td>在 <code>.env</code> 中设置 32 个字符以上的 <code>SECRET_KEY</code>。</td>
 </tr>
 <tr>
-<td><em>Permission denied</em> on <code>/data</code></td>
+<td><code>/data</code> 提示 <em>Permission denied</em></td>
 <td><code>sudo chown -R 10001:10001 data &amp;&amp; sudo chmod 700 data</code></td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
-<td>The bot is not an administrator of the channel, or <code>TG_CHANNEL</code> is wrong (must start with <code>-100</code>). With several channels, only the ones the bot cannot open are skipped; <em>Admin → Channel</em> lists them.</td>
+<td>频道<em>未连接</em>：<code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
+<td>机器人不是频道管理员，或 <code>TG_CHANNEL</code> 不正确（必须以 <code>-100</code> 开头）。有多个频道时，只会跳过机器人打不开的频道；<em>管理 → 频道</em> 会列出它们。</td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>ApiIdInvalidError</code></td>
-<td>Wrong <code>TG_API_ID</code>/<code>TG_API_HASH</code>.</td>
+<td>频道<em>未连接</em>：<code>ApiIdInvalidError</code></td>
+<td><code>TG_API_ID</code>/<code>TG_API_HASH</code> 不正确。</td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>AccessTokenInvalidError</code></td>
-<td>Wrong or revoked bot token.</td>
+<td>频道<em>未连接</em>：<code>AccessTokenInvalidError</code></td>
+<td>机器人令牌错误或已被撤销。</td>
 </tr>
 <tr>
-<td>New posts don't appear</td>
-<td>Check <em>Admin → Channel</em>. Is the queue stuck or the post failed? Click <em>Scan channel now</em>.</td>
+<td>新帖子没有出现</td>
+<td>查看 <em>管理 → 频道</em>。队列卡住了，还是帖子处理失败？点击 <em>立即扫描频道</em>。</td>
 </tr>
 <tr>
-<td><em>Open in Telegram</em> says the post doesn't exist</td>
-<td>The member is not in the channel. Send them the invite link.</td>
+<td><em>在 Telegram 中打开</em> 提示帖子不存在</td>
+<td>该成员不在频道中。把邀请链接发给他。</td>
 </tr>
 <tr>
-<td>Everyone was signed out</td>
-<td><code>SECRET_KEY</code> changed.</td>
+<td>所有人都被登出了</td>
+<td><code>SECRET_KEY</code> 变了。</td>
 </tr>
 <tr>
-<td>Locked out as only admin</td>
-<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>. Then sign in and change it.</td>
+<td>唯一的管理员被锁在外面</td>
+<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>。然后登录并修改密码。</td>
 </tr>
 </tbody>
-</table></div></article></div>
+</table></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · 面向家庭的私人有声书图书馆</span>

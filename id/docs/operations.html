@@ -38,118 +38,118 @@
     <ul><li><a href="../../docs/operations.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/operations.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/operations.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/operations.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/operations.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/operations.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/operations.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/operations.html" hreflang="id" lang="id" aria-current=true>Bahasa Indonesia</a></li><li><a href="../../ja/docs/operations.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/operations.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/operations.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/operations.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/operations.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/operations.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="Dokumentasi"><ul><li><a href="index.html">Ikhtisar</a></li></ul><h4>Untuk anggota</h4><ul><li><a href="help-start.html">Memulai</a></li><li><a href="help-yoto.html">Memasukkan buku ke Yoto Anda</a></li><li><a href="help-cards.html">Beberapa buku dalam satu kartu</a></li><li><a href="help-problems.html">Ada yang tidak berfungsi</a></li></ul><h4>Untuk admin</h4><ul><li><a href="admin-guide.html">Panduan admin</a></li><li><a href="telegram.html">Menyiapkan Telegram</a></li><li><a href="configuration.html">Konfigurasi</a></li><li><a href="security.html">Keamanan</a></li><li><a href="operations.html" aria-current=page>Operasional</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="operations">Operations</h1><p class="note" lang="id">Halaman ini belum diterjemahkan, jadi ditampilkan dalam bahasa Inggris.</p><nav class="toc" aria-label="Di halaman ini">
+<div class="wrap docs"><aside aria-label="Dokumentasi"><ul><li><a href="index.html">Ikhtisar</a></li></ul><h4>Untuk anggota</h4><ul><li><a href="help-start.html">Memulai</a></li><li><a href="help-yoto.html">Memasukkan buku ke Yoto Anda</a></li><li><a href="help-cards.html">Beberapa buku dalam satu kartu</a></li><li><a href="help-problems.html">Ada yang tidak berfungsi</a></li></ul><h4>Untuk admin</h4><ul><li><a href="admin-guide.html">Panduan admin</a></li><li><a href="telegram.html">Menyiapkan Telegram</a></li><li><a href="configuration.html">Konfigurasi</a></li><li><a href="security.html">Keamanan</a></li><li><a href="operations.html" aria-current=page>Operasional</a></li></ul></aside><article class="doc"><h1 id="operations">Operasional</h1><nav class="toc" aria-label="Di halaman ini">
 <ul>
-<li><a href="#backups">Backups</a></li>
-<li><a href="#updating">Updating</a></li>
-<li><a href="#monitoring">Monitoring</a></li>
-<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#backups">Cadangan</a></li>
+<li><a href="#updating">Memperbarui</a></li>
+<li><a href="#monitoring">Pemantauan</a></li>
+<li><a href="#troubleshooting">Pemecahan masalah</a></li>
 </ul>
 </nav>
-<h2 id="backups">Backups<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
-<p>What matters:</p>
+<h2 id="backups">Cadangan<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
+<p>Yang penting:</p>
 <table>
 <thead>
 <tr>
 <th>Path</th>
-<th>Why</th>
-<th>Rebuildable?</th>
+<th>Alasan</th>
+<th>Bisa dibuat ulang?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>data/library.db</code></td>
-<td>members, books (incl. manual edits), reviews, favourites</td>
-<td><strong>No, back it up</strong></td>
+<td>anggota, buku (termasuk suntingan manual), ulasan, favorit</td>
+<td><strong>Tidak, cadangkan</strong></td>
 </tr>
 <tr>
 <td><code>data/telegram.session</code></td>
-<td>bot login</td>
-<td>Yes (log in again automatically)</td>
+<td>login bot</td>
+<td>Ya (login ulang otomatis)</td>
 </tr>
 <tr>
 <td><code>data/media/</code></td>
-<td>covers &amp; previews</td>
-<td>Yes (<em>Process again</em>); uploaded covers are lost</td>
+<td>sampul dan cuplikan</td>
+<td>Ya (<em>Proses ulang</em>); sampul yang diunggah akan hilang</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Nightly backup (any Docker host):</strong></p>
+<p><strong>Cadangan tiap malam (host Docker apa pun):</strong></p>
 <pre><code class="language-bash">sudo crontab -e
 # 02:15 every night, keep 14 days
 15 2 * * * BASE=/opt/story-shelf /opt/story-shelf/src/deploy/backup.sh &gt;/dev/null
 </code></pre>
-<p>This writes <code>library-YYYY-MM-DD.db</code> with SQLite's online backup, so it is consistent even while the app runs. Then copy <code>/opt/story-shelf/backups</code> <strong>off-site and encrypted</strong>, for example with restic to S3-compatible storage. Backups contain personal data and password hashes.</p>
-<p>You can also download a backup any time from <strong>Admin → Maintenance</strong>.</p>
-<p><strong>Restore</strong></p>
+<p>Ini menulis <code>library-YYYY-MM-DD.db</code> dengan backup online SQLite, jadi tetap konsisten meski aplikasi sedang berjalan. Lalu salin <code>/opt/story-shelf/backups</code> <strong>ke luar server dan terenkripsi</strong>, misalnya dengan restic ke penyimpanan yang kompatibel dengan S3. Cadangan berisi data pribadi dan hash kata sandi.</p>
+<p>Anda juga bisa mengunduh cadangan kapan saja dari <strong>Admin → Pemeliharaan</strong>.</p>
+<p><strong>Memulihkan</strong></p>
 <pre><code class="language-bash">docker stop story-shelf
 cp backups/library-2026-12-01.db data/library.db
 rm -f data/library.db-wal data/library.db-shm
 chown 10001:10001 data/library.db
 docker start story-shelf
 </code></pre>
-<h2 id="updating">Updating<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
-<p>Traefik script: run it again. It pulls, rebuilds (with fresh base-image security updates) and restarts:</p>
+<h2 id="updating">Memperbarui<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
+<p>Skrip Traefik: jalankan lagi. Skrip mengambil kode, membangun ulang (dengan pembaruan keamanan terbaru dari image dasar) dan memulai ulang:</p>
 <pre><code class="language-bash">sudo bash /opt/story-shelf/src/deploy/traefik/run.sh
 </code></pre>
 <p>Docker Compose:</p>
 <pre><code class="language-bash">cd /opt/story-shelf/src &amp;&amp; git pull &amp;&amp; docker compose up -d --build
 </code></pre>
-<p>The database schema is created and upgraded automatically on start. Rebuild at least monthly, even without code changes, so the base image and ffmpeg get security patches. Dependabot opens pull requests for new Python packages, Docker base images and GitHub Actions.</p>
-<h2 id="monitoring">Monitoring<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
+<p>Skema database dibuat dan diperbarui otomatis saat mulai. Bangun ulang setidaknya sebulan sekali, meski tanpa perubahan kode, agar image dasar dan ffmpeg mendapat patch keamanan. Dependabot membuka pull request untuk paket Python baru, image dasar Docker, dan GitHub Actions.</p>
+<h2 id="monitoring">Pemantauan<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
 <ul>
-<li><code>GET /health</code> returns <code>{"ok": true}</code>. Point Uptime Kuma (or similar) at <code>https://HOST/health</code>.</li>
-<li>The container has a Docker <code>HEALTHCHECK</code>; <code>docker ps</code> shows <em>healthy</em>.</li>
-<li>Logs: <code>docker logs -f story-shelf</code>. Failed logins and account locks are logged as warnings.</li>
-<li><strong>Admin → Overview</strong> shows alerts for anything that needs attention.</li>
+<li><code>GET /health</code> mengembalikan <code>{"ok": true}</code>. Arahkan Uptime Kuma (atau sejenisnya) ke <code>https://HOST/health</code>.</li>
+<li>Kontainer memiliki <code>HEALTHCHECK</code> Docker; <code>docker ps</code> menampilkan <em>healthy</em>.</li>
+<li>Log: <code>docker logs -f story-shelf</code>. Login yang gagal dan akun yang terkunci dicatat sebagai peringatan.</li>
+<li><strong>Admin → Ringkasan</strong> menampilkan peringatan untuk semua yang perlu perhatian.</li>
 </ul>
-<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
+<h2 id="troubleshooting">Pemecahan masalah<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Symptom</th>
-<th>Fix</th>
+<th>Gejala</th>
+<th>Solusi</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Container exits with <em>SECRET_KEY must be set</em></td>
-<td>Put a 32+ character <code>SECRET_KEY</code> in <code>.env</code>.</td>
+<td>Kontainer berhenti dengan <em>SECRET_KEY must be set</em></td>
+<td>Isi <code>SECRET_KEY</code> 32+ karakter di <code>.env</code>.</td>
 </tr>
 <tr>
-<td><em>Permission denied</em> on <code>/data</code></td>
+<td><em>Permission denied</em> pada <code>/data</code></td>
 <td><code>sudo chown -R 10001:10001 data &amp;&amp; sudo chmod 700 data</code></td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
-<td>The bot is not an administrator of the channel, or <code>TG_CHANNEL</code> is wrong (must start with <code>-100</code>). With several channels, only the ones the bot cannot open are skipped; <em>Admin → Channel</em> lists them.</td>
+<td>Kanal <em>Tidak terhubung</em>: <code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
+<td>Bot bukan admin kanal, atau <code>TG_CHANNEL</code> salah (harus diawali <code>-100</code>). Jika ada beberapa kanal, hanya kanal yang tidak bisa dibuka bot yang dilewati; <em>Admin → Kanal</em> menampilkannya.</td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>ApiIdInvalidError</code></td>
-<td>Wrong <code>TG_API_ID</code>/<code>TG_API_HASH</code>.</td>
+<td>Kanal <em>Tidak terhubung</em>: <code>ApiIdInvalidError</code></td>
+<td><code>TG_API_ID</code>/<code>TG_API_HASH</code> salah.</td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>AccessTokenInvalidError</code></td>
-<td>Wrong or revoked bot token.</td>
+<td>Kanal <em>Tidak terhubung</em>: <code>AccessTokenInvalidError</code></td>
+<td>Token bot salah atau dicabut.</td>
 </tr>
 <tr>
-<td>New posts don't appear</td>
-<td>Check <em>Admin → Channel</em>. Is the queue stuck or the post failed? Click <em>Scan channel now</em>.</td>
+<td>Postingan baru tidak muncul</td>
+<td>Periksa <em>Admin → Kanal</em>. Apakah antrean macet atau postingan gagal? Klik <em>Pindai kanal sekarang</em>.</td>
 </tr>
 <tr>
-<td><em>Open in Telegram</em> says the post doesn't exist</td>
-<td>The member is not in the channel. Send them the invite link.</td>
+<td><em>Buka di Telegram</em> mengatakan postingan tidak ada</td>
+<td>Anggota itu tidak ada di kanal. Kirimkan tautan undangan.</td>
 </tr>
 <tr>
-<td>Everyone was signed out</td>
-<td><code>SECRET_KEY</code> changed.</td>
+<td>Semua orang keluar dari akunnya</td>
+<td><code>SECRET_KEY</code> berubah.</td>
 </tr>
 <tr>
-<td>Locked out as only admin</td>
-<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>. Then sign in and change it.</td>
+<td>Terkunci sebagai satu-satunya admin</td>
+<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>. Lalu masuk dan ganti kata sandinya.</td>
 </tr>
 </tbody>
-</table></div></article></div>
+</table></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · perpustakaan buku audio pribadi untuk keluarga</span>

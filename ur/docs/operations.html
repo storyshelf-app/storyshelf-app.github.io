@@ -38,118 +38,118 @@
     <ul><li><a href="../../docs/operations.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/operations.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/operations.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/operations.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/operations.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/operations.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/operations.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/operations.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/operations.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/operations.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/operations.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/operations.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/operations.html" hreflang="ur" lang="ur" aria-current=true>اردو</a></li><li><a href="../../zh/docs/operations.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="دستاویزات"><ul><li><a href="index.html">جائزہ</a></li></ul><h4>اراکین کے لیے</h4><ul><li><a href="help-start.html">شروعات</a></li><li><a href="help-yoto.html">کتاب کو اپنے Yoto پر ڈالنا</a></li><li><a href="help-cards.html">ایک کارڈ پر کئی کتابیں</a></li><li><a href="help-problems.html">کچھ کام نہیں کر رہا</a></li></ul><h4>منتظمین کے لیے</h4><ul><li><a href="admin-guide.html">منتظم کی رہنمائی</a></li><li><a href="telegram.html">Telegram کی ترتیب</a></li><li><a href="configuration.html">ترتیبات</a></li><li><a href="security.html">حفاظت</a></li><li><a href="operations.html" aria-current=page>آپریشنز</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="operations">Operations</h1><p class="note" lang="ur">اس صفحے کا ابھی ترجمہ نہیں ہوا، اس لیے یہ انگریزی میں دکھایا گیا ہے۔</p><nav class="toc" aria-label="اس صفحے پر">
+<div class="wrap docs"><aside aria-label="دستاویزات"><ul><li><a href="index.html">جائزہ</a></li></ul><h4>اراکین کے لیے</h4><ul><li><a href="help-start.html">شروعات</a></li><li><a href="help-yoto.html">کتاب کو اپنے Yoto پر ڈالنا</a></li><li><a href="help-cards.html">ایک کارڈ پر کئی کتابیں</a></li><li><a href="help-problems.html">کچھ کام نہیں کر رہا</a></li></ul><h4>منتظمین کے لیے</h4><ul><li><a href="admin-guide.html">منتظم کی رہنمائی</a></li><li><a href="telegram.html">Telegram کی ترتیب</a></li><li><a href="configuration.html">ترتیبات</a></li><li><a href="security.html">حفاظت</a></li><li><a href="operations.html" aria-current=page>آپریشنز</a></li></ul></aside><article class="doc"><h1 id="operations">آپریشنز</h1><nav class="toc" aria-label="اس صفحے پر">
 <ul>
-<li><a href="#backups">Backups</a></li>
-<li><a href="#updating">Updating</a></li>
-<li><a href="#monitoring">Monitoring</a></li>
-<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#backups">بیک اپ</a></li>
+<li><a href="#updating">اپ ڈیٹ کرنا</a></li>
+<li><a href="#monitoring">نگرانی</a></li>
+<li><a href="#troubleshooting">مسائل کا حل</a></li>
 </ul>
 </nav>
-<h2 id="backups">Backups<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
-<p>What matters:</p>
+<h2 id="backups">بیک اپ<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
+<p>کیا اہم ہے:</p>
 <table>
 <thead>
 <tr>
-<th>Path</th>
-<th>Why</th>
-<th>Rebuildable?</th>
+<th>راستہ</th>
+<th>کیوں</th>
+<th>دوبارہ بن سکتا ہے؟</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>data/library.db</code></td>
-<td>members, books (incl. manual edits), reviews, favourites</td>
-<td><strong>No, back it up</strong></td>
+<td>اراکین، کتابیں (بشمول دستی تبدیلیاں)، تبصرے، پسندیدہ</td>
+<td><strong>نہیں، اس کا بیک اپ لیں</strong></td>
 </tr>
 <tr>
 <td><code>data/telegram.session</code></td>
-<td>bot login</td>
-<td>Yes (log in again automatically)</td>
+<td>بوٹ کا لاگ اِن</td>
+<td>ہاں (خود دوبارہ لاگ اِن ہو جاتا ہے)</td>
 </tr>
 <tr>
 <td><code>data/media/</code></td>
-<td>covers &amp; previews</td>
-<td>Yes (<em>Process again</em>); uploaded covers are lost</td>
+<td>کورز اور جھلکیاں</td>
+<td>ہاں (<em>دوبارہ پروسیس کریں</em>)؛ اپ لوڈ کیے گئے کورز ضائع ہو جاتے ہیں</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Nightly backup (any Docker host):</strong></p>
+<p><strong>رات کا بیک اپ (کوئی بھی Docker ہوسٹ):</strong></p>
 <pre><code class="language-bash">sudo crontab -e
 # 02:15 every night, keep 14 days
 15 2 * * * BASE=/opt/story-shelf /opt/story-shelf/src/deploy/backup.sh &gt;/dev/null
 </code></pre>
-<p>This writes <code>library-YYYY-MM-DD.db</code> with SQLite's online backup, so it is consistent even while the app runs. Then copy <code>/opt/story-shelf/backups</code> <strong>off-site and encrypted</strong>, for example with restic to S3-compatible storage. Backups contain personal data and password hashes.</p>
-<p>You can also download a backup any time from <strong>Admin → Maintenance</strong>.</p>
-<p><strong>Restore</strong></p>
+<p>یہ SQLite کے آن لائن بیک اپ سے <code>library-YYYY-MM-DD.db</code> لکھتا ہے، اس لیے ایپ چلتے ہوئے بھی یہ درست رہتا ہے۔ پھر <code>/opt/story-shelf/backups</code> کو <strong>سرور سے باہر اور خفیہ کر کے</strong> کاپی کریں، مثلاً restic سے S3 کے موافق اسٹوریج میں۔ بیک اپ میں ذاتی معلومات اور پاس ورڈ ہیش ہوتے ہیں۔</p>
+<p>آپ <strong>انتظام ← دیکھ بھال</strong> سے کسی بھی وقت بیک اپ ڈاؤن لوڈ بھی کر سکتے ہیں۔</p>
+<p><strong>بحال کرنا</strong></p>
 <pre><code class="language-bash">docker stop story-shelf
 cp backups/library-2026-12-01.db data/library.db
 rm -f data/library.db-wal data/library.db-shm
 chown 10001:10001 data/library.db
 docker start story-shelf
 </code></pre>
-<h2 id="updating">Updating<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
-<p>Traefik script: run it again. It pulls, rebuilds (with fresh base-image security updates) and restarts:</p>
+<h2 id="updating">اپ ڈیٹ کرنا<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
+<p>Traefik اسکرپٹ: اسے دوبارہ چلائیں۔ یہ کوڈ لیتا ہے، دوبارہ بناتا ہے (بیس امیج کی تازہ حفاظتی اپ ڈیٹس کے ساتھ) اور دوبارہ شروع کرتا ہے:</p>
 <pre><code class="language-bash">sudo bash /opt/story-shelf/src/deploy/traefik/run.sh
 </code></pre>
 <p>Docker Compose:</p>
 <pre><code class="language-bash">cd /opt/story-shelf/src &amp;&amp; git pull &amp;&amp; docker compose up -d --build
 </code></pre>
-<p>The database schema is created and upgraded automatically on start. Rebuild at least monthly, even without code changes, so the base image and ffmpeg get security patches. Dependabot opens pull requests for new Python packages, Docker base images and GitHub Actions.</p>
-<h2 id="monitoring">Monitoring<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
+<p>ڈیٹا بیس کا اسکیما شروع ہوتے وقت خود بنتا اور اپ گریڈ ہوتا ہے۔ کوڈ میں تبدیلی نہ ہو تب بھی کم از کم مہینے میں ایک بار دوبارہ بنائیں، تاکہ بیس امیج اور ffmpeg کو حفاظتی پیچ مل سکیں۔ Dependabot نئے Python پیکجز، Docker بیس امیجز اور GitHub Actions کے لیے pull requests کھولتا ہے۔</p>
+<h2 id="monitoring">نگرانی<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
 <ul>
-<li><code>GET /health</code> returns <code>{"ok": true}</code>. Point Uptime Kuma (or similar) at <code>https://HOST/health</code>.</li>
-<li>The container has a Docker <code>HEALTHCHECK</code>; <code>docker ps</code> shows <em>healthy</em>.</li>
-<li>Logs: <code>docker logs -f story-shelf</code>. Failed logins and account locks are logged as warnings.</li>
-<li><strong>Admin → Overview</strong> shows alerts for anything that needs attention.</li>
+<li><code>GET /health</code> جواب میں <code>{"ok": true}</code> دیتا ہے۔ Uptime Kuma (یا اس جیسا) <code>https://HOST/health</code> پر لگائیں۔</li>
+<li>کنٹینر میں Docker کا <code>HEALTHCHECK</code> ہے؛ <code>docker ps</code> میں <em>healthy</em> نظر آتا ہے۔</li>
+<li>لاگز: <code>docker logs -f story-shelf</code>۔ ناکام لاگ اِن اور اکاؤنٹ لاک تنبیہ کے طور پر لکھے جاتے ہیں۔</li>
+<li><strong>انتظام ← جائزہ</strong> ہر اس چیز کی اطلاع دکھاتا ہے جس پر توجہ چاہیے۔</li>
 </ul>
-<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
+<h2 id="troubleshooting">مسائل کا حل<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Symptom</th>
-<th>Fix</th>
+<th>علامت</th>
+<th>حل</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Container exits with <em>SECRET_KEY must be set</em></td>
-<td>Put a 32+ character <code>SECRET_KEY</code> in <code>.env</code>.</td>
+<td>کنٹینر <em>SECRET_KEY must be set</em> کے ساتھ بند ہو جاتا ہے</td>
+<td><code>.env</code> میں 32+ حروف کا <code>SECRET_KEY</code> لکھیں۔</td>
 </tr>
 <tr>
-<td><em>Permission denied</em> on <code>/data</code></td>
+<td><code>/data</code> پر <em>Permission denied</em></td>
 <td><code>sudo chown -R 10001:10001 data &amp;&amp; sudo chmod 700 data</code></td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
-<td>The bot is not an administrator of the channel, or <code>TG_CHANNEL</code> is wrong (must start with <code>-100</code>). With several channels, only the ones the bot cannot open are skipped; <em>Admin → Channel</em> lists them.</td>
+<td>چینل <em>منسلک نہیں</em>: <code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
+<td>بوٹ چینل کا منتظم نہیں، یا <code>TG_CHANNEL</code> غلط ہے (<code>-100</code> سے شروع ہونا چاہیے)۔ کئی چینلز ہوں تو صرف وہ چھوڑے جاتے ہیں جنہیں بوٹ کھول نہیں سکتا؛ <em>انتظام ← چینل</em> میں ان کی فہرست ہے۔</td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>ApiIdInvalidError</code></td>
-<td>Wrong <code>TG_API_ID</code>/<code>TG_API_HASH</code>.</td>
+<td>چینل <em>منسلک نہیں</em>: <code>ApiIdInvalidError</code></td>
+<td>غلط <code>TG_API_ID</code>/<code>TG_API_HASH</code>۔</td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>AccessTokenInvalidError</code></td>
-<td>Wrong or revoked bot token.</td>
+<td>چینل <em>منسلک نہیں</em>: <code>AccessTokenInvalidError</code></td>
+<td>بوٹ ٹوکن غلط ہے یا منسوخ ہو چکا ہے۔</td>
 </tr>
 <tr>
-<td>New posts don't appear</td>
-<td>Check <em>Admin → Channel</em>. Is the queue stuck or the post failed? Click <em>Scan channel now</em>.</td>
+<td>نئی پوسٹس نظر نہیں آتیں</td>
+<td><em>انتظام ← چینل</em> دیکھیں۔ کیا قطار اٹکی ہوئی ہے یا پوسٹ ناکام ہوئی؟ <em>ابھی چینل اسکین کریں</em> پر کلک کریں۔</td>
 </tr>
 <tr>
-<td><em>Open in Telegram</em> says the post doesn't exist</td>
-<td>The member is not in the channel. Send them the invite link.</td>
+<td><em>Telegram میں کھولیں</em> کہتا ہے کہ پوسٹ موجود نہیں</td>
+<td>رکن چینل میں نہیں ہے۔ انہیں دعوتی لنک بھیجیں۔</td>
 </tr>
 <tr>
-<td>Everyone was signed out</td>
-<td><code>SECRET_KEY</code> changed.</td>
+<td>سب لاگ آؤٹ ہو گئے</td>
+<td><code>SECRET_KEY</code> بدل گیا ہے۔</td>
 </tr>
 <tr>
-<td>Locked out as only admin</td>
-<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>. Then sign in and change it.</td>
+<td>واحد منتظم ہوتے ہوئے باہر بند ہو گئے</td>
+<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>۔ پھر لاگ اِن کر کے اسے بدل دیں۔</td>
 </tr>
 </tbody>
-</table></div></article></div>
+</table></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · خاندانوں کے لیے نجی آڈیو بک لائبریری</span>

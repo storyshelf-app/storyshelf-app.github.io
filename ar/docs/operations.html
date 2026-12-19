@@ -38,118 +38,118 @@
     <ul><li><a href="../../docs/operations.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/operations.html" hreflang="ar" lang="ar" aria-current=true>العربية</a></li><li><a href="../../bn/docs/operations.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/operations.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/operations.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/operations.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/operations.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/operations.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/operations.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/operations.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/operations.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/operations.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/operations.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/operations.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="التوثيق"><ul><li><a href="index.html">نظرة عامة</a></li></ul><h4>للأعضاء</h4><ul><li><a href="help-start.html">البداية</a></li><li><a href="help-yoto.html">وضع كتاب على جهاز Yoto الخاص بك</a></li><li><a href="help-cards.html">عدة كتب على بطاقة واحدة</a></li><li><a href="help-problems.html">هناك شيء لا يعمل</a></li></ul><h4>للمسؤولين</h4><ul><li><a href="admin-guide.html">دليل المسؤول</a></li><li><a href="telegram.html">إعداد Telegram</a></li><li><a href="configuration.html">الإعدادات</a></li><li><a href="security.html">الأمان</a></li><li><a href="operations.html" aria-current=page>التشغيل</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="operations">Operations</h1><p class="note" lang="ar">لم تُترجم هذه الصفحة بعد، لذلك تظهر بالإنجليزية.</p><nav class="toc" aria-label="في هذه الصفحة">
+<div class="wrap docs"><aside aria-label="التوثيق"><ul><li><a href="index.html">نظرة عامة</a></li></ul><h4>للأعضاء</h4><ul><li><a href="help-start.html">البداية</a></li><li><a href="help-yoto.html">وضع كتاب على جهاز Yoto الخاص بك</a></li><li><a href="help-cards.html">عدة كتب على بطاقة واحدة</a></li><li><a href="help-problems.html">هناك شيء لا يعمل</a></li></ul><h4>للمسؤولين</h4><ul><li><a href="admin-guide.html">دليل المسؤول</a></li><li><a href="telegram.html">إعداد Telegram</a></li><li><a href="configuration.html">الإعدادات</a></li><li><a href="security.html">الأمان</a></li><li><a href="operations.html" aria-current=page>التشغيل</a></li></ul></aside><article class="doc"><h1 id="operations">التشغيل</h1><nav class="toc" aria-label="في هذه الصفحة">
 <ul>
-<li><a href="#backups">Backups</a></li>
-<li><a href="#updating">Updating</a></li>
-<li><a href="#monitoring">Monitoring</a></li>
-<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#backups">النسخ الاحتياطية</a></li>
+<li><a href="#updating">التحديث</a></li>
+<li><a href="#monitoring">المراقبة</a></li>
+<li><a href="#troubleshooting">حل المشكلات</a></li>
 </ul>
 </nav>
-<h2 id="backups">Backups<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
-<p>What matters:</p>
+<h2 id="backups">النسخ الاحتياطية<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
+<p>ما يهم:</p>
 <table>
 <thead>
 <tr>
-<th>Path</th>
-<th>Why</th>
-<th>Rebuildable?</th>
+<th>المسار</th>
+<th>السبب</th>
+<th>يمكن إعادة بنائه؟</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>data/library.db</code></td>
-<td>members, books (incl. manual edits), reviews, favourites</td>
-<td><strong>No, back it up</strong></td>
+<td>الأعضاء، والكتب (بما فيها التعديلات اليدوية)، والمراجعات، والمفضلة</td>
+<td><strong>لا، انسخه احتياطيًا</strong></td>
 </tr>
 <tr>
 <td><code>data/telegram.session</code></td>
-<td>bot login</td>
-<td>Yes (log in again automatically)</td>
+<td>تسجيل دخول البوت</td>
+<td>نعم (يسجّل الدخول مجددًا تلقائيًا)</td>
 </tr>
 <tr>
 <td><code>data/media/</code></td>
-<td>covers &amp; previews</td>
-<td>Yes (<em>Process again</em>); uploaded covers are lost</td>
+<td>الأغلفة والمقتطفات</td>
+<td>نعم (<em>إعادة المعالجة</em>)؛ تضيع الأغلفة المرفوعة</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Nightly backup (any Docker host):</strong></p>
+<p><strong>نسخة احتياطية ليلية (أي خادم Docker):</strong></p>
 <pre><code class="language-bash">sudo crontab -e
 # 02:15 every night, keep 14 days
 15 2 * * * BASE=/opt/story-shelf /opt/story-shelf/src/deploy/backup.sh &gt;/dev/null
 </code></pre>
-<p>This writes <code>library-YYYY-MM-DD.db</code> with SQLite's online backup, so it is consistent even while the app runs. Then copy <code>/opt/story-shelf/backups</code> <strong>off-site and encrypted</strong>, for example with restic to S3-compatible storage. Backups contain personal data and password hashes.</p>
-<p>You can also download a backup any time from <strong>Admin → Maintenance</strong>.</p>
-<p><strong>Restore</strong></p>
+<p>يكتب هذا <code>library-YYYY-MM-DD.db</code> باستخدام النسخ الاحتياطي المباشر في SQLite، فتبقى النسخة متسقة حتى أثناء عمل التطبيق. ثم انسخ <code>/opt/story-shelf/backups</code> <strong>إلى مكان خارجي ومشفّرًا</strong>، مثلًا باستخدام restic إلى تخزين متوافق مع S3. تحتوي النسخ الاحتياطية على بيانات شخصية وتجزئات كلمات المرور.</p>
+<p>يمكنك أيضًا تنزيل نسخة احتياطية في أي وقت من <strong>الإدارة ← الصيانة</strong>.</p>
+<p><strong>الاستعادة</strong></p>
 <pre><code class="language-bash">docker stop story-shelf
 cp backups/library-2026-12-01.db data/library.db
 rm -f data/library.db-wal data/library.db-shm
 chown 10001:10001 data/library.db
 docker start story-shelf
 </code></pre>
-<h2 id="updating">Updating<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
-<p>Traefik script: run it again. It pulls, rebuilds (with fresh base-image security updates) and restarts:</p>
+<h2 id="updating">التحديث<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
+<p>سكربت Traefik: شغّله مرة أخرى. فهو يجلب الشيفرة، ويعيد البناء (مع أحدث تحديثات الأمان للصورة الأساسية)، ويعيد التشغيل:</p>
 <pre><code class="language-bash">sudo bash /opt/story-shelf/src/deploy/traefik/run.sh
 </code></pre>
 <p>Docker Compose:</p>
 <pre><code class="language-bash">cd /opt/story-shelf/src &amp;&amp; git pull &amp;&amp; docker compose up -d --build
 </code></pre>
-<p>The database schema is created and upgraded automatically on start. Rebuild at least monthly, even without code changes, so the base image and ffmpeg get security patches. Dependabot opens pull requests for new Python packages, Docker base images and GitHub Actions.</p>
-<h2 id="monitoring">Monitoring<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
+<p>يُنشأ مخطط قاعدة البيانات ويُحدَّث تلقائيًا عند التشغيل. أعد البناء مرة في الشهر على الأقل، حتى دون تغييرات في الشيفرة، لتحصل الصورة الأساسية وffmpeg على تصحيحات الأمان. يفتح Dependabot طلبات دمج لحزم Python الجديدة وصور Docker الأساسية وGitHub Actions.</p>
+<h2 id="monitoring">المراقبة<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
 <ul>
-<li><code>GET /health</code> returns <code>{"ok": true}</code>. Point Uptime Kuma (or similar) at <code>https://HOST/health</code>.</li>
-<li>The container has a Docker <code>HEALTHCHECK</code>; <code>docker ps</code> shows <em>healthy</em>.</li>
-<li>Logs: <code>docker logs -f story-shelf</code>. Failed logins and account locks are logged as warnings.</li>
-<li><strong>Admin → Overview</strong> shows alerts for anything that needs attention.</li>
+<li>يعيد <code>GET /health</code> القيمة <code>{"ok": true}</code>. وجّه Uptime Kuma (أو ما يشبهه) إلى <code>https://HOST/health</code>.</li>
+<li>للحاوية <code>HEALTHCHECK</code> في Docker؛ ويعرض <code>docker ps</code> الحالة <em>healthy</em>.</li>
+<li>السجلات: <code>docker logs -f story-shelf</code>. تُسجَّل محاولات الدخول الفاشلة وقفل الحسابات كتحذيرات.</li>
+<li>تعرض <strong>الإدارة ← نظرة عامة</strong> تنبيهات لكل ما يحتاج إلى انتباه.</li>
 </ul>
-<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
+<h2 id="troubleshooting">حل المشكلات<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Symptom</th>
-<th>Fix</th>
+<th>العَرَض</th>
+<th>الحل</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Container exits with <em>SECRET_KEY must be set</em></td>
-<td>Put a 32+ character <code>SECRET_KEY</code> in <code>.env</code>.</td>
+<td>تتوقف الحاوية مع <em>SECRET_KEY must be set</em></td>
+<td>ضع <code>SECRET_KEY</code> من 32 حرفًا أو أكثر في <code>.env</code>.</td>
 </tr>
 <tr>
-<td><em>Permission denied</em> on <code>/data</code></td>
+<td><em>Permission denied</em> على <code>/data</code></td>
 <td><code>sudo chown -R 10001:10001 data &amp;&amp; sudo chmod 700 data</code></td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
-<td>The bot is not an administrator of the channel, or <code>TG_CHANNEL</code> is wrong (must start with <code>-100</code>). With several channels, only the ones the bot cannot open are skipped; <em>Admin → Channel</em> lists them.</td>
+<td>القناة <em>غير متصل</em>: <code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
+<td>البوت ليس مسؤولًا في القناة، أو <code>TG_CHANNEL</code> غير صحيح (يجب أن يبدأ بـ <code>-100</code>). مع عدة قنوات، تُتخطى فقط القنوات التي لا يستطيع البوت فتحها؛ وتعرضها <em>الإدارة ← القناة</em>.</td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>ApiIdInvalidError</code></td>
-<td>Wrong <code>TG_API_ID</code>/<code>TG_API_HASH</code>.</td>
+<td>القناة <em>غير متصل</em>: <code>ApiIdInvalidError</code></td>
+<td><code>TG_API_ID</code>/<code>TG_API_HASH</code> خاطئان.</td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>AccessTokenInvalidError</code></td>
-<td>Wrong or revoked bot token.</td>
+<td>القناة <em>غير متصل</em>: <code>AccessTokenInvalidError</code></td>
+<td>رمز البوت خاطئ أو أُلغي.</td>
 </tr>
 <tr>
-<td>New posts don't appear</td>
-<td>Check <em>Admin → Channel</em>. Is the queue stuck or the post failed? Click <em>Scan channel now</em>.</td>
+<td>لا تظهر المنشورات الجديدة</td>
+<td>تحقّق من <em>الإدارة ← القناة</em>. هل الطابور عالق أم فشل المنشور؟ انقر <em>فحص القناة الآن</em>.</td>
 </tr>
 <tr>
-<td><em>Open in Telegram</em> says the post doesn't exist</td>
-<td>The member is not in the channel. Send them the invite link.</td>
+<td>يقول <em>فتح في Telegram</em> إن المنشور غير موجود</td>
+<td>العضو ليس في القناة. أرسل إليه رابط الدعوة.</td>
 </tr>
 <tr>
-<td>Everyone was signed out</td>
-<td><code>SECRET_KEY</code> changed.</td>
+<td>خرج الجميع من حساباتهم</td>
+<td>تغيّر <code>SECRET_KEY</code>.</td>
 </tr>
 <tr>
-<td>Locked out as only admin</td>
-<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>. Then sign in and change it.</td>
+<td>أنت المسؤول الوحيد ولا تستطيع الدخول</td>
+<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>. ثم سجّل الدخول وغيّر كلمة المرور.</td>
 </tr>
 </tbody>
-</table></div></article></div>
+</table></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · مكتبة كتب صوتية خاصة للعائلات</span>

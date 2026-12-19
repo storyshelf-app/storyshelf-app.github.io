@@ -38,118 +38,118 @@
     <ul><li><a href="../../docs/operations.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/operations.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/operations.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/operations.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/operations.html" hreflang="es" lang="es" aria-current=true>Español</a></li><li><a href="../../fr/docs/operations.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/operations.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/operations.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/operations.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/operations.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/operations.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/operations.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/operations.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/operations.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="Documentación"><ul><li><a href="index.html">Resumen</a></li></ul><h4>Para miembros</h4><ul><li><a href="help-start.html">Primeros pasos</a></li><li><a href="help-yoto.html">Poner un libro en tu Yoto</a></li><li><a href="help-cards.html">Varios libros en una tarjeta</a></li><li><a href="help-problems.html">Algo no funciona</a></li></ul><h4>Para administradores</h4><ul><li><a href="admin-guide.html">Guía de administración</a></li><li><a href="telegram.html">Configurar Telegram</a></li><li><a href="configuration.html">Configuración</a></li><li><a href="security.html">Seguridad</a></li><li><a href="operations.html" aria-current=page>Operación</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="operations">Operations</h1><p class="note" lang="es">Esta página aún no está traducida, por eso se muestra en inglés.</p><nav class="toc" aria-label="En esta página">
+<div class="wrap docs"><aside aria-label="Documentación"><ul><li><a href="index.html">Resumen</a></li></ul><h4>Para miembros</h4><ul><li><a href="help-start.html">Primeros pasos</a></li><li><a href="help-yoto.html">Poner un libro en tu Yoto</a></li><li><a href="help-cards.html">Varios libros en una tarjeta</a></li><li><a href="help-problems.html">Algo no funciona</a></li></ul><h4>Para administradores</h4><ul><li><a href="admin-guide.html">Guía de administración</a></li><li><a href="telegram.html">Configurar Telegram</a></li><li><a href="configuration.html">Configuración</a></li><li><a href="security.html">Seguridad</a></li><li><a href="operations.html" aria-current=page>Operación</a></li></ul></aside><article class="doc"><h1 id="operations">Operación</h1><nav class="toc" aria-label="En esta página">
 <ul>
-<li><a href="#backups">Backups</a></li>
-<li><a href="#updating">Updating</a></li>
-<li><a href="#monitoring">Monitoring</a></li>
-<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#backups">Copias de seguridad</a></li>
+<li><a href="#updating">Actualizar</a></li>
+<li><a href="#monitoring">Supervisión</a></li>
+<li><a href="#troubleshooting">Solución de problemas</a></li>
 </ul>
 </nav>
-<h2 id="backups">Backups<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
-<p>What matters:</p>
+<h2 id="backups">Copias de seguridad<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
+<p>Lo que importa:</p>
 <table>
 <thead>
 <tr>
-<th>Path</th>
-<th>Why</th>
-<th>Rebuildable?</th>
+<th>Ruta</th>
+<th>Por qué</th>
+<th>¿Se puede reconstruir?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>data/library.db</code></td>
-<td>members, books (incl. manual edits), reviews, favourites</td>
-<td><strong>No, back it up</strong></td>
+<td>miembros, libros (incl. cambios manuales), reseñas, favoritos</td>
+<td><strong>No, haz copia</strong></td>
 </tr>
 <tr>
 <td><code>data/telegram.session</code></td>
-<td>bot login</td>
-<td>Yes (log in again automatically)</td>
+<td>inicio de sesión del bot</td>
+<td>Sí (vuelve a iniciar sesión solo)</td>
 </tr>
 <tr>
 <td><code>data/media/</code></td>
-<td>covers &amp; previews</td>
-<td>Yes (<em>Process again</em>); uploaded covers are lost</td>
+<td>portadas y avances</td>
+<td>Sí (<em>Procesar de nuevo</em>); las portadas subidas se pierden</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Nightly backup (any Docker host):</strong></p>
+<p><strong>Copia nocturna (cualquier host Docker):</strong></p>
 <pre><code class="language-bash">sudo crontab -e
 # 02:15 every night, keep 14 days
 15 2 * * * BASE=/opt/story-shelf /opt/story-shelf/src/deploy/backup.sh &gt;/dev/null
 </code></pre>
-<p>This writes <code>library-YYYY-MM-DD.db</code> with SQLite's online backup, so it is consistent even while the app runs. Then copy <code>/opt/story-shelf/backups</code> <strong>off-site and encrypted</strong>, for example with restic to S3-compatible storage. Backups contain personal data and password hashes.</p>
-<p>You can also download a backup any time from <strong>Admin → Maintenance</strong>.</p>
-<p><strong>Restore</strong></p>
+<p>Esto escribe <code>library-YYYY-MM-DD.db</code> con la copia en caliente de SQLite, así que es coherente aunque la app esté en marcha. Después copia <code>/opt/story-shelf/backups</code> <strong>fuera del servidor y cifrado</strong>, por ejemplo con restic a un almacenamiento compatible con S3. Las copias contienen datos personales y hashes de contraseñas.</p>
+<p>También puedes descargar una copia en cualquier momento desde <strong>Administración → Mantenimiento</strong>.</p>
+<p><strong>Restaurar</strong></p>
 <pre><code class="language-bash">docker stop story-shelf
 cp backups/library-2026-12-01.db data/library.db
 rm -f data/library.db-wal data/library.db-shm
 chown 10001:10001 data/library.db
 docker start story-shelf
 </code></pre>
-<h2 id="updating">Updating<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
-<p>Traefik script: run it again. It pulls, rebuilds (with fresh base-image security updates) and restarts:</p>
+<h2 id="updating">Actualizar<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
+<p>Script de Traefik: vuelve a ejecutarlo. Descarga el código, reconstruye (con las últimas actualizaciones de seguridad de la imagen base) y reinicia:</p>
 <pre><code class="language-bash">sudo bash /opt/story-shelf/src/deploy/traefik/run.sh
 </code></pre>
 <p>Docker Compose:</p>
 <pre><code class="language-bash">cd /opt/story-shelf/src &amp;&amp; git pull &amp;&amp; docker compose up -d --build
 </code></pre>
-<p>The database schema is created and upgraded automatically on start. Rebuild at least monthly, even without code changes, so the base image and ffmpeg get security patches. Dependabot opens pull requests for new Python packages, Docker base images and GitHub Actions.</p>
-<h2 id="monitoring">Monitoring<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
+<p>El esquema de la base de datos se crea y actualiza solo al arrancar. Reconstruye al menos una vez al mes, aunque no haya cambios de código, para que la imagen base y ffmpeg reciban parches de seguridad. Dependabot abre pull requests para nuevos paquetes de Python, imágenes base de Docker y GitHub Actions.</p>
+<h2 id="monitoring">Supervisión<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
 <ul>
-<li><code>GET /health</code> returns <code>{"ok": true}</code>. Point Uptime Kuma (or similar) at <code>https://HOST/health</code>.</li>
-<li>The container has a Docker <code>HEALTHCHECK</code>; <code>docker ps</code> shows <em>healthy</em>.</li>
-<li>Logs: <code>docker logs -f story-shelf</code>. Failed logins and account locks are logged as warnings.</li>
-<li><strong>Admin → Overview</strong> shows alerts for anything that needs attention.</li>
+<li><code>GET /health</code> devuelve <code>{"ok": true}</code>. Apunta Uptime Kuma (o similar) a <code>https://HOST/health</code>.</li>
+<li>El contenedor tiene un <code>HEALTHCHECK</code> de Docker; <code>docker ps</code> muestra <em>healthy</em>.</li>
+<li>Registros: <code>docker logs -f story-shelf</code>. Los inicios de sesión fallidos y los bloqueos de cuenta se registran como avisos.</li>
+<li><strong>Administración → Resumen</strong> muestra avisos de todo lo que necesita atención.</li>
 </ul>
-<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
+<h2 id="troubleshooting">Solución de problemas<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Symptom</th>
-<th>Fix</th>
+<th>Síntoma</th>
+<th>Solución</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Container exits with <em>SECRET_KEY must be set</em></td>
-<td>Put a 32+ character <code>SECRET_KEY</code> in <code>.env</code>.</td>
+<td>El contenedor se cierra con <em>SECRET_KEY must be set</em></td>
+<td>Pon un <code>SECRET_KEY</code> de 32+ caracteres en <code>.env</code>.</td>
 </tr>
 <tr>
-<td><em>Permission denied</em> on <code>/data</code></td>
+<td><em>Permission denied</em> en <code>/data</code></td>
 <td><code>sudo chown -R 10001:10001 data &amp;&amp; sudo chmod 700 data</code></td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
-<td>The bot is not an administrator of the channel, or <code>TG_CHANNEL</code> is wrong (must start with <code>-100</code>). With several channels, only the ones the bot cannot open are skipped; <em>Admin → Channel</em> lists them.</td>
+<td>Canal <em>No conectado</em>: <code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
+<td>El bot no es administrador del canal, o <code>TG_CHANNEL</code> es incorrecto (debe empezar por <code>-100</code>). Con varios canales, solo se omiten los que el bot no puede abrir; <em>Administración → Canal</em> los muestra.</td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>ApiIdInvalidError</code></td>
-<td>Wrong <code>TG_API_ID</code>/<code>TG_API_HASH</code>.</td>
+<td>Canal <em>No conectado</em>: <code>ApiIdInvalidError</code></td>
+<td><code>TG_API_ID</code>/<code>TG_API_HASH</code> incorrectos.</td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>AccessTokenInvalidError</code></td>
-<td>Wrong or revoked bot token.</td>
+<td>Canal <em>No conectado</em>: <code>AccessTokenInvalidError</code></td>
+<td>Token del bot incorrecto o revocado.</td>
 </tr>
 <tr>
-<td>New posts don't appear</td>
-<td>Check <em>Admin → Channel</em>. Is the queue stuck or the post failed? Click <em>Scan channel now</em>.</td>
+<td>Las publicaciones nuevas no aparecen</td>
+<td>Revisa <em>Administración → Canal</em>. ¿La cola está atascada o falló la publicación? Pulsa <em>Escanear el canal ahora</em>.</td>
 </tr>
 <tr>
-<td><em>Open in Telegram</em> says the post doesn't exist</td>
-<td>The member is not in the channel. Send them the invite link.</td>
+<td><em>Abrir en Telegram</em> dice que la publicación no existe</td>
+<td>El miembro no está en el canal. Envíale el enlace de invitación.</td>
 </tr>
 <tr>
-<td>Everyone was signed out</td>
-<td><code>SECRET_KEY</code> changed.</td>
+<td>Se cerró la sesión de todo el mundo</td>
+<td>Cambió <code>SECRET_KEY</code>.</td>
 </tr>
 <tr>
-<td>Locked out as only admin</td>
-<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>. Then sign in and change it.</td>
+<td>Bloqueado siendo el único administrador</td>
+<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>. Luego inicia sesión y cámbiala.</td>
 </tr>
 </tbody>
-</table></div></article></div>
+</table></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · una biblioteca privada de audiolibros para familias</span>

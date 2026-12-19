@@ -38,222 +38,222 @@
     <ul><li><a href="../../docs/security.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/security.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/security.html" hreflang="bn" lang="bn" aria-current=true>বাংলা</a></li><li><a href="../../de/docs/security.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/security.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/security.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/security.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/security.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/security.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/security.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/security.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/security.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/security.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/security.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="নথিপত্র"><ul><li><a href="index.html">সারসংক্ষেপ</a></li></ul><h4>সদস্যদের জন্য</h4><ul><li><a href="help-start.html">শুরু করা</a></li><li><a href="help-yoto.html">আপনার Yoto-তে একটি বই রাখা</a></li><li><a href="help-cards.html">একটি কার্ডে কয়েকটি বই</a></li><li><a href="help-problems.html">কিছু কাজ করছে না</a></li></ul><h4>প্রশাসকদের জন্য</h4><ul><li><a href="admin-guide.html">প্রশাসক নির্দেশিকা</a></li><li><a href="telegram.html">Telegram সেটআপ</a></li><li><a href="configuration.html">কনফিগারেশন</a></li><li><a href="security.html" aria-current=page>নিরাপত্তা</a></li><li><a href="operations.html">পরিচালনা</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="security">Security</h1><p class="note" lang="bn">এই পাতাটি এখনো অনূদিত হয়নি, তাই ইংরেজিতে দেখানো হচ্ছে।</p><nav class="toc" aria-label="এই পাতায়">
+<div class="wrap docs"><aside aria-label="নথিপত্র"><ul><li><a href="index.html">সারসংক্ষেপ</a></li></ul><h4>সদস্যদের জন্য</h4><ul><li><a href="help-start.html">শুরু করা</a></li><li><a href="help-yoto.html">আপনার Yoto-তে একটি বই রাখা</a></li><li><a href="help-cards.html">একটি কার্ডে কয়েকটি বই</a></li><li><a href="help-problems.html">কিছু কাজ করছে না</a></li></ul><h4>প্রশাসকদের জন্য</h4><ul><li><a href="admin-guide.html">প্রশাসক নির্দেশিকা</a></li><li><a href="telegram.html">Telegram সেটআপ</a></li><li><a href="configuration.html">কনফিগারেশন</a></li><li><a href="security.html" aria-current=page>নিরাপত্তা</a></li><li><a href="operations.html">পরিচালনা</a></li></ul></aside><article class="doc"><h1 id="security">নিরাপত্তা</h1><nav class="toc" aria-label="এই পাতায়">
 <ul>
-<li><a href="#what-the-app-does-to-protect-you">What the app does to protect you</a><ul>
-<li><a href="#accounts-and-sessions">Accounts and sessions</a></li>
-<li><a href="#web-hardening">Web hardening</a></li>
-<li><a href="#files-from-the-channel-untrusted-input">Files from the channel (untrusted input)</a></li>
-<li><a href="#downloading-from-the-site">Downloading from the site</a></li>
-<li><a href="#import-from-a-link">Import from a link</a></li>
-<li><a href="#outbound-requests">Outbound requests</a></li>
-<li><a href="#container">Container</a></li>
-<li><a href="#privacy-gdpr">Privacy (GDPR)</a></li>
+<li><a href="#what-the-app-does-to-protect-you">অ্যাপ আপনাকে সুরক্ষিত রাখতে কী করে</a><ul>
+<li><a href="#accounts-and-sessions">অ্যাকাউন্ট ও সেশন</a></li>
+<li><a href="#web-hardening">ওয়েবের দৃঢ়করণ</a></li>
+<li><a href="#files-from-the-channel-untrusted-input">চ্যানেল থেকে আসা ফাইল (অবিশ্বস্ত ইনপুট)</a></li>
+<li><a href="#downloading-from-the-site">সাইট থেকে ডাউনলোড</a></li>
+<li><a href="#import-from-a-link">লিংক থেকে ইমপোর্ট</a></li>
+<li><a href="#outbound-requests">বাইরে যাওয়া অনুরোধ</a></li>
+<li><a href="#container">কন্টেইনার</a></li>
+<li><a href="#privacy-gdpr">গোপনীয়তা (GDPR)</a></li>
 </ul>
 </li>
-<li><a href="#threat-model">Threat model</a></li>
-<li><a href="#advice-for-the-person-hosting-the-site">Advice for the person hosting the site</a><ul>
-<li><a href="#1-content-and-copyright-you-are-responsible">1. Content and copyright: you are responsible</a></li>
-<li><a href="#2-keep-your-identity-separate">2. Keep your identity separate</a></li>
-<li><a href="#3-protect-your-network-and-server">3. Protect your network and server</a></li>
-<li><a href="#4-protect-the-data-you-hold-about-others">4. Protect the data you hold about others</a></li>
-<li><a href="#5-secrets">5. Secrets</a></li>
-<li><a href="#6-have-an-exit-plan">6. Have an exit plan</a></li>
+<li><a href="#threat-model">হুমকির মডেল</a></li>
+<li><a href="#advice-for-the-person-hosting-the-site">যিনি সাইট হোস্ট করেন তাঁর জন্য পরামর্শ</a><ul>
+<li><a href="#1-content-and-copyright-you-are-responsible">১. বিষয়বস্তু ও কপিরাইট: দায়িত্ব আপনার</a></li>
+<li><a href="#2-keep-your-identity-separate">২. নিজের পরিচয় আলাদা রাখুন</a></li>
+<li><a href="#3-protect-your-network-and-server">৩. নেটওয়ার্ক ও সার্ভার সুরক্ষিত রাখুন</a></li>
+<li><a href="#4-protect-the-data-you-hold-about-others">৪. অন্যদের সম্পর্কে আপনার কাছে থাকা তথ্য সুরক্ষিত রাখুন</a></li>
+<li><a href="#5-secrets">৫. গোপন তথ্য</a></li>
+<li><a href="#6-have-an-exit-plan">৬. বেরিয়ে আসার পরিকল্পনা রাখুন</a></li>
 </ul>
 </li>
-<li><a href="#hardening-checklist">Hardening checklist</a></li>
-<li><a href="#reporting-a-problem">Reporting a problem</a></li>
+<li><a href="#hardening-checklist">দৃঢ়করণের চেকলিস্ট</a></li>
+<li><a href="#reporting-a-problem">সমস্যা জানানো</a></li>
 </ul>
 </nav>
-<p>Story Shelf is built to be safe by default for a small, private group. This page explains what is protected and how. It also gives practical advice for <strong>the person who hosts the site</strong>, who carries most of the risk.</p>
+<p>Story Shelf এমনভাবে তৈরি যাতে একটি ছোট, ব্যক্তিগত দলের জন্য শুরু থেকেই নিরাপদ থাকে। এই পাতা ব্যাখ্যা করে কী সুরক্ষিত রাখা হয় এবং কীভাবে। এখানে <strong>যিনি সাইট হোস্ট করেন</strong> তাঁর জন্য ব্যবহারিক পরামর্শও আছে, কারণ বেশিরভাগ ঝুঁকি তাঁরই।</p>
 <ul>
-<li><a href="#what-the-app-does-to-protect-you">What the app does to protect you</a></li>
-<li><a href="#threat-model">Threat model</a></li>
-<li><a href="#advice-for-the-person-hosting-the-site">Advice for the person hosting the site</a></li>
-<li><a href="#hardening-checklist">Hardening checklist</a></li>
-<li><a href="#reporting-a-problem">Reporting a problem</a></li>
+<li><a href="#what-the-app-does-to-protect-you">অ্যাপ আপনাকে সুরক্ষিত রাখতে কী করে</a></li>
+<li><a href="#threat-model">হুমকির মডেল</a></li>
+<li><a href="#advice-for-the-person-hosting-the-site">যিনি সাইট হোস্ট করেন তাঁর জন্য পরামর্শ</a></li>
+<li><a href="#hardening-checklist">দৃঢ়করণের চেকলিস্ট</a></li>
+<li><a href="#reporting-a-problem">সমস্যা জানানো</a></li>
 </ul>
 <hr />
-<h2 id="what-the-app-does-to-protect-you">What the app does to protect you<a class="anchor" href="#what-the-app-does-to-protect-you" title="Permanent link">#</a></h2>
-<h3 id="accounts-and-sessions">Accounts and sessions<a class="anchor" href="#accounts-and-sessions" title="Permanent link">#</a></h3>
+<h2 id="what-the-app-does-to-protect-you">অ্যাপ আপনাকে সুরক্ষিত রাখতে কী করে<a class="anchor" href="#what-the-app-does-to-protect-you" title="Permanent link">#</a></h2>
+<h3 id="accounts-and-sessions">অ্যাকাউন্ট ও সেশন<a class="anchor" href="#accounts-and-sessions" title="Permanent link">#</a></h3>
 <ul>
-<li><strong>Invite-only.</strong> Nobody gets in without an administrator approving the request. There is no public content at all; every page except sign-in/request-access requires an account, including covers and previews.</li>
-<li><strong>Passwords</strong> are hashed with <strong>scrypt</strong> (N=2¹⁵, r=8, p=1, random salt). Minimum length is 10 characters (12 for the first admin), and trivially guessable passwords are refused.</li>
-<li><strong>Brute-force protection</strong>: 20 attempts per IP per 15 minutes, and an account locks for 15 minutes after 8 wrong passwords. Unknown and known e-mail addresses take the same time and give the same answer, so attackers can't probe which accounts exist. Request-access doesn't reveal whether an address is already registered.</li>
-<li><strong>Sessions</strong> are signed, <code>HttpOnly</code>, <code>Secure</code> (on HTTPS) and <code>SameSite=Lax</code>. The session is regenerated at sign-in (no session fixation). Without "keep me signed in" it expires after 12 hours.</li>
-<li><strong>Session revocation</strong>: changing a password, resetting it, blocking or "sign out everywhere" invalidates every existing session of that member immediately.</li>
-<li><strong>CSRF</strong>: every state-changing request needs a per-session token.</li>
-<li><strong>Admin pages</strong> require an administrator account. Put an extra login with 2FA in front of <code>/admin</code> at your reverse proxy (see below); the Traefik script gives <code>/admin</code> its own router for that. Admins can't block, demote or delete themselves, and the last admin can't delete their account.</li>
-<li><strong>Audit log</strong> of every administrative action.</li>
+<li><strong>শুধু আমন্ত্রণে।</strong> প্রশাসক অনুরোধ অনুমোদন না করলে কেউ ঢুকতে পারে না। কোনো সর্বজনীন বিষয়বস্তু নেই; সাইন ইন/প্রবেশের অনুরোধ ছাড়া প্রতিটি পাতার জন্য অ্যাকাউন্ট লাগে, প্রচ্ছদ ও নমুনার জন্যও।</li>
+<li><strong>পাসওয়ার্ড</strong> <strong>scrypt</strong> দিয়ে হ্যাশ করা হয় (N=2¹⁵, r=8, p=1, এলোমেলো salt)। ন্যূনতম দৈর্ঘ্য ১০ অক্ষর (প্রথম প্রশাসকের জন্য ১২), আর সহজে আন্দাজ করা যায় এমন পাসওয়ার্ড প্রত্যাখ্যান করা হয়।</li>
+<li><strong>আন্দাজে ঢোকার বিরুদ্ধে সুরক্ষা</strong>: প্রতি IP থেকে ১৫ মিনিটে ২০টি চেষ্টা, আর ৮টি ভুল পাসওয়ার্ডের পর অ্যাকাউন্ট ১৫ মিনিটের জন্য লক হয়। নিবন্ধিত ও অনিবন্ধিত ইমেল ঠিকানা একই সময় নেয় ও একই উত্তর পায়, তাই আক্রমণকারী জানতে পারে না কোন অ্যাকাউন্টগুলো আছে। প্রবেশের অনুরোধও জানায় না কোনো ঠিকানা আগে থেকে নিবন্ধিত কি না।</li>
+<li><strong>সেশন</strong> স্বাক্ষরিত, <code>HttpOnly</code>, <code>Secure</code> (HTTPS-এ) ও <code>SameSite=Lax</code>। সাইন ইনের সময় সেশন নতুন করে তৈরি হয় (session fixation নেই)। "আমাকে সাইন ইন রাখুন" ছাড়া এটি ১২ ঘণ্টা পর শেষ হয়।</li>
+<li><strong>সেশন বাতিল</strong>: পাসওয়ার্ড বদলানো বা রিসেট করা, ব্লক করা বা "সব জায়গা থেকে সাইন আউট" সেই সদস্যের সব বিদ্যমান সেশন সঙ্গে সঙ্গে অকার্যকর করে।</li>
+<li><strong>CSRF</strong>: কিছু বদলায় এমন প্রতিটি অনুরোধে প্রতি-সেশন টোকেন লাগে।</li>
+<li><strong>প্রশাসনের পাতা</strong>-র জন্য প্রশাসক অ্যাকাউন্ট লাগে। আপনার রিভার্স প্রক্সিতে <code>/admin</code>-এর সামনে 2FA-সহ একটি অতিরিক্ত লগইন রাখুন (নিচে দেখুন); Traefik স্ক্রিপ্ট এর জন্য <code>/admin</code>-কে আলাদা রাউটার দেয়। প্রশাসকেরা নিজেদের ব্লক, পদাবনতি বা মুছে ফেলতে পারেন না, আর শেষ প্রশাসক নিজের অ্যাকাউন্ট মুছতে পারেন না।</li>
+<li>প্রতিটি প্রশাসনিক কাজের <strong>কার্যকলাপের লগ</strong>।</li>
 </ul>
-<h3 id="web-hardening">Web hardening<a class="anchor" href="#web-hardening" title="Permanent link">#</a></h3>
+<h3 id="web-hardening">ওয়েবের দৃঢ়করণ<a class="anchor" href="#web-hardening" title="Permanent link">#</a></h3>
 <ul>
-<li>Strict <strong>Content-Security-Policy</strong>: only the site's own scripts, styles, images and media. No inline scripts, no third-party resources, no CDNs and no external fonts, so no tracking. <code>frame-ancestors 'none'</code> blocks click-jacking.</li>
-<li><code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: no-referrer</code> (Telegram and other sites never see which page a link came from), restrictive <code>Permissions-Policy</code>, <code>Cross-Origin-Opener/Resource-Policy</code>, HSTS on HTTPS.</li>
-<li><strong>Not indexed</strong>: <code>X-Robots-Tag: noindex, nofollow, noarchive</code> on every response, <code>robots.txt</code> disallows everything, and <code>&lt;meta name="robots"&gt;</code>. The site won't show up in search engines.</li>
-<li>HTML pages are sent with <code>Cache-Control: no-store</code>, so shared computers don't keep member pages in their cache.</li>
-<li>All output is escaped by Jinja auto-escaping. All SQL is parameterised; dynamic column names are checked against the schema.</li>
-<li>Open-redirect protection on <code>next=</code> links; no API documentation endpoints are exposed.</li>
+<li>কড়া <strong>Content-Security-Policy</strong>: শুধু সাইটের নিজের স্ক্রিপ্ট, স্টাইল, ছবি ও মিডিয়া। কোনো ইনলাইন স্ক্রিপ্ট নেই, তৃতীয় পক্ষের রিসোর্স নেই, CDN নেই, বাইরের ফন্ট নেই, তাই কোনো ট্র্যাকিং নেই। <code>frame-ancestors 'none'</code> ক্লিকজ্যাকিং আটকায়।</li>
+<li><code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: no-referrer</code> (Telegram ও অন্য সাইট কখনো দেখে না লিংক কোন পাতা থেকে এসেছে), সীমাবদ্ধ <code>Permissions-Policy</code>, <code>Cross-Origin-Opener/Resource-Policy</code>, HTTPS-এ HSTS।</li>
+<li><strong>ইনডেক্স হয় না</strong>: প্রতিটি উত্তরে <code>X-Robots-Tag: noindex, nofollow, noarchive</code>, <code>robots.txt</code> সবকিছু নিষেধ করে, এবং <code>&lt;meta name="robots"&gt;</code>। সাইটটি সার্চ ইঞ্জিনে দেখা যাবে না।</li>
+<li>HTML পাতা <code>Cache-Control: no-store</code> দিয়ে পাঠানো হয়, যাতে শেয়ার করা কম্পিউটার সদস্যদের পাতা ক্যাশে না রাখে।</li>
+<li>সব আউটপুট Jinja-র স্বয়ংক্রিয় এস্কেপিং দিয়ে এস্কেপ হয়। সব SQL প্যারামিটারাইজড; গতিশীল কলামের নাম স্কিমার সঙ্গে মিলিয়ে দেখা হয়।</li>
+<li><code>next=</code> লিংকে খোলা রিডাইরেক্ট থেকে সুরক্ষা; API নথির কোনো endpoint খোলা নেই।</li>
 </ul>
-<h3 id="files-from-the-channel-untrusted-input">Files from the channel (untrusted input)<a class="anchor" href="#files-from-the-channel-untrusted-input" title="Permanent link">#</a></h3>
-<p>Anything posted in the channel is treated as hostile:
-- Size limit before download (<code>MAX_FILE_MB</code>).
-- Archives: total unpacked size and file count are checked <strong>before</strong> extracting (zip-bomb protection). Entries that would escape the work folder (<code>../</code>, absolute paths) are skipped, symlinks are removed, and a lying ZIP header aborts extraction.
-- Images are decoded with a pixel limit (decompression-bomb protection) and <strong>re-encoded</strong> to a fresh JPEG. Metadata and anything hidden in the original are dropped.
-- Previews are re-encoded by ffmpeg with metadata stripped. Subprocesses have timeouts.
-- Work folders are deleted after each file. The actual audiobooks are <strong>never stored</strong> on the server, only metadata, a cover and a 30-second preview. Yoto ZIPs are built in the work folder and uploaded to the channel, then deleted (only local <em>test</em> imports keep theirs, in <code>yoto-local/</code>, until you remove the book).
-- The bot only needs the <em>Post messages</em> right: it can post and remove <strong>its own</strong> messages (the Yoto ZIPs and books uploaded on the site), never anyone else's. Its Yoto ZIPs are recognised and never processed as books.
-- <strong>Upload a book</strong> (admins only, CSRF-checked): only audio, book and archive files, names stripped of paths and unsafe characters, total size within <code>MAX_FILE_MB</code>, each piece at most 16 MB and appended only at the exact offset the server expects. Pieces go to <code>DATA_DIR/uploads/&lt;random id&gt;/</code> and are deleted once the bot has posted the file (unfinished uploads after 24 hours). The posted file then goes through the same checks as any channel post.</p>
-<h3 id="downloading-from-the-site">Downloading from the site<a class="anchor" href="#downloading-from-the-site" title="Permanent link">#</a></h3>
+<h3 id="files-from-the-channel-untrusted-input">চ্যানেল থেকে আসা ফাইল (অবিশ্বস্ত ইনপুট)<a class="anchor" href="#files-from-the-channel-untrusted-input" title="Permanent link">#</a></h3>
+<p>চ্যানেলে পোস্ট হওয়া সবকিছুকে শত্রুভাবাপন্ন ধরা হয়:
+- ডাউনলোডের আগে আকারের সীমা (<code>MAX_FILE_MB</code>)।
+- আর্কাইভ: খোলার পরের মোট আকার ও ফাইলের সংখ্যা খোলার <strong>আগে</strong> যাচাই করা হয় (zip bomb থেকে সুরক্ষা)। যে এন্ট্রি কাজের ফোল্ডারের বাইরে চলে যাবে (<code>../</code>, সম্পূর্ণ পাথ) সেগুলো বাদ যায়, symlink সরানো হয়, আর মিথ্যা ZIP হেডার থাকলে খোলা বন্ধ হয়ে যায়।
+- ছবি পিক্সেল সীমাসহ ডিকোড হয় (decompression bomb থেকে সুরক্ষা) এবং নতুন JPEG-এ <strong>আবার এনকোড</strong> হয়। মেটাডেটা ও মূল ফাইলে লুকানো যেকোনো কিছু বাদ যায়।
+- নমুনা ffmpeg মেটাডেটা বাদ দিয়ে আবার এনকোড করে। উপ-প্রক্রিয়ার সময়সীমা আছে।
+- প্রতিটি ফাইলের পর কাজের ফোল্ডার মুছে ফেলা হয়। আসল অডিওবুক সার্ভারে <strong>কখনো সংরক্ষিত হয় না</strong>, শুধু মেটাডেটা, একটি প্রচ্ছদ আর ৩০ সেকেন্ডের নমুনা। Yoto ZIP কাজের ফোল্ডারে তৈরি হয়, চ্যানেলে আপলোড হয়, তারপর মুছে ফেলা হয় (শুধু স্থানীয় <em>পরীক্ষামূলক</em> ইমপোর্ট সেগুলো <code>yoto-local/</code>-এ রাখে, যতক্ষণ না আপনি বইটি সরান)।
+- বটের শুধু <em>Post messages</em> অধিকার লাগে: এটি <strong>নিজের</strong> বার্তা পোস্ট ও মুছতে পারে (Yoto ZIP আর সাইটে আপলোড করা বই), অন্য কারও কখনো নয়। এর Yoto ZIP চেনা যায় এবং কখনো বই হিসেবে প্রসেস হয় না।
+- <strong><em>Upload a book</em></strong> (শুধু প্রশাসক, CSRF যাচাইসহ): শুধু অডিও, বই ও আর্কাইভ ফাইল, নাম থেকে পাথ ও অনিরাপদ অক্ষর সরানো হয়, মোট আকার <code>MAX_FILE_MB</code>-এর মধ্যে, প্রতিটি টুকরো সর্বোচ্চ ১৬ MB এবং শুধু ঠিক সেই জায়গায় যোগ হয় যেখানে সার্ভার আশা করে। টুকরোগুলো <code>DATA_DIR/uploads/&lt;random id&gt;/</code>-এ যায় এবং বট ফাইল পোস্ট করলেই মুছে যায় (অসম্পূর্ণ আপলোড ২৪ ঘণ্টা পরে)। পোস্ট হওয়া ফাইল তারপর চ্যানেলের যেকোনো পোস্টের মতো একই যাচাইয়ের মধ্য দিয়ে যায়।</p>
+<h3 id="downloading-from-the-site">সাইট থেকে ডাউনলোড<a class="anchor" href="#downloading-from-the-site" title="Permanent link">#</a></h3>
 <ul>
-<li>Off for every account until an admin turns it on per account (Admin → Members). Without it, <code>/book/&lt;id&gt;/download</code> answers 403.</li>
-<li>The file is read from the channel with the app's Telegram session and streamed to the browser as it arrives; nothing is written to disk. Only posts of the book itself (the original post and its Yoto ZIPs) can be fetched, never an arbitrary message.</li>
-<li>Every download is recorded (activity log, <code>book.download</code>); members can do 25 a day.</li>
+<li>প্রতিটি অ্যাকাউন্টে বন্ধ থাকে, যতক্ষণ না প্রশাসক অ্যাকাউন্ট ধরে ধরে চালু করেন (অ্যাডমিন → সদস্য)। তা না হলে <code>/book/&lt;id&gt;/download</code> উত্তরে 403 দেয়।</li>
+<li>ফাইলটি অ্যাপের Telegram সেশন দিয়ে চ্যানেল থেকে পড়া হয় এবং আসার সঙ্গে সঙ্গে ব্রাউজারে পাঠানো হয়; ডিস্কে কিছু লেখা হয় না। শুধু সেই বইয়েরই পোস্ট (মূল পোস্ট ও তার Yoto ZIP) আনা যায়, কখনো যেকোনো বার্তা নয়।</li>
+<li>প্রতিটি ডাউনলোড লেখা থাকে (কার্যকলাপের লগ, <code>book.download</code>); সদস্যরা দিনে ২৫টি করতে পারেন।</li>
 </ul>
-<h3 id="import-from-a-link">Import from a link<a class="anchor" href="#import-from-a-link" title="Permanent link">#</a></h3>
+<h3 id="import-from-a-link">লিংক থেকে ইমপোর্ট<a class="anchor" href="#import-from-a-link" title="Permanent link">#</a></h3>
 <ul>
-<li>Admins only (CSRF-checked). Store logins are encrypted with a key derived from <code>SECRET_KEY</code> (Fernet) and never sent to a page; for a download, only that store's login is written to a config file in a private work folder (<code>0700</code>/<code>0600</code>) that is deleted afterwards. The program's output is logged with the login values masked.</li>
-<li>For Storytel the app itself also signs in with that login, only to put the imported book on the bookshelf and take it off again afterwards (<code>app/store_shelf.py</code>); nothing else is read or changed.</li>
-<li>audiobook-dl runs as the app user in its own Python environment, with a minimal environment and a time limit. Its files go through the same channel import as any post, and are deleted once posted.</li>
+<li>শুধু প্রশাসক (CSRF যাচাইসহ)। স্টোরের লগইন <code>SECRET_KEY</code> থেকে তৈরি চাবি (Fernet) দিয়ে এনক্রিপ্ট হয় এবং কখনো কোনো পাতায় পাঠানো হয় না; ডাউনলোডের জন্য শুধু সেই স্টোরের লগইন একটি ব্যক্তিগত কাজের ফোল্ডারে (<code>0700</code>/<code>0600</code>) কনফিগ ফাইলে লেখা হয়, যা পরে মুছে ফেলা হয়। প্রোগ্রামের আউটপুট লগইনের তথ্য ঢেকে লগ করা হয়।</li>
+<li>Storytel-এর ক্ষেত্রে অ্যাপ নিজেও সেই লগইন দিয়ে সাইন ইন করে, শুধু ইমপোর্ট করা বইটি বুকশেলফে রাখতে আর পরে সরিয়ে নিতে (<code>app/store_shelf.py</code>); এর বাইরে কিছু পড়া বা বদলানো হয় না।</li>
+<li>audiobook-dl অ্যাপের ব্যবহারকারী হিসেবে নিজস্ব Python পরিবেশে চলে, ন্যূনতম পরিবেশ ও সময়সীমাসহ। এর ফাইলগুলো যেকোনো পোস্টের মতো একই চ্যানেল ইমপোর্টের মধ্য দিয়ে যায় এবং পোস্ট হলে মুছে যায়।</li>
 </ul>
-<h3 id="outbound-requests">Outbound requests<a class="anchor" href="#outbound-requests" title="Permanent link">#</a></h3>
+<h3 id="outbound-requests">বাইরে যাওয়া অনুরোধ<a class="anchor" href="#outbound-requests" title="Permanent link">#</a></h3>
 <ul>
-<li>The app only contacts Telegram and the metadata sources you enable (Storytel, BookBeat, Spotify, Apple, Muziekweb, LibriVox, Open Library; see <code>METADATA_SOURCES</code>). Lookups send <strong>only the title and author</strong> of a book, never anything about members, and are rate limited per source. Results are treated as untrusted: HTML is stripped, links are only kept for the sources' own websites, and covers are only downloaded from their known image hosts.</li>
-<li>Fetching any image (cover URL, metadata cover) refuses private, loopback, link-local and reserved addresses, also after redirects (SSRF protection), caps the size, and re-encodes the result. Cover previews in the admin area are fetched and re-encoded by the server, so the browser never loads outside images and the strict CSP stays intact.</li>
-<li>Notifications to the admin never contain e-mail addresses or passwords.</li>
-<li><strong>Put on my Yoto</strong> (only with <code>YOTO_CLIENT_ID</code>): members sign in at Yoto itself (OAuth authorization code with PKCE and a <code>state</code> check); the app never sees Yoto passwords. Tokens are stored <strong>encrypted</strong> (Fernet, key derived from <code>SECRET_KEY</code>), refreshed under a lock (Yoto refresh tokens are single-use) and deleted on <em>Disconnect Yoto</em>, on account deletion, or when Yoto refuses them. The server only calls <code>login.yotoplay.com</code> and <code>api.yotoplay.com</code> and <strong>never downloads or handles audio</strong>: the member's browser reads the Yoto ZIP from their own device and uploads the tracks straight to the one-time address Yoto hands out. The server only passes on addresses on Yoto's upload host (<code>YOTO_UPLOAD_ORIGIN</code>), which is also the only outside address the CSP lets the page connect to. Tokens never reach the browser. It only creates cards on the member's own account.</li>
-<li><strong>Track icons</strong> members upload are decoded with Pillow (max. 5 MB, decompression-bomb limit), re-encoded to a 16x16 PNG and stored under a hash name; the uploaded bytes are never kept or served. Every change is in the activity log.</li>
-<li><strong>Telegram in the member's browser</strong> (for <em>Put on my Yoto</em>): members sign in to Telegram with their own account, in their own browser, directly with Telegram's servers. The login code, password and session never reach the library's server; the session is stored in that browser's IndexedDB and used only to read the posts of books the member puts on Yoto. The app id (<code>TG_WEB_API_ID</code>/<code>TG_WEB_API_HASH</code>) is visible to signed-in members, which is how every Telegram web client works; it gives no access to the bot or any account. Because a script on the site can use that session, the strict CSP (<code>script-src 'self'</code>, no inline scripts) matters even more here; <code>'wasm-unsafe-eval'</code> only allows WebAssembly, not JavaScript <code>eval</code>.</li>
-<li><strong>Telegram for members</strong>: the bot links a private chat to an account only with a one-time code (valid 15 minutes, compared in constant time) from that member's own settings page. It answers nothing but <code>/start</code> and <code>/stop</code>.</li>
+<li>অ্যাপ শুধু Telegram আর আপনার চালু করা মেটাডেটার উৎসগুলোর সঙ্গে যোগাযোগ করে (Storytel, BookBeat, Spotify, Apple, Muziekweb, LibriVox, Open Library; <code>METADATA_SOURCES</code> দেখুন)। খোঁজে বইয়ের <strong>শুধু শিরোনাম ও লেখক</strong> পাঠানো হয়, সদস্যদের সম্পর্কে কখনো কিছু নয়, আর প্রতিটি উৎসের সীমা নির্দিষ্ট। ফলাফলকে অবিশ্বস্ত ধরা হয়: HTML সরানো হয়, লিংক শুধু উৎসগুলোর নিজস্ব ওয়েবসাইটের রাখা হয়, আর প্রচ্ছদ শুধু তাদের পরিচিত ছবির হোস্ট থেকে ডাউনলোড হয়।</li>
+<li>যেকোনো ছবি আনার সময় (প্রচ্ছদের URL, মেটাডেটার প্রচ্ছদ) ব্যক্তিগত, loopback, link-local ও সংরক্ষিত ঠিকানা প্রত্যাখ্যান করা হয়, রিডাইরেক্টের পরেও (SSRF থেকে সুরক্ষা), আকার সীমিত করা হয় এবং ফলাফল আবার এনকোড হয়। প্রশাসনের অংশে প্রচ্ছদের পূর্বরূপ সার্ভার এনে আবার এনকোড করে, তাই ব্রাউজার কখনো বাইরের ছবি লোড করে না এবং কড়া CSP অটুট থাকে।</li>
+<li>প্রশাসকের কাছে যাওয়া বিজ্ঞপ্তিতে কখনো ইমেল ঠিকানা বা পাসওয়ার্ড থাকে না।</li>
+<li><strong>আমার Yoto-তে রাখুন</strong> (শুধু <code>YOTO_CLIENT_ID</code> থাকলে): সদস্যরা Yoto-তেই সাইন ইন করেন (PKCE ও <code>state</code> যাচাইসহ OAuth authorization code); অ্যাপ কখনো Yoto পাসওয়ার্ড দেখে না। টোকেন <strong>এনক্রিপ্ট</strong> করে রাখা হয় (Fernet, চাবি <code>SECRET_KEY</code> থেকে তৈরি), লকের অধীনে নবায়ন হয় (Yoto-র refresh টোকেন একবারই ব্যবহারযোগ্য) এবং <em>Disconnect Yoto</em>, অ্যাকাউন্ট মোছা, বা Yoto প্রত্যাখ্যান করলে মুছে ফেলা হয়। সার্ভার শুধু <code>login.yotoplay.com</code> ও <code>api.yotoplay.com</code> কল করে এবং <strong>কখনো অডিও ডাউনলোড বা নাড়াচাড়া করে না</strong>: সদস্যের ব্রাউজার নিজের ডিভাইস থেকে Yoto ZIP পড়ে এবং Yoto-র দেওয়া এককালীন ঠিকানায় সরাসরি ট্র্যাক আপলোড করে। সার্ভার শুধু Yoto-র আপলোড হোস্টের (<code>YOTO_UPLOAD_ORIGIN</code>) ঠিকানা পৌঁছে দেয়, আর এটিই একমাত্র বাইরের ঠিকানা যেখানে CSP পাতাকে সংযোগ করতে দেয়। টোকেন কখনো ব্রাউজারে পৌঁছায় না। এটি শুধু সদস্যের নিজের অ্যাকাউন্টে কার্ড তৈরি করে।</li>
+<li>সদস্যদের আপলোড করা <strong>ট্র্যাক আইকন</strong> Pillow দিয়ে ডিকোড হয় (সর্বোচ্চ ৫ MB, decompression bomb-এর সীমা), ১৬x১৬ PNG-তে আবার এনকোড হয়ে হ্যাশ নামে সংরক্ষিত হয়; আপলোড করা বাইট কখনো রাখা বা পরিবেশন করা হয় না। প্রতিটি পরিবর্তন কার্যকলাপের লগে থাকে।</li>
+<li><strong>সদস্যের ব্রাউজারে Telegram</strong> (<em>আমার Yoto-তে রাখুন</em>-এর জন্য): সদস্যরা নিজের অ্যাকাউন্টে, নিজের ব্রাউজারে, সরাসরি Telegram-এর সার্ভারে Telegram-এ সাইন ইন করেন। লগইন কোড, পাসওয়ার্ড ও সেশন কখনো লাইব্রেরির সার্ভারে পৌঁছায় না; সেশন সেই ব্রাউজারের IndexedDB-তে থাকে এবং শুধু সেই বইগুলোর পোস্ট পড়তে ব্যবহার হয় যেগুলো সদস্য Yoto-তে রাখেন। অ্যাপ id (<code>TG_WEB_API_ID</code>/<code>TG_WEB_API_HASH</code>) সাইন ইন করা সদস্যরা দেখতে পান, প্রতিটি Telegram ওয়েব ক্লায়েন্ট এভাবেই কাজ করে; এতে বট বা কোনো অ্যাকাউন্টে প্রবেশাধিকার মেলে না। যেহেতু সাইটের কোনো স্ক্রিপ্ট সেই সেশন ব্যবহার করতে পারে, তাই এখানে কড়া CSP (<code>script-src 'self'</code>, কোনো ইনলাইন স্ক্রিপ্ট নয়) আরও গুরুত্বপূর্ণ; <code>'wasm-unsafe-eval'</code> শুধু WebAssembly-র অনুমতি দেয়, JavaScript <code>eval</code>-এর নয়।</li>
+<li><strong>সদস্যদের জন্য Telegram</strong>: বট কোনো ব্যক্তিগত চ্যাটকে অ্যাকাউন্টের সঙ্গে শুধু এককালীন কোড দিয়ে যুক্ত করে (১৫ মিনিট বৈধ, ধ্রুব সময়ে তুলনা), যা সেই সদস্যের নিজের সেটিংস পাতা থেকে আসে। এটি <code>/start</code> ও <code>/stop</code> ছাড়া কিছুর উত্তর দেয় না।</li>
 </ul>
-<h3 id="container">Container<a class="anchor" href="#container" title="Permanent link">#</a></h3>
+<h3 id="container">কন্টেইনার<a class="anchor" href="#container" title="Permanent link">#</a></h3>
 <ul>
-<li>Runs as an unprivileged user (uid 10001), <strong>read-only root filesystem</strong>, <strong>all Linux capabilities dropped</strong>, <code>no-new-privileges</code>, memory and process limits, and <code>tini</code> as init.</li>
-<li>No Docker socket and no host paths besides its own data folder.</li>
-<li>The port is never published to the internet: Compose binds to <code>127.0.0.1</code>, the Traefik script uses the internal Docker network only.</li>
-<li><code>X-Forwarded-For</code> is only trusted from the reverse proxy's network (<code>FORWARDED_ALLOW_IPS</code>), so rate limits can't be bypassed by spoofing headers.</li>
+<li>বিশেষাধিকারহীন ব্যবহারকারী (uid 10001) হিসেবে চলে, <strong>শুধু-পড়া রুট ফাইল সিস্টেম</strong>, <strong>সব Linux capability সরানো</strong>, <code>no-new-privileges</code>, মেমরি ও প্রসেসের সীমা, এবং init হিসেবে <code>tini</code>।</li>
+<li>কোনো Docker সকেট নেই এবং নিজের ডেটা ফোল্ডার ছাড়া হোস্টের কোনো পাথ নেই।</li>
+<li>পোর্ট কখনো ইন্টারনেটে প্রকাশিত হয় না: Compose <code>127.0.0.1</code>-এ বাঁধে, Traefik স্ক্রিপ্ট শুধু অভ্যন্তরীণ Docker নেটওয়ার্ক ব্যবহার করে।</li>
+<li><code>X-Forwarded-For</code> শুধু রিভার্স প্রক্সির নেটওয়ার্ক (<code>FORWARDED_ALLOW_IPS</code>) থেকে বিশ্বাস করা হয়, তাই জাল হেডার দিয়ে সীমা এড়ানো যায় না।</li>
 </ul>
-<h3 id="privacy-gdpr">Privacy (GDPR)<a class="anchor" href="#privacy-gdpr" title="Permanent link">#</a></h3>
+<h3 id="privacy-gdpr">গোপনীয়তা (GDPR)<a class="anchor" href="#privacy-gdpr" title="Permanent link">#</a></h3>
 <ul>
-<li>Data minimisation: name, e-mail, optional Telegram username, children's first names/nicknames, favourites, downloads, reviews, feedback. No tracking, no analytics, no third-party requests from the browser.</li>
-<li>Members can <strong>download all their data</strong> (JSON) and <strong>delete their account</strong> themselves.</li>
+<li>ন্যূনতম তথ্য: নাম, ইমেল, ঐচ্ছিক Telegram ব্যবহারকারী নাম, শিশুদের প্রথম নাম/ডাকনাম, প্রিয়, ডাউনলোড, পর্যালোচনা, মতামত। কোনো ট্র্যাকিং নেই, কোনো অ্যানালিটিক্স নেই, ব্রাউজার থেকে তৃতীয় পক্ষের কাছে কোনো অনুরোধ নেই।</li>
+<li>সদস্যরা নিজেরাই <strong>নিজেদের সব তথ্য ডাউনলোড</strong> (JSON) এবং <strong>অ্যাকাউন্ট মুছতে</strong> পারেন।</li>
 </ul>
 <hr />
-<h2 id="threat-model">Threat model<a class="anchor" href="#threat-model" title="Permanent link">#</a></h2>
+<h2 id="threat-model">হুমকির মডেল<a class="anchor" href="#threat-model" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Threat</th>
-<th>Mitigation</th>
+<th>হুমকি</th>
+<th>প্রতিকার</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Outsider guessing passwords</td>
-<td>Rate limits, account lock, strong hashing, invite-only, optional IP blocking at the proxy (CrowdSec, fail2ban)</td>
+<td>বাইরের কেউ পাসওয়ার্ড আন্দাজ করছে</td>
+<td>সীমা, অ্যাকাউন্ট লক, শক্তিশালী হ্যাশিং, শুধু আমন্ত্রণে, প্রক্সিতে ঐচ্ছিক IP ব্লক (CrowdSec, fail2ban)</td>
 </tr>
 <tr>
-<td>Stolen session cookie</td>
-<td>HttpOnly/Secure cookies, HTTPS only, "sign out everywhere", short sessions without "keep me signed in"</td>
+<td>চুরি হওয়া সেশন কুকি</td>
+<td>HttpOnly/Secure কুকি, শুধু HTTPS, "সব জায়গা থেকে সাইন আউট", "আমাকে সাইন ইন রাখুন" ছাড়া ছোট সেশন</td>
 </tr>
 <tr>
-<td>Malicious member (XSS via review, etc.)</td>
-<td>Auto-escaping + strict CSP without inline scripts</td>
+<td>দুরভিসন্ধিমূলক সদস্য (পর্যালোচনা ইত্যাদির মাধ্যমে XSS)</td>
+<td>স্বয়ংক্রিয় এস্কেপিং + ইনলাইন স্ক্রিপ্টহীন কড়া CSP</td>
 </tr>
 <tr>
-<td>Admin account compromise</td>
-<td>Extra login with 2FA in front of <code>/admin</code> at the proxy; audit log; few admins</td>
+<td>প্রশাসক অ্যাকাউন্ট বেহাত</td>
+<td>প্রক্সিতে <code>/admin</code>-এর সামনে 2FA-সহ অতিরিক্ত লগইন; কার্যকলাপের লগ; অল্প প্রশাসক</td>
 </tr>
 <tr>
-<td>Malicious file posted in the channel</td>
-<td>Limits, safe extraction, re-encoding, unprivileged read-only container</td>
+<td>চ্যানেলে ক্ষতিকর ফাইল</td>
+<td>সীমা, নিরাপদে খোলা, আবার এনকোড, বিশেষাধিকারহীন শুধু-পড়া কন্টেইনার</td>
 </tr>
 <tr>
-<td>Server compromise via the app</td>
-<td>Non-root, no capabilities, read-only FS, no Docker socket, isolated network</td>
+<td>অ্যাপের মাধ্যমে সার্ভার দখল</td>
+<td>root নয়, capability নেই, শুধু-পড়া ফাইল সিস্টেম, Docker সকেট নেই, বিচ্ছিন্ন নেটওয়ার্ক</td>
 </tr>
 <tr>
-<td>Data leak through backups</td>
-<td>Backups contain hashes only; store them encrypted and off-site</td>
+<td>ব্যাকআপ থেকে তথ্য ফাঁস</td>
+<td>ব্যাকআপে শুধু হ্যাশ থাকে; এনক্রিপ্ট করে সার্ভারের বাইরে রাখুন</td>
 </tr>
 <tr>
-<td>Search engines / link previews exposing the site</td>
-<td>noindex everywhere, <code>no-referrer</code>, every page needs login</td>
+<td>সার্চ ইঞ্জিন / লিংকের পূর্বরূপ সাইট প্রকাশ করে দেয়</td>
+<td>সব জায়গায় noindex, <code>no-referrer</code>, প্রতিটি পাতায় লগইন লাগে</td>
 </tr>
 <tr>
-<td>Your home IP being exposed</td>
-<td>Use a proxy/CDN and don't publish the server's IP</td>
+<td>আপনার বাড়ির IP প্রকাশ পাওয়া</td>
+<td>প্রক্সি/CDN ব্যবহার করুন এবং সার্ভারের IP প্রকাশ করবেন না</td>
 </tr>
 </tbody>
 </table>
-<p>Out of scope: protecting the Telegram channel itself (Telegram's own security applies), and malicious administrators.</p>
+<p>পরিধির বাইরে: Telegram চ্যানেলের নিজের সুরক্ষা (Telegram-এর নিজস্ব নিরাপত্তা প্রযোজ্য), এবং দুরভিসন্ধিমূলক প্রশাসক।</p>
 <hr />
-<h2 id="advice-for-the-person-hosting-the-site">Advice for the person hosting the site<a class="anchor" href="#advice-for-the-person-hosting-the-site" title="Permanent link">#</a></h2>
-<p>You run the server, own the domain, administer the channel and hold everyone's data. That makes you the most exposed person, legally and technically. Take these points seriously.</p>
-<h3 id="1-content-and-copyright-you-are-responsible">1. Content and copyright: you are responsible<a class="anchor" href="#1-content-and-copyright-you-are-responsible" title="Permanent link">#</a></h3>
+<h2 id="advice-for-the-person-hosting-the-site">যিনি সাইট হোস্ট করেন তাঁর জন্য পরামর্শ<a class="anchor" href="#advice-for-the-person-hosting-the-site" title="Permanent link">#</a></h2>
+<p>সার্ভার আপনি চালান, ডোমেন আপনার, চ্যানেল আপনি পরিচালনা করেন আর সবার তথ্য আপনার কাছে। তাই আইনি ও কারিগরি দিক থেকে সবচেয়ে বেশি ঝুঁকিতে আপনিই। এই বিষয়গুলো গুরুত্ব দিয়ে নিন।</p>
+<h3 id="1-content-and-copyright-you-are-responsible">১. বিষয়বস্তু ও কপিরাইট: দায়িত্ব আপনার<a class="anchor" href="#1-content-and-copyright-you-are-responsible" title="Permanent link">#</a></h3>
 <ul>
-<li><strong>Only share audio you are allowed to share</strong>: your own recordings, public-domain works, or material whose licence permits sharing in your group. Commercial audiobooks and audio from children's audio players are usually copyrighted. Buying a copy rarely gives you the right to share it with other families, even privately.</li>
-<li>Sharing protected material can lead to takedown requests, losing your Telegram account or channel, claims from rights holders, and in some countries fines or criminal liability. "It was a closed group" is generally <strong>not</strong> a legal defence.</li>
-<li>The site doesn't host the files, but running the catalogue, the bot and the channel still makes you the person facilitating the sharing.</li>
-<li>Remove content promptly when asked, and keep the <em>Activity log</em> so you can show what you did.</li>
-<li>If you are unsure, ask a lawyer in your country before inviting people.</li>
+<li><strong>শুধু সেই অডিও শেয়ার করুন যা শেয়ার করার অনুমতি আপনার আছে</strong>: নিজের রেকর্ডিং, পাবলিক ডোমেনের কাজ, অথবা এমন উপাদান যার লাইসেন্স আপনার দলে শেয়ারের অনুমতি দেয়। বাণিজ্যিক অডিওবুক ও শিশুদের অডিও প্লেয়ারের অডিও সাধারণত কপিরাইটযুক্ত। একটি কপি কিনলে তা অন্য পরিবারের সঙ্গে শেয়ার করার অধিকার কদাচিৎ মেলে, ব্যক্তিগতভাবেও।</li>
+<li>সুরক্ষিত উপাদান শেয়ার করলে সরানোর অনুরোধ, আপনার Telegram অ্যাকাউন্ট বা চ্যানেল হারানো, অধিকারধারীদের দাবি, এবং কিছু দেশে জরিমানা বা ফৌজদারি দায় হতে পারে। "এটা বন্ধ দল ছিল" সাধারণত আইনি আত্মপক্ষ সমর্থন <strong>নয়</strong>।</li>
+<li>সাইট ফাইলগুলো হোস্ট করে না, কিন্তু ক্যাটালগ, বট ও চ্যানেল চালানোর কারণে শেয়ার সম্ভব করে তোলা মানুষটি তবুও আপনিই।</li>
+<li>বলা হলে দ্রুত বিষয়বস্তু সরান, এবং <em>কার্যকলাপের লগ</em> রাখুন যাতে দেখাতে পারেন আপনি কী করেছেন।</li>
+<li>নিশ্চিত না হলে, কাউকে আমন্ত্রণ জানানোর আগে নিজের দেশের একজন আইনজীবীর পরামর্শ নিন।</li>
 </ul>
-<h3 id="2-keep-your-identity-separate">2. Keep your identity separate<a class="anchor" href="#2-keep-your-identity-separate" title="Permanent link">#</a></h3>
+<h3 id="2-keep-your-identity-separate">২. নিজের পরিচয় আলাদা রাখুন<a class="anchor" href="#2-keep-your-identity-separate" title="Permanent link">#</a></h3>
 <ul>
-<li>Consider a <strong>separate Telegram account</strong> (with its own phone number) to own the channel and create the API keys, rather than your personal account.</li>
-<li>In the channel, keep <strong>"Sign messages" off</strong>. Use a neutral channel name and description without your name.</li>
-<li>Use a domain/subdomain that doesn't contain your name. Enable <strong>WHOIS privacy</strong> at your registrar.</li>
-<li>Don't reuse your personal e-mail address for the admin account if you want separation.</li>
+<li>ব্যক্তিগত অ্যাকাউন্টের বদলে চ্যানেলের মালিকানা ও API চাবি তৈরির জন্য একটি <strong>আলাদা Telegram অ্যাকাউন্ট</strong> (নিজস্ব ফোন নম্বরসহ) বিবেচনা করুন।</li>
+<li>চ্যানেলে <strong>"Sign messages" বন্ধ</strong> রাখুন। নিজের নাম ছাড়া নিরপেক্ষ চ্যানেলের নাম ও বিবরণ ব্যবহার করুন।</li>
+<li>এমন ডোমেন/সাবডোমেন ব্যবহার করুন যাতে আপনার নাম নেই। রেজিস্ট্রারে <strong>WHOIS গোপনীয়তা</strong> চালু করুন।</li>
+<li>আলাদা রাখতে চাইলে প্রশাসক অ্যাকাউন্টে নিজের ব্যক্তিগত ইমেল ব্যবহার করবেন না।</li>
 </ul>
-<h3 id="3-protect-your-network-and-server">3. Protect your network and server<a class="anchor" href="#3-protect-your-network-and-server" title="Permanent link">#</a></h3>
+<h3 id="3-protect-your-network-and-server">৩. নেটওয়ার্ক ও সার্ভার সুরক্ষিত রাখুন<a class="anchor" href="#3-protect-your-network-and-server" title="Permanent link">#</a></h3>
 <ul>
-<li><strong>Never expose the app port directly.</strong> Only your HTTPS reverse proxy should be reachable.</li>
-<li>Put a proxy/CDN in front (for example Cloudflare with proxying on). Visitors and anyone looking up the domain then see the CDN's IP, not your home IP. Don't publish the server's IP elsewhere either: no unproxied DNS records for the same host, and no direct links.</li>
-<li>On a home server, run the site on a machine/VM that doesn't hold your personal files. Ideally put it in a separate network segment (VLAN/DMZ).</li>
-<li>Keep the host OS, Docker and the image <strong>updated</strong> (rebuild monthly; Dependabot helps). Enable automatic security updates on the host.</li>
-<li>At the proxy: block abusive IPs (for example <strong>CrowdSec</strong> or <strong>fail2ban</strong>) and put a <strong>login with 2FA</strong> in front of <code>/admin</code> (for example Authelia or Authentik as forward-auth).</li>
-<li>Give the bot only <strong>Post messages</strong> in the channel (for the Yoto ZIPs) and disable "join groups" in @BotFather.</li>
+<li><strong>অ্যাপের পোর্ট কখনো সরাসরি খুলবেন না।</strong> শুধু আপনার HTTPS রিভার্স প্রক্সিতে পৌঁছানো যাওয়া উচিত।</li>
+<li>সামনে একটি প্রক্সি/CDN রাখুন (যেমন প্রক্সি চালু করা Cloudflare)। তখন দর্শক ও ডোমেন খোঁজা যে-কেউ CDN-এর IP দেখেন, আপনার বাড়ির নয়। সার্ভারের IP অন্য কোথাও প্রকাশ করবেন না: একই হোস্টের জন্য প্রক্সিহীন DNS রেকর্ড নয়, সরাসরি লিংকও নয়।</li>
+<li>বাড়ির সার্ভারে সাইটটি এমন মেশিন/VM-এ চালান যেখানে আপনার ব্যক্তিগত ফাইল নেই। আদর্শভাবে একে আলাদা নেটওয়ার্ক অংশে (VLAN/DMZ) রাখুন।</li>
+<li>হোস্টের OS, Docker ও ইমেজ <strong>হালনাগাদ</strong> রাখুন (প্রতি মাসে নতুন করে বিল্ড করুন; Dependabot সাহায্য করে)। হোস্টে স্বয়ংক্রিয় নিরাপত্তা হালনাগাদ চালু করুন।</li>
+<li>প্রক্সিতে: অপব্যবহারকারী IP ব্লক করুন (যেমন <strong>CrowdSec</strong> বা <strong>fail2ban</strong> দিয়ে) এবং <code>/admin</code>-এর সামনে <strong>2FA-সহ লগইন</strong> রাখুন (যেমন forward-auth হিসেবে Authelia বা Authentik)।</li>
+<li>বটকে চ্যানেলে শুধু <strong>Post messages</strong> দিন (Yoto ZIP-এর জন্য) এবং @BotFather-এ "join groups" বন্ধ করুন।</li>
 </ul>
-<h3 id="4-protect-the-data-you-hold-about-others">4. Protect the data you hold about others<a class="anchor" href="#4-protect-the-data-you-hold-about-others" title="Permanent link">#</a></h3>
+<h3 id="4-protect-the-data-you-hold-about-others">৪. অন্যদের সম্পর্কে আপনার কাছে থাকা তথ্য সুরক্ষিত রাখুন<a class="anchor" href="#4-protect-the-data-you-hold-about-others" title="Permanent link">#</a></h3>
 <ul>
-<li>Under the GDPR you are the <strong>data controller</strong> for your members' data. Collect as little as possible (the app already does), tell members what you store (the Settings page does), and delete accounts on request.</li>
-<li><strong>Encrypt backups</strong> and keep them off-site. A stolen backup reveals names, e-mail addresses and what families listened to.</li>
-<li>Limit the number of administrators. Everyone with admin rights sees e-mail addresses and download history.</li>
-<li>Don't share screenshots of the admin area.</li>
+<li>GDPR অনুযায়ী আপনি আপনার সদস্যদের তথ্যের <strong>ডেটা নিয়ন্ত্রক</strong>। যত কম সম্ভব সংগ্রহ করুন (অ্যাপ আগে থেকেই তা করে), সদস্যদের জানান আপনি কী সংরক্ষণ করেন (সেটিংস পাতা তা জানায়), এবং অনুরোধ পেলে অ্যাকাউন্ট মুছুন।</li>
+<li><strong>ব্যাকআপ এনক্রিপ্ট করুন</strong> এবং সার্ভারের বাইরে রাখুন। চুরি হওয়া ব্যাকআপ নাম, ইমেল ঠিকানা আর পরিবারগুলো কী শুনত তা ফাঁস করে।</li>
+<li>প্রশাসকের সংখ্যা সীমিত রাখুন। প্রশাসন-অধিকার থাকা প্রত্যেকে ইমেল ঠিকানা ও ডাউনলোডের ইতিহাস দেখেন।</li>
+<li>প্রশাসনের অংশের স্ক্রিনশট শেয়ার করবেন না।</li>
 </ul>
-<h3 id="5-secrets">5. Secrets<a class="anchor" href="#5-secrets" title="Permanent link">#</a></h3>
+<h3 id="5-secrets">৫. গোপন তথ্য<a class="anchor" href="#5-secrets" title="Permanent link">#</a></h3>
 <ul>
-<li><code>.env</code> is <code>chmod 600</code>, never committed, never pasted in chats or issues.</li>
-<li>If a secret leaks:</li>
-<li><code>SECRET_KEY</code>: replace it. Everyone gets signed out.</li>
-<li><code>TG_BOT_TOKEN</code>: in @BotFather use <code>/revoke</code>, then update <code>.env</code>.</li>
-<li><code>TG_API_HASH</code>: at my.telegram.org, then update <code>.env</code>.</li>
-<li>In each case, also review the <em>Activity log</em>.</li>
-<li>Remove <code>SETUP_TOKEN</code> after creating the first admin.</li>
-<li>Use a password manager and a unique password for the admin account; enable 2FA on your proxy login, GitHub, your registrar, your DNS/CDN provider and Telegram (Two-Step Verification).</li>
+<li><code>.env</code>-এ <code>chmod 600</code> থাকে, কখনো commit করা হয় না, কখনো চ্যাট বা issue-তে পেস্ট করা হয় না।</li>
+<li>কোনো গোপন তথ্য ফাঁস হলে:</li>
+<li><code>SECRET_KEY</code>: বদলে দিন। সবাই সাইন আউট হয়ে যাবেন।</li>
+<li><code>TG_BOT_TOKEN</code>: @BotFather-এ <code>/revoke</code> ব্যবহার করুন, তারপর <code>.env</code> হালনাগাদ করুন।</li>
+<li><code>TG_API_HASH</code>: my.telegram.org-এ, তারপর <code>.env</code> হালনাগাদ করুন।</li>
+<li>প্রতিটি ক্ষেত্রে <em>কার্যকলাপের লগ</em>-ও দেখুন।</li>
+<li>প্রথম প্রশাসক তৈরির পর <code>SETUP_TOKEN</code> সরিয়ে দিন।</li>
+<li>পাসওয়ার্ড ম্যানেজার ও প্রশাসক অ্যাকাউন্টের জন্য অনন্য পাসওয়ার্ড ব্যবহার করুন; প্রক্সি লগইন, GitHub, রেজিস্ট্রার, DNS/CDN প্রদানকারী ও Telegram-এ (দুই-ধাপ যাচাই) 2FA চালু করুন।</li>
 </ul>
-<h3 id="6-have-an-exit-plan">6. Have an exit plan<a class="anchor" href="#6-have-an-exit-plan" title="Permanent link">#</a></h3>
-<p>Know how to take everything down quickly:
-1. Stop the container: <code>docker rm -f story-shelf</code>.
-2. Delete the channel or revoke the invite link in Telegram.
-3. Remove the DNS record.
-4. Delete <code>data/</code> and the backups if required.</p>
+<h3 id="6-have-an-exit-plan">৬. বেরিয়ে আসার পরিকল্পনা রাখুন<a class="anchor" href="#6-have-an-exit-plan" title="Permanent link">#</a></h3>
+<p>জেনে রাখুন কীভাবে দ্রুত সবকিছু বন্ধ করবেন:
+1. কন্টেইনার থামান: <code>docker rm -f story-shelf</code>।
+2. Telegram-এ চ্যানেল মুছুন বা আমন্ত্রণ লিংক বাতিল করুন।
+3. DNS রেকর্ড সরান।
+4. প্রয়োজনে <code>data/</code> ও ব্যাকআপ মুছুন।</p>
 <hr />
-<h2 id="hardening-checklist">Hardening checklist<a class="anchor" href="#hardening-checklist" title="Permanent link">#</a></h2>
+<h2 id="hardening-checklist">দৃঢ়করণের চেকলিস্ট<a class="anchor" href="#hardening-checklist" title="Permanent link">#</a></h2>
 <ul>
-<li>[ ] HTTPS only; HTTP redirects; app port not reachable from outside</li>
-<li>[ ] Proxy/CDN hides the origin IP; WHOIS privacy on</li>
-<li>[ ] <code>/admin</code> behind an extra login with 2FA at the proxy</li>
-<li>[ ] CrowdSec or fail2ban active on the proxy</li>
-<li>[ ] <code>SECRET_KEY</code> random and private; <code>SETUP_TOKEN</code> removed</li>
-<li>[ ] <code>.env</code> and <code>data/</code> are mode 600/700 and owned by uid 10001</li>
-<li>[ ] Separate Telegram identity for the channel; "Sign messages" off; bot with only <em>Post messages</em>; <code>/setjoingroups</code> disabled</li>
-<li>[ ] Encrypted, off-site, tested backups</li>
-<li>[ ] Monthly rebuild/updates; Dependabot PRs reviewed</li>
-<li>[ ] Only content you're allowed to share</li>
+<li>[ ] শুধু HTTPS; HTTP রিডাইরেক্ট হয়; অ্যাপের পোর্ট বাইরে থেকে পৌঁছানো যায় না</li>
+<li>[ ] প্রক্সি/CDN মূল IP লুকায়; WHOIS গোপনীয়তা চালু</li>
+<li>[ ] <code>/admin</code> প্রক্সিতে 2FA-সহ অতিরিক্ত লগইনের পেছনে</li>
+<li>[ ] প্রক্সিতে CrowdSec বা fail2ban সক্রিয়</li>
+<li>[ ] <code>SECRET_KEY</code> এলোমেলো ও গোপন; <code>SETUP_TOKEN</code> সরানো</li>
+<li>[ ] <code>.env</code> ও <code>data/</code>-এর মোড 600/700 এবং মালিক uid 10001</li>
+<li>[ ] চ্যানেলের জন্য আলাদা Telegram পরিচয়; "Sign messages" বন্ধ; বটের শুধু <em>Post messages</em>; <code>/setjoingroups</code> বন্ধ</li>
+<li>[ ] এনক্রিপ্ট করা, সার্ভারের বাইরে, পরীক্ষিত ব্যাকআপ</li>
+<li>[ ] মাসিক নতুন বিল্ড/হালনাগাদ; Dependabot PR পর্যালোচিত</li>
+<li>[ ] শুধু সেই বিষয়বস্তু যা শেয়ার করার অনুমতি আছে</li>
 </ul>
-<h2 id="reporting-a-problem">Reporting a problem<a class="anchor" href="#reporting-a-problem" title="Permanent link">#</a></h2>
-<p>Found a security issue? Don't open a public issue. Contact the repository owner directly. See SECURITY.md.</p></div></article></div>
+<h2 id="reporting-a-problem">সমস্যা জানানো<a class="anchor" href="#reporting-a-problem" title="Permanent link">#</a></h2>
+<p>নিরাপত্তার কোনো সমস্যা পেয়েছেন? সর্বজনীন issue খুলবেন না। সরাসরি রিপোজিটরির মালিকের সঙ্গে যোগাযোগ করুন। SECURITY.md দেখুন।</p></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · পরিবারের জন্য ব্যক্তিগত অডিওবুক লাইব্রেরি</span>

@@ -160,6 +160,30 @@ def fix_links(h: str) -> str:
     return re.sub(r"<a ([^>]*)>(.*?)</a>", one, h, flags=re.S)
 
 
+def headings(text: str) -> list[tuple[int, int, str]]:
+    """(line number, level, title) of every markdown heading outside code blocks."""
+    out, fence = [], False
+    for i, line in enumerate(text.split("\n")):
+        if line.lstrip().startswith("```"):
+            fence = not fence
+        elif not fence and (m := re.match(r"(#{1,6})\s+(.*?)\s*$", line)):
+            out.append((i, len(m.group(1)), m.group(2)))
+    return out
+
+
+def english_ids(text: str, english: str, name: str) -> str:
+    """Give a translation's headings the anchors of the English ones, in order, so links like
+    admin-guide.md#duplicates work in every language."""
+    mine, theirs = headings(text), headings(english)
+    if [lv for _, lv, _ in mine] != [lv for _, lv, _ in theirs]:
+        raise SystemExit(f"{name}: headings differ from English ({len(mine)} vs {len(theirs)})")
+    lines = text.split("\n")
+    for (i, lv, title), (_, _, en) in zip(mine, theirs):
+        if "{#" not in title:
+            lines[i] = f"{'#' * lv} {title} {{#{slug(re.sub(r'[`*]', '', en), '-')}}}"
+    return "\n".join(lines)
+
+
 def build_admin_docs(lang: str):
     md = markdown.Markdown(extensions=["toc", "tables", "fenced_code", "sane_lists", "attr_list"],
                            extension_configs={"toc": {"permalink": "#", "permalink_class": "anchor", "toc_depth": "2-3",
@@ -168,6 +192,8 @@ def build_admin_docs(lang: str):
         own = I18N / "docs" / lang / f"{key}.md"
         translated = lang == "en" or own.is_file()
         text = (own if lang != "en" and own.is_file() else APP / "docs" / f"{key}.md").read_text(encoding="utf-8")
+        if lang != "en" and own.is_file():
+            text = english_ids(text, (APP / "docs" / f"{key}.md").read_text(encoding="utf-8"), f"{lang}/{key}")
         for png, webp in DOC_SHOTS.items():
             text = text.replace(f"](screenshots/{png})", f"](../{'../' if lang != 'en' else ''}img/{webp})")
         md.reset()

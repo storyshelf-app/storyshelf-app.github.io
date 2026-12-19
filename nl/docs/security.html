@@ -38,222 +38,222 @@
     <ul><li><a href="../../docs/security.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/security.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/security.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/security.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/security.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/security.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/security.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/security.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/security.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/security.html" hreflang="nl" lang="nl" aria-current=true>Nederlands</a></li><li><a href="../../pt/docs/security.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/security.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/security.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/security.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="Documentatie"><ul><li><a href="index.html">Overzicht</a></li></ul><h4>Voor leden</h4><ul><li><a href="help-start.html">Aan de slag</a></li><li><a href="help-yoto.html">Een boek op je Yoto zetten</a></li><li><a href="help-cards.html">Meerdere boeken op één kaart</a></li><li><a href="help-problems.html">Er werkt iets niet</a></li></ul><h4>Voor beheerders</h4><ul><li><a href="admin-guide.html">Beheerdershandleiding</a></li><li><a href="telegram.html">Telegram instellen</a></li><li><a href="configuration.html">Configuratie</a></li><li><a href="security.html" aria-current=page>Beveiliging</a></li><li><a href="operations.html">Onderhoud</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="security">Security</h1><p class="note" lang="nl">Deze pagina is nog niet vertaald en staat daarom in het Engels.</p><nav class="toc" aria-label="Op deze pagina">
+<div class="wrap docs"><aside aria-label="Documentatie"><ul><li><a href="index.html">Overzicht</a></li></ul><h4>Voor leden</h4><ul><li><a href="help-start.html">Aan de slag</a></li><li><a href="help-yoto.html">Een boek op je Yoto zetten</a></li><li><a href="help-cards.html">Meerdere boeken op één kaart</a></li><li><a href="help-problems.html">Er werkt iets niet</a></li></ul><h4>Voor beheerders</h4><ul><li><a href="admin-guide.html">Beheerdershandleiding</a></li><li><a href="telegram.html">Telegram instellen</a></li><li><a href="configuration.html">Configuratie</a></li><li><a href="security.html" aria-current=page>Beveiliging</a></li><li><a href="operations.html">Onderhoud</a></li></ul></aside><article class="doc"><h1 id="security">Beveiliging</h1><nav class="toc" aria-label="Op deze pagina">
 <ul>
-<li><a href="#what-the-app-does-to-protect-you">What the app does to protect you</a><ul>
-<li><a href="#accounts-and-sessions">Accounts and sessions</a></li>
-<li><a href="#web-hardening">Web hardening</a></li>
-<li><a href="#files-from-the-channel-untrusted-input">Files from the channel (untrusted input)</a></li>
-<li><a href="#downloading-from-the-site">Downloading from the site</a></li>
-<li><a href="#import-from-a-link">Import from a link</a></li>
-<li><a href="#outbound-requests">Outbound requests</a></li>
+<li><a href="#what-the-app-does-to-protect-you">Wat de app doet om je te beschermen</a><ul>
+<li><a href="#accounts-and-sessions">Accounts en sessies</a></li>
+<li><a href="#web-hardening">Webbeveiliging</a></li>
+<li><a href="#files-from-the-channel-untrusted-input">Bestanden uit het kanaal (onbetrouwbare invoer)</a></li>
+<li><a href="#downloading-from-the-site">Downloaden van de site</a></li>
+<li><a href="#import-from-a-link">Importeren uit een link</a></li>
+<li><a href="#outbound-requests">Uitgaande verzoeken</a></li>
 <li><a href="#container">Container</a></li>
-<li><a href="#privacy-gdpr">Privacy (GDPR)</a></li>
+<li><a href="#privacy-gdpr">Privacy (AVG)</a></li>
 </ul>
 </li>
-<li><a href="#threat-model">Threat model</a></li>
-<li><a href="#advice-for-the-person-hosting-the-site">Advice for the person hosting the site</a><ul>
-<li><a href="#1-content-and-copyright-you-are-responsible">1. Content and copyright: you are responsible</a></li>
-<li><a href="#2-keep-your-identity-separate">2. Keep your identity separate</a></li>
-<li><a href="#3-protect-your-network-and-server">3. Protect your network and server</a></li>
-<li><a href="#4-protect-the-data-you-hold-about-others">4. Protect the data you hold about others</a></li>
-<li><a href="#5-secrets">5. Secrets</a></li>
-<li><a href="#6-have-an-exit-plan">6. Have an exit plan</a></li>
+<li><a href="#threat-model">Dreigingsmodel</a></li>
+<li><a href="#advice-for-the-person-hosting-the-site">Advies voor degene die de site host</a><ul>
+<li><a href="#1-content-and-copyright-you-are-responsible">1. Inhoud en auteursrecht: jij bent verantwoordelijk</a></li>
+<li><a href="#2-keep-your-identity-separate">2. Houd je identiteit gescheiden</a></li>
+<li><a href="#3-protect-your-network-and-server">3. Bescherm je netwerk en server</a></li>
+<li><a href="#4-protect-the-data-you-hold-about-others">4. Bescherm de gegevens die je over anderen hebt</a></li>
+<li><a href="#5-secrets">5. Geheimen</a></li>
+<li><a href="#6-have-an-exit-plan">6. Zorg voor een exitplan</a></li>
 </ul>
 </li>
-<li><a href="#hardening-checklist">Hardening checklist</a></li>
-<li><a href="#reporting-a-problem">Reporting a problem</a></li>
+<li><a href="#hardening-checklist">Checklist voor een veilige installatie</a></li>
+<li><a href="#reporting-a-problem">Een probleem melden</a></li>
 </ul>
 </nav>
-<p>Story Shelf is built to be safe by default for a small, private group. This page explains what is protected and how. It also gives practical advice for <strong>the person who hosts the site</strong>, who carries most of the risk.</p>
+<p>Story Shelf is gebouwd om standaard veilig te zijn voor een kleine, besloten groep. Deze pagina legt uit wat er beschermd wordt en hoe. Ook staat er praktisch advies in voor <strong>degene die de site host</strong>, want die draagt het meeste risico.</p>
 <ul>
-<li><a href="#what-the-app-does-to-protect-you">What the app does to protect you</a></li>
-<li><a href="#threat-model">Threat model</a></li>
-<li><a href="#advice-for-the-person-hosting-the-site">Advice for the person hosting the site</a></li>
-<li><a href="#hardening-checklist">Hardening checklist</a></li>
-<li><a href="#reporting-a-problem">Reporting a problem</a></li>
+<li><a href="#what-the-app-does-to-protect-you">Wat de app doet om je te beschermen</a></li>
+<li><a href="#threat-model">Dreigingsmodel</a></li>
+<li><a href="#advice-for-the-person-hosting-the-site">Advies voor degene die de site host</a></li>
+<li><a href="#hardening-checklist">Checklist voor een veilige installatie</a></li>
+<li><a href="#reporting-a-problem">Een probleem melden</a></li>
 </ul>
 <hr />
-<h2 id="what-the-app-does-to-protect-you">What the app does to protect you<a class="anchor" href="#what-the-app-does-to-protect-you" title="Permanent link">#</a></h2>
-<h3 id="accounts-and-sessions">Accounts and sessions<a class="anchor" href="#accounts-and-sessions" title="Permanent link">#</a></h3>
+<h2 id="what-the-app-does-to-protect-you">Wat de app doet om je te beschermen<a class="anchor" href="#what-the-app-does-to-protect-you" title="Permanent link">#</a></h2>
+<h3 id="accounts-and-sessions">Accounts en sessies<a class="anchor" href="#accounts-and-sessions" title="Permanent link">#</a></h3>
 <ul>
-<li><strong>Invite-only.</strong> Nobody gets in without an administrator approving the request. There is no public content at all; every page except sign-in/request-access requires an account, including covers and previews.</li>
-<li><strong>Passwords</strong> are hashed with <strong>scrypt</strong> (N=2¹⁵, r=8, p=1, random salt). Minimum length is 10 characters (12 for the first admin), and trivially guessable passwords are refused.</li>
-<li><strong>Brute-force protection</strong>: 20 attempts per IP per 15 minutes, and an account locks for 15 minutes after 8 wrong passwords. Unknown and known e-mail addresses take the same time and give the same answer, so attackers can't probe which accounts exist. Request-access doesn't reveal whether an address is already registered.</li>
-<li><strong>Sessions</strong> are signed, <code>HttpOnly</code>, <code>Secure</code> (on HTTPS) and <code>SameSite=Lax</code>. The session is regenerated at sign-in (no session fixation). Without "keep me signed in" it expires after 12 hours.</li>
-<li><strong>Session revocation</strong>: changing a password, resetting it, blocking or "sign out everywhere" invalidates every existing session of that member immediately.</li>
-<li><strong>CSRF</strong>: every state-changing request needs a per-session token.</li>
-<li><strong>Admin pages</strong> require an administrator account. Put an extra login with 2FA in front of <code>/admin</code> at your reverse proxy (see below); the Traefik script gives <code>/admin</code> its own router for that. Admins can't block, demote or delete themselves, and the last admin can't delete their account.</li>
-<li><strong>Audit log</strong> of every administrative action.</li>
+<li><strong>Alleen op uitnodiging.</strong> Niemand komt binnen zonder dat een beheerder het verzoek goedkeurt. Er is helemaal geen openbare inhoud; elke pagina behalve inloggen/toegang aanvragen vereist een account, ook covers en voorproefjes.</li>
+<li><strong>Wachtwoorden</strong> worden gehasht met <strong>scrypt</strong> (N=2¹⁵, r=8, p=1, willekeurige salt). De minimale lengte is 10 tekens (12 voor de eerste beheerder), en makkelijk te raden wachtwoorden worden geweigerd.</li>
+<li><strong>Bescherming tegen raden</strong>: 20 pogingen per IP per 15 minuten, en een account wordt 15 minuten geblokkeerd na 8 verkeerde wachtwoorden. Onbekende en bekende e-mailadressen kosten even veel tijd en geven hetzelfde antwoord, zodat aanvallers niet kunnen uitzoeken welke accounts bestaan. Toegang aanvragen verraadt niet of een adres al geregistreerd is.</li>
+<li><strong>Sessies</strong> zijn ondertekend, <code>HttpOnly</code>, <code>Secure</code> (op HTTPS) en <code>SameSite=Lax</code>. Bij het inloggen wordt de sessie vernieuwd (geen session fixation). Zonder "Ingelogd blijven" verloopt hij na 12 uur.</li>
+<li><strong>Sessies intrekken</strong>: een wachtwoord wijzigen of resetten, blokkeren of "Overal uitloggen" maakt alle bestaande sessies van dat lid meteen ongeldig.</li>
+<li><strong>CSRF</strong>: elk verzoek dat iets verandert heeft een token per sessie nodig.</li>
+<li><strong>Beheerpagina's</strong> vereisen een beheerdersaccount. Zet in je reverse proxy een extra login met 2FA voor <code>/admin</code> (zie hieronder); het Traefik-script geeft <code>/admin</code> daarvoor een eigen router. Beheerders kunnen zichzelf niet blokkeren, degraderen of verwijderen, en de laatste beheerder kan zijn account niet verwijderen.</li>
+<li><strong>Activiteitenlog</strong> van elke beheerhandeling.</li>
 </ul>
-<h3 id="web-hardening">Web hardening<a class="anchor" href="#web-hardening" title="Permanent link">#</a></h3>
+<h3 id="web-hardening">Webbeveiliging<a class="anchor" href="#web-hardening" title="Permanent link">#</a></h3>
 <ul>
-<li>Strict <strong>Content-Security-Policy</strong>: only the site's own scripts, styles, images and media. No inline scripts, no third-party resources, no CDNs and no external fonts, so no tracking. <code>frame-ancestors 'none'</code> blocks click-jacking.</li>
-<li><code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: no-referrer</code> (Telegram and other sites never see which page a link came from), restrictive <code>Permissions-Policy</code>, <code>Cross-Origin-Opener/Resource-Policy</code>, HSTS on HTTPS.</li>
-<li><strong>Not indexed</strong>: <code>X-Robots-Tag: noindex, nofollow, noarchive</code> on every response, <code>robots.txt</code> disallows everything, and <code>&lt;meta name="robots"&gt;</code>. The site won't show up in search engines.</li>
-<li>HTML pages are sent with <code>Cache-Control: no-store</code>, so shared computers don't keep member pages in their cache.</li>
-<li>All output is escaped by Jinja auto-escaping. All SQL is parameterised; dynamic column names are checked against the schema.</li>
-<li>Open-redirect protection on <code>next=</code> links; no API documentation endpoints are exposed.</li>
+<li>Strikte <strong>Content-Security-Policy</strong>: alleen de eigen scripts, stijlen, afbeeldingen en media van de site. Geen inline scripts, geen bronnen van derden, geen CDN's en geen externe lettertypen, dus geen tracking. <code>frame-ancestors 'none'</code> blokkeert clickjacking.</li>
+<li><code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: no-referrer</code> (Telegram en andere sites zien nooit van welke pagina een link kwam), een beperkende <code>Permissions-Policy</code>, <code>Cross-Origin-Opener/Resource-Policy</code>, HSTS op HTTPS.</li>
+<li><strong>Niet geïndexeerd</strong>: <code>X-Robots-Tag: noindex, nofollow, noarchive</code> op elk antwoord, <code>robots.txt</code> verbiedt alles, en <code>&lt;meta name="robots"&gt;</code>. De site verschijnt niet in zoekmachines.</li>
+<li>HTML-pagina's worden verstuurd met <code>Cache-Control: no-store</code>, zodat gedeelde computers geen ledenpagina's in hun cache bewaren.</li>
+<li>Alle uitvoer wordt ge-escaped door de auto-escaping van Jinja. Alle SQL is geparametriseerd; dynamische kolomnamen worden tegen het schema gecontroleerd.</li>
+<li>Bescherming tegen open redirects op <code>next=</code>-links; er zijn geen API-documentatie-endpoints bereikbaar.</li>
 </ul>
-<h3 id="files-from-the-channel-untrusted-input">Files from the channel (untrusted input)<a class="anchor" href="#files-from-the-channel-untrusted-input" title="Permanent link">#</a></h3>
-<p>Anything posted in the channel is treated as hostile:
-- Size limit before download (<code>MAX_FILE_MB</code>).
-- Archives: total unpacked size and file count are checked <strong>before</strong> extracting (zip-bomb protection). Entries that would escape the work folder (<code>../</code>, absolute paths) are skipped, symlinks are removed, and a lying ZIP header aborts extraction.
-- Images are decoded with a pixel limit (decompression-bomb protection) and <strong>re-encoded</strong> to a fresh JPEG. Metadata and anything hidden in the original are dropped.
-- Previews are re-encoded by ffmpeg with metadata stripped. Subprocesses have timeouts.
-- Work folders are deleted after each file. The actual audiobooks are <strong>never stored</strong> on the server, only metadata, a cover and a 30-second preview. Yoto ZIPs are built in the work folder and uploaded to the channel, then deleted (only local <em>test</em> imports keep theirs, in <code>yoto-local/</code>, until you remove the book).
-- The bot only needs the <em>Post messages</em> right: it can post and remove <strong>its own</strong> messages (the Yoto ZIPs and books uploaded on the site), never anyone else's. Its Yoto ZIPs are recognised and never processed as books.
-- <strong>Upload a book</strong> (admins only, CSRF-checked): only audio, book and archive files, names stripped of paths and unsafe characters, total size within <code>MAX_FILE_MB</code>, each piece at most 16 MB and appended only at the exact offset the server expects. Pieces go to <code>DATA_DIR/uploads/&lt;random id&gt;/</code> and are deleted once the bot has posted the file (unfinished uploads after 24 hours). The posted file then goes through the same checks as any channel post.</p>
-<h3 id="downloading-from-the-site">Downloading from the site<a class="anchor" href="#downloading-from-the-site" title="Permanent link">#</a></h3>
+<h3 id="files-from-the-channel-untrusted-input">Bestanden uit het kanaal (onbetrouwbare invoer)<a class="anchor" href="#files-from-the-channel-untrusted-input" title="Permanent link">#</a></h3>
+<p>Alles wat in het kanaal geplaatst wordt, wordt als vijandig behandeld:
+- Groottelimiet vóór het downloaden (<code>MAX_FILE_MB</code>).
+- Archieven: de totale uitgepakte grootte en het aantal bestanden worden <strong>vóór</strong> het uitpakken gecontroleerd (bescherming tegen zipbommen). Items die buiten de werkmap zouden komen (<code>../</code>, absolute paden) worden overgeslagen, symlinks worden verwijderd, en een liegende ZIP-header breekt het uitpakken af.
+- Afbeeldingen worden gedecodeerd met een pixellimiet (bescherming tegen decompressiebommen) en <strong>opnieuw gecodeerd</strong> naar een verse JPEG. Metadata en alles wat in het origineel verstopt zat, verdwijnt.
+- Voorproefjes worden door ffmpeg opnieuw gecodeerd, zonder metadata. Subprocessen hebben time-outs.
+- Werkmappen worden na elk bestand verwijderd. De luisterboeken zelf worden <strong>nooit opgeslagen</strong> op de server, alleen metadata, een cover en een voorproefje van 30 seconden. Yoto-ZIP's worden in de werkmap gebouwd, naar het kanaal geüpload en daarna verwijderd (alleen lokale <em>test</em>-imports houden ze, in <code>yoto-local/</code>, tot je het boek verwijdert).
+- De bot heeft alleen het recht <em>Post messages</em> nodig: hij kan <strong>zijn eigen</strong> berichten plaatsen en verwijderen (de Yoto-ZIP's en op de site geüploade boeken), nooit die van anderen. Zijn Yoto-ZIP's worden herkend en nooit als boek verwerkt.
+- <strong>Boek uploaden</strong> (alleen beheerders, met CSRF-controle): alleen audio-, boek- en archiefbestanden, namen ontdaan van paden en onveilige tekens, totale grootte binnen <code>MAX_FILE_MB</code>, elk stuk hooguit 16 MB en alleen toegevoegd op precies de positie die de server verwacht. Stukken komen in <code>DATA_DIR/uploads/&lt;random id&gt;/</code> en worden verwijderd zodra de bot het bestand geplaatst heeft (onafgemaakte uploads na 24 uur). Het geplaatste bestand doorloopt daarna dezelfde controles als elk kanaalbericht.</p>
+<h3 id="downloading-from-the-site">Downloaden van de site<a class="anchor" href="#downloading-from-the-site" title="Permanent link">#</a></h3>
 <ul>
-<li>Off for every account until an admin turns it on per account (Admin → Members). Without it, <code>/book/&lt;id&gt;/download</code> answers 403.</li>
-<li>The file is read from the channel with the app's Telegram session and streamed to the browser as it arrives; nothing is written to disk. Only posts of the book itself (the original post and its Yoto ZIPs) can be fetched, never an arbitrary message.</li>
-<li>Every download is recorded (activity log, <code>book.download</code>); members can do 25 a day.</li>
+<li>Staat voor elk account uit tot een beheerder het per account aanzet (Beheer → Leden). Zonder die toestemming antwoordt <code>/book/&lt;id&gt;/download</code> met 403.</li>
+<li>Het bestand wordt met de Telegram-sessie van de app uit het kanaal gelezen en meteen doorgestuurd naar de browser; er wordt niets naar schijf geschreven. Alleen berichten van het boek zelf (het oorspronkelijke bericht en zijn Yoto-ZIP's) kunnen worden opgehaald, nooit een willekeurig bericht.</li>
+<li>Elke download wordt vastgelegd (activiteitenlog, <code>book.download</code>); leden kunnen er 25 per dag doen.</li>
 </ul>
-<h3 id="import-from-a-link">Import from a link<a class="anchor" href="#import-from-a-link" title="Permanent link">#</a></h3>
+<h3 id="import-from-a-link">Importeren uit een link<a class="anchor" href="#import-from-a-link" title="Permanent link">#</a></h3>
 <ul>
-<li>Admins only (CSRF-checked). Store logins are encrypted with a key derived from <code>SECRET_KEY</code> (Fernet) and never sent to a page; for a download, only that store's login is written to a config file in a private work folder (<code>0700</code>/<code>0600</code>) that is deleted afterwards. The program's output is logged with the login values masked.</li>
-<li>For Storytel the app itself also signs in with that login, only to put the imported book on the bookshelf and take it off again afterwards (<code>app/store_shelf.py</code>); nothing else is read or changed.</li>
-<li>audiobook-dl runs as the app user in its own Python environment, with a minimal environment and a time limit. Its files go through the same channel import as any post, and are deleted once posted.</li>
+<li>Alleen beheerders (met CSRF-controle). Logins voor winkels worden versleuteld met een sleutel afgeleid van <code>SECRET_KEY</code> (Fernet) en nooit naar een pagina gestuurd; voor een download wordt alleen de login van die winkel in een configuratiebestand gezet, in een privé werkmap (<code>0700</code>/<code>0600</code>) die daarna wordt verwijderd. De uitvoer van het programma wordt gelogd met de logingegevens gemaskeerd.</li>
+<li>Voor Storytel logt de app zelf ook met die login in, alleen om het geïmporteerde boek op de boekenplank te zetten en er daarna weer af te halen (<code>app/store_shelf.py</code>); verder wordt niets gelezen of gewijzigd.</li>
+<li>audiobook-dl draait als de app-gebruiker in een eigen Python-omgeving, met een minimale omgeving en een tijdslimiet. De bestanden gaan door dezelfde kanaalimport als elk bericht en worden verwijderd zodra ze geplaatst zijn.</li>
 </ul>
-<h3 id="outbound-requests">Outbound requests<a class="anchor" href="#outbound-requests" title="Permanent link">#</a></h3>
+<h3 id="outbound-requests">Uitgaande verzoeken<a class="anchor" href="#outbound-requests" title="Permanent link">#</a></h3>
 <ul>
-<li>The app only contacts Telegram and the metadata sources you enable (Storytel, BookBeat, Spotify, Apple, Muziekweb, LibriVox, Open Library; see <code>METADATA_SOURCES</code>). Lookups send <strong>only the title and author</strong> of a book, never anything about members, and are rate limited per source. Results are treated as untrusted: HTML is stripped, links are only kept for the sources' own websites, and covers are only downloaded from their known image hosts.</li>
-<li>Fetching any image (cover URL, metadata cover) refuses private, loopback, link-local and reserved addresses, also after redirects (SSRF protection), caps the size, and re-encodes the result. Cover previews in the admin area are fetched and re-encoded by the server, so the browser never loads outside images and the strict CSP stays intact.</li>
-<li>Notifications to the admin never contain e-mail addresses or passwords.</li>
-<li><strong>Put on my Yoto</strong> (only with <code>YOTO_CLIENT_ID</code>): members sign in at Yoto itself (OAuth authorization code with PKCE and a <code>state</code> check); the app never sees Yoto passwords. Tokens are stored <strong>encrypted</strong> (Fernet, key derived from <code>SECRET_KEY</code>), refreshed under a lock (Yoto refresh tokens are single-use) and deleted on <em>Disconnect Yoto</em>, on account deletion, or when Yoto refuses them. The server only calls <code>login.yotoplay.com</code> and <code>api.yotoplay.com</code> and <strong>never downloads or handles audio</strong>: the member's browser reads the Yoto ZIP from their own device and uploads the tracks straight to the one-time address Yoto hands out. The server only passes on addresses on Yoto's upload host (<code>YOTO_UPLOAD_ORIGIN</code>), which is also the only outside address the CSP lets the page connect to. Tokens never reach the browser. It only creates cards on the member's own account.</li>
-<li><strong>Track icons</strong> members upload are decoded with Pillow (max. 5 MB, decompression-bomb limit), re-encoded to a 16x16 PNG and stored under a hash name; the uploaded bytes are never kept or served. Every change is in the activity log.</li>
-<li><strong>Telegram in the member's browser</strong> (for <em>Put on my Yoto</em>): members sign in to Telegram with their own account, in their own browser, directly with Telegram's servers. The login code, password and session never reach the library's server; the session is stored in that browser's IndexedDB and used only to read the posts of books the member puts on Yoto. The app id (<code>TG_WEB_API_ID</code>/<code>TG_WEB_API_HASH</code>) is visible to signed-in members, which is how every Telegram web client works; it gives no access to the bot or any account. Because a script on the site can use that session, the strict CSP (<code>script-src 'self'</code>, no inline scripts) matters even more here; <code>'wasm-unsafe-eval'</code> only allows WebAssembly, not JavaScript <code>eval</code>.</li>
-<li><strong>Telegram for members</strong>: the bot links a private chat to an account only with a one-time code (valid 15 minutes, compared in constant time) from that member's own settings page. It answers nothing but <code>/start</code> and <code>/stop</code>.</li>
+<li>De app neemt alleen contact op met Telegram en de metadatabronnen die je aanzet (Storytel, BookBeat, Spotify, Apple, Muziekweb, LibriVox, Open Library; zie <code>METADATA_SOURCES</code>). Zoekopdrachten sturen <strong>alleen de titel en auteur</strong> van een boek, nooit iets over leden, en zijn per bron begrensd. Resultaten worden als onbetrouwbaar behandeld: HTML wordt verwijderd, links blijven alleen staan naar de eigen websites van de bronnen, en covers worden alleen gedownload van hun bekende afbeeldingshosts.</li>
+<li>Bij het ophalen van een afbeelding (cover-URL, metadata-cover) worden privé-, loopback-, link-local- en gereserveerde adressen geweigerd, ook na redirects (bescherming tegen SSRF), wordt de grootte begrensd en het resultaat opnieuw gecodeerd. Covervoorbeelden in het beheergedeelte worden door de server opgehaald en opnieuw gecodeerd, zodat de browser nooit afbeeldingen van buiten laadt en de strikte CSP intact blijft.</li>
+<li>Meldingen aan de beheerder bevatten nooit e-mailadressen of wachtwoorden.</li>
+<li><strong>Op mijn Yoto zetten</strong> (alleen met <code>YOTO_CLIENT_ID</code>): leden loggen in bij Yoto zelf (OAuth-autorisatiecode met PKCE en een <code>state</code>-controle); de app ziet nooit Yoto-wachtwoorden. Tokens worden <strong>versleuteld</strong> opgeslagen (Fernet, sleutel afgeleid van <code>SECRET_KEY</code>), onder een slot vernieuwd (Yoto-refreshtokens zijn eenmalig) en verwijderd bij <em>Yoto ontkoppelen</em>, bij het verwijderen van het account, of als Yoto ze weigert. De server roept alleen <code>login.yotoplay.com</code> en <code>api.yotoplay.com</code> aan en <strong>downloadt of verwerkt nooit audio</strong>: de browser van het lid leest de Yoto-ZIP van het eigen apparaat en uploadt de tracks rechtstreeks naar het eenmalige adres dat Yoto uitdeelt. De server geeft alleen adressen op de uploadhost van Yoto door (<code>YOTO_UPLOAD_ORIGIN</code>), wat ook het enige adres buiten de site is waarmee de CSP de pagina laat verbinden. Tokens komen nooit in de browser. De app maakt alleen kaarten op het eigen account van het lid.</li>
+<li><strong>Track-iconen</strong> die leden uploaden worden gedecodeerd met Pillow (max. 5 MB, limiet tegen decompressiebommen), opnieuw gecodeerd naar een PNG van 16x16 en opgeslagen onder een hashnaam; de geüploade bytes worden nooit bewaard of uitgeserveerd. Elke wijziging staat in het activiteitenlog.</li>
+<li><strong>Telegram in de browser van het lid</strong> (voor <em>Op mijn Yoto zetten</em>): leden loggen bij Telegram in met hun eigen account, in hun eigen browser, rechtstreeks bij de servers van Telegram. De inlogcode, het wachtwoord en de sessie komen nooit op de server van de bibliotheek; de sessie staat in de IndexedDB van die browser en wordt alleen gebruikt om de berichten te lezen van boeken die het lid op Yoto zet. Het app-id (<code>TG_WEB_API_ID</code>/<code>TG_WEB_API_HASH</code>) is zichtbaar voor ingelogde leden, zoals bij elke Telegram-webclient; het geeft geen toegang tot de bot of tot een account. Omdat een script op de site die sessie kan gebruiken, is de strikte CSP (<code>script-src 'self'</code>, geen inline scripts) hier extra belangrijk; <code>'wasm-unsafe-eval'</code> staat alleen WebAssembly toe, geen JavaScript-<code>eval</code>.</li>
+<li><strong>Telegram voor leden</strong>: de bot koppelt een privéchat alleen aan een account met een eenmalige code (15 minuten geldig, in constante tijd vergeleken) van de eigen instellingenpagina van dat lid. Hij reageert alleen op <code>/start</code> en <code>/stop</code>.</li>
 </ul>
 <h3 id="container">Container<a class="anchor" href="#container" title="Permanent link">#</a></h3>
 <ul>
-<li>Runs as an unprivileged user (uid 10001), <strong>read-only root filesystem</strong>, <strong>all Linux capabilities dropped</strong>, <code>no-new-privileges</code>, memory and process limits, and <code>tini</code> as init.</li>
-<li>No Docker socket and no host paths besides its own data folder.</li>
-<li>The port is never published to the internet: Compose binds to <code>127.0.0.1</code>, the Traefik script uses the internal Docker network only.</li>
-<li><code>X-Forwarded-For</code> is only trusted from the reverse proxy's network (<code>FORWARDED_ALLOW_IPS</code>), so rate limits can't be bypassed by spoofing headers.</li>
+<li>Draait als gebruiker zonder rechten (uid 10001), met een <strong>alleen-lezen root-bestandssysteem</strong>, <strong>alle Linux-capabilities ingetrokken</strong>, <code>no-new-privileges</code>, geheugen- en proceslimieten, en <code>tini</code> als init.</li>
+<li>Geen Docker-socket en geen hostpaden behalve de eigen datamap.</li>
+<li>De poort wordt nooit op internet gepubliceerd: Compose bindt aan <code>127.0.0.1</code>, het Traefik-script gebruikt alleen het interne Docker-netwerk.</li>
+<li><code>X-Forwarded-For</code> wordt alleen vertrouwd vanuit het netwerk van de reverse proxy (<code>FORWARDED_ALLOW_IPS</code>), zodat limieten niet te omzeilen zijn met vervalste headers.</li>
 </ul>
-<h3 id="privacy-gdpr">Privacy (GDPR)<a class="anchor" href="#privacy-gdpr" title="Permanent link">#</a></h3>
+<h3 id="privacy-gdpr">Privacy (AVG)<a class="anchor" href="#privacy-gdpr" title="Permanent link">#</a></h3>
 <ul>
-<li>Data minimisation: name, e-mail, optional Telegram username, children's first names/nicknames, favourites, downloads, reviews, feedback. No tracking, no analytics, no third-party requests from the browser.</li>
-<li>Members can <strong>download all their data</strong> (JSON) and <strong>delete their account</strong> themselves.</li>
+<li>Dataminimalisatie: naam, e-mail, optioneel Telegram-gebruikersnaam, voornamen/bijnamen van kinderen, favorieten, downloads, recensies, feedback. Geen tracking, geen analytics, geen verzoeken naar derden vanuit de browser.</li>
+<li>Leden kunnen zelf <strong>al hun gegevens downloaden</strong> (JSON) en <strong>hun account verwijderen</strong>.</li>
 </ul>
 <hr />
-<h2 id="threat-model">Threat model<a class="anchor" href="#threat-model" title="Permanent link">#</a></h2>
+<h2 id="threat-model">Dreigingsmodel<a class="anchor" href="#threat-model" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Threat</th>
-<th>Mitigation</th>
+<th>Dreiging</th>
+<th>Maatregel</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Outsider guessing passwords</td>
-<td>Rate limits, account lock, strong hashing, invite-only, optional IP blocking at the proxy (CrowdSec, fail2ban)</td>
+<td>Buitenstaander die wachtwoorden raadt</td>
+<td>Limieten, accountblokkering, sterke hashing, alleen op uitnodiging, optioneel IP's blokkeren in de proxy (CrowdSec, fail2ban)</td>
 </tr>
 <tr>
-<td>Stolen session cookie</td>
-<td>HttpOnly/Secure cookies, HTTPS only, "sign out everywhere", short sessions without "keep me signed in"</td>
+<td>Gestolen sessiecookie</td>
+<td>HttpOnly/Secure-cookies, alleen HTTPS, "Overal uitloggen", korte sessies zonder "Ingelogd blijven"</td>
 </tr>
 <tr>
-<td>Malicious member (XSS via review, etc.)</td>
-<td>Auto-escaping + strict CSP without inline scripts</td>
+<td>Kwaadwillend lid (XSS via een recensie enz.)</td>
+<td>Auto-escaping + strikte CSP zonder inline scripts</td>
 </tr>
 <tr>
-<td>Admin account compromise</td>
-<td>Extra login with 2FA in front of <code>/admin</code> at the proxy; audit log; few admins</td>
+<td>Gekaapt beheerdersaccount</td>
+<td>Extra login met 2FA voor <code>/admin</code> in de proxy; activiteitenlog; weinig beheerders</td>
 </tr>
 <tr>
-<td>Malicious file posted in the channel</td>
-<td>Limits, safe extraction, re-encoding, unprivileged read-only container</td>
+<td>Kwaadaardig bestand in het kanaal</td>
+<td>Limieten, veilig uitpakken, opnieuw coderen, container zonder rechten en alleen-lezen</td>
 </tr>
 <tr>
-<td>Server compromise via the app</td>
-<td>Non-root, no capabilities, read-only FS, no Docker socket, isolated network</td>
+<td>Server overgenomen via de app</td>
+<td>Geen root, geen capabilities, alleen-lezen bestandssysteem, geen Docker-socket, afgeschermd netwerk</td>
 </tr>
 <tr>
-<td>Data leak through backups</td>
-<td>Backups contain hashes only; store them encrypted and off-site</td>
+<td>Datalek via back-ups</td>
+<td>Back-ups bevatten alleen hashes; bewaar ze versleuteld en buiten de deur</td>
 </tr>
 <tr>
-<td>Search engines / link previews exposing the site</td>
-<td>noindex everywhere, <code>no-referrer</code>, every page needs login</td>
+<td>Zoekmachines / linkvoorbeelden die de site blootgeven</td>
+<td>Overal noindex, <code>no-referrer</code>, elke pagina vraagt om inloggen</td>
 </tr>
 <tr>
-<td>Your home IP being exposed</td>
-<td>Use a proxy/CDN and don't publish the server's IP</td>
+<td>Je thuis-IP wordt zichtbaar</td>
+<td>Gebruik een proxy/CDN en publiceer het IP van de server niet</td>
 </tr>
 </tbody>
 </table>
-<p>Out of scope: protecting the Telegram channel itself (Telegram's own security applies), and malicious administrators.</p>
+<p>Buiten de scope: het beveiligen van het Telegram-kanaal zelf (daarvoor geldt de beveiliging van Telegram), en kwaadwillende beheerders.</p>
 <hr />
-<h2 id="advice-for-the-person-hosting-the-site">Advice for the person hosting the site<a class="anchor" href="#advice-for-the-person-hosting-the-site" title="Permanent link">#</a></h2>
-<p>You run the server, own the domain, administer the channel and hold everyone's data. That makes you the most exposed person, legally and technically. Take these points seriously.</p>
-<h3 id="1-content-and-copyright-you-are-responsible">1. Content and copyright: you are responsible<a class="anchor" href="#1-content-and-copyright-you-are-responsible" title="Permanent link">#</a></h3>
+<h2 id="advice-for-the-person-hosting-the-site">Advies voor degene die de site host<a class="anchor" href="#advice-for-the-person-hosting-the-site" title="Permanent link">#</a></h2>
+<p>Jij draait de server, bezit het domein, beheert het kanaal en hebt ieders gegevens in handen. Daarmee ben jij juridisch en technisch het meest kwetsbaar. Neem deze punten serieus.</p>
+<h3 id="1-content-and-copyright-you-are-responsible">1. Inhoud en auteursrecht: jij bent verantwoordelijk<a class="anchor" href="#1-content-and-copyright-you-are-responsible" title="Permanent link">#</a></h3>
 <ul>
-<li><strong>Only share audio you are allowed to share</strong>: your own recordings, public-domain works, or material whose licence permits sharing in your group. Commercial audiobooks and audio from children's audio players are usually copyrighted. Buying a copy rarely gives you the right to share it with other families, even privately.</li>
-<li>Sharing protected material can lead to takedown requests, losing your Telegram account or channel, claims from rights holders, and in some countries fines or criminal liability. "It was a closed group" is generally <strong>not</strong> a legal defence.</li>
-<li>The site doesn't host the files, but running the catalogue, the bot and the channel still makes you the person facilitating the sharing.</li>
-<li>Remove content promptly when asked, and keep the <em>Activity log</em> so you can show what you did.</li>
-<li>If you are unsure, ask a lawyer in your country before inviting people.</li>
+<li><strong>Deel alleen audio die je mag delen</strong>: je eigen opnames, werken in het publieke domein, of materiaal waarvan de licentie delen in je groep toestaat. Commerciële luisterboeken en audio van audiospelers voor kinderen zijn meestal auteursrechtelijk beschermd. Een exemplaar kopen geeft je zelden het recht om het met andere gezinnen te delen, ook niet privé.</li>
+<li>Beschermd materiaal delen kan leiden tot verwijderverzoeken, het kwijtraken van je Telegram-account of kanaal, claims van rechthebbenden, en in sommige landen boetes of strafrechtelijke aansprakelijkheid. "Het was een besloten groep" is over het algemeen <strong>geen</strong> juridisch verweer.</li>
+<li>De site host de bestanden niet, maar door de catalogus, de bot en het kanaal te draaien ben jij nog steeds degene die het delen mogelijk maakt.</li>
+<li>Verwijder inhoud snel als daarom gevraagd wordt, en bewaar het <em>Activiteitenlog</em> zodat je kunt laten zien wat je gedaan hebt.</li>
+<li>Twijfel je, vraag dan een jurist in je land voordat je mensen uitnodigt.</li>
 </ul>
-<h3 id="2-keep-your-identity-separate">2. Keep your identity separate<a class="anchor" href="#2-keep-your-identity-separate" title="Permanent link">#</a></h3>
+<h3 id="2-keep-your-identity-separate">2. Houd je identiteit gescheiden<a class="anchor" href="#2-keep-your-identity-separate" title="Permanent link">#</a></h3>
 <ul>
-<li>Consider a <strong>separate Telegram account</strong> (with its own phone number) to own the channel and create the API keys, rather than your personal account.</li>
-<li>In the channel, keep <strong>"Sign messages" off</strong>. Use a neutral channel name and description without your name.</li>
-<li>Use a domain/subdomain that doesn't contain your name. Enable <strong>WHOIS privacy</strong> at your registrar.</li>
-<li>Don't reuse your personal e-mail address for the admin account if you want separation.</li>
+<li>Overweeg een <strong>apart Telegram-account</strong> (met een eigen telefoonnummer) als eigenaar van het kanaal en om de API-sleutels aan te maken, in plaats van je persoonlijke account.</li>
+<li>Zet in het kanaal <strong>"Sign messages" uit</strong>. Gebruik een neutrale kanaalnaam en beschrijving zonder je naam.</li>
+<li>Gebruik een domein/subdomein zonder je naam erin. Zet <strong>WHOIS-privacy</strong> aan bij je registrar.</li>
+<li>Gebruik niet je persoonlijke e-mailadres voor het beheerdersaccount als je dingen gescheiden wilt houden.</li>
 </ul>
-<h3 id="3-protect-your-network-and-server">3. Protect your network and server<a class="anchor" href="#3-protect-your-network-and-server" title="Permanent link">#</a></h3>
+<h3 id="3-protect-your-network-and-server">3. Bescherm je netwerk en server<a class="anchor" href="#3-protect-your-network-and-server" title="Permanent link">#</a></h3>
 <ul>
-<li><strong>Never expose the app port directly.</strong> Only your HTTPS reverse proxy should be reachable.</li>
-<li>Put a proxy/CDN in front (for example Cloudflare with proxying on). Visitors and anyone looking up the domain then see the CDN's IP, not your home IP. Don't publish the server's IP elsewhere either: no unproxied DNS records for the same host, and no direct links.</li>
-<li>On a home server, run the site on a machine/VM that doesn't hold your personal files. Ideally put it in a separate network segment (VLAN/DMZ).</li>
-<li>Keep the host OS, Docker and the image <strong>updated</strong> (rebuild monthly; Dependabot helps). Enable automatic security updates on the host.</li>
-<li>At the proxy: block abusive IPs (for example <strong>CrowdSec</strong> or <strong>fail2ban</strong>) and put a <strong>login with 2FA</strong> in front of <code>/admin</code> (for example Authelia or Authentik as forward-auth).</li>
-<li>Give the bot only <strong>Post messages</strong> in the channel (for the Yoto ZIPs) and disable "join groups" in @BotFather.</li>
+<li><strong>Stel de app-poort nooit direct open.</strong> Alleen je HTTPS-reverse-proxy hoort bereikbaar te zijn.</li>
+<li>Zet een proxy/CDN ervoor (bijvoorbeeld Cloudflare met proxy aan). Bezoekers en iedereen die het domein opzoekt zien dan het IP van het CDN, niet je thuis-IP. Publiceer het IP van de server ook nergens anders: geen DNS-records zonder proxy voor dezelfde host, en geen directe links.</li>
+<li>Op een thuisserver: draai de site op een machine/VM waar je persoonlijke bestanden niet op staan. Zet die het liefst in een apart netwerksegment (VLAN/DMZ).</li>
+<li>Houd het host-OS, Docker en het image <strong>up-to-date</strong> (bouw elke maand opnieuw; Dependabot helpt). Zet automatische beveiligingsupdates aan op de host.</li>
+<li>In de proxy: blokkeer misbruikende IP's (bijvoorbeeld met <strong>CrowdSec</strong> of <strong>fail2ban</strong>) en zet een <strong>login met 2FA</strong> voor <code>/admin</code> (bijvoorbeeld Authelia of Authentik als forward-auth).</li>
+<li>Geef de bot in het kanaal alleen <strong>Post messages</strong> (voor de Yoto-ZIP's) en zet "join groups" uit in @BotFather.</li>
 </ul>
-<h3 id="4-protect-the-data-you-hold-about-others">4. Protect the data you hold about others<a class="anchor" href="#4-protect-the-data-you-hold-about-others" title="Permanent link">#</a></h3>
+<h3 id="4-protect-the-data-you-hold-about-others">4. Bescherm de gegevens die je over anderen hebt<a class="anchor" href="#4-protect-the-data-you-hold-about-others" title="Permanent link">#</a></h3>
 <ul>
-<li>Under the GDPR you are the <strong>data controller</strong> for your members' data. Collect as little as possible (the app already does), tell members what you store (the Settings page does), and delete accounts on request.</li>
-<li><strong>Encrypt backups</strong> and keep them off-site. A stolen backup reveals names, e-mail addresses and what families listened to.</li>
-<li>Limit the number of administrators. Everyone with admin rights sees e-mail addresses and download history.</li>
-<li>Don't share screenshots of the admin area.</li>
+<li>Onder de AVG ben jij de <strong>verwerkingsverantwoordelijke</strong> voor de gegevens van je leden. Verzamel zo weinig mogelijk (de app doet dat al), vertel leden wat je opslaat (de pagina Instellingen doet dat), en verwijder accounts op verzoek.</li>
+<li><strong>Versleutel back-ups</strong> en bewaar ze buiten de deur. Een gestolen back-up verraadt namen, e-mailadressen en waar gezinnen naar luisterden.</li>
+<li>Beperk het aantal beheerders. Iedereen met beheerrechten ziet e-mailadressen en downloadgeschiedenis.</li>
+<li>Deel geen screenshots van het beheergedeelte.</li>
 </ul>
-<h3 id="5-secrets">5. Secrets<a class="anchor" href="#5-secrets" title="Permanent link">#</a></h3>
+<h3 id="5-secrets">5. Geheimen<a class="anchor" href="#5-secrets" title="Permanent link">#</a></h3>
 <ul>
-<li><code>.env</code> is <code>chmod 600</code>, never committed, never pasted in chats or issues.</li>
-<li>If a secret leaks:</li>
-<li><code>SECRET_KEY</code>: replace it. Everyone gets signed out.</li>
-<li><code>TG_BOT_TOKEN</code>: in @BotFather use <code>/revoke</code>, then update <code>.env</code>.</li>
-<li><code>TG_API_HASH</code>: at my.telegram.org, then update <code>.env</code>.</li>
-<li>In each case, also review the <em>Activity log</em>.</li>
-<li>Remove <code>SETUP_TOKEN</code> after creating the first admin.</li>
-<li>Use a password manager and a unique password for the admin account; enable 2FA on your proxy login, GitHub, your registrar, your DNS/CDN provider and Telegram (Two-Step Verification).</li>
+<li><code>.env</code> heeft <code>chmod 600</code>, wordt nooit gecommit, en nooit in chats of issues geplakt.</li>
+<li>Als een geheim uitlekt:</li>
+<li><code>SECRET_KEY</code>: vervang hem. Iedereen wordt uitgelogd.</li>
+<li><code>TG_BOT_TOKEN</code>: gebruik in @BotFather <code>/revoke</code> en werk daarna <code>.env</code> bij.</li>
+<li><code>TG_API_HASH</code>: via my.telegram.org, werk daarna <code>.env</code> bij.</li>
+<li>Bekijk in elk geval ook het <em>Activiteitenlog</em>.</li>
+<li>Verwijder <code>SETUP_TOKEN</code> nadat de eerste beheerder is aangemaakt.</li>
+<li>Gebruik een wachtwoordmanager en een uniek wachtwoord voor het beheerdersaccount; zet 2FA aan op je proxy-login, GitHub, je registrar, je DNS/CDN-provider en Telegram (verificatie in twee stappen).</li>
 </ul>
-<h3 id="6-have-an-exit-plan">6. Have an exit plan<a class="anchor" href="#6-have-an-exit-plan" title="Permanent link">#</a></h3>
-<p>Know how to take everything down quickly:
-1. Stop the container: <code>docker rm -f story-shelf</code>.
-2. Delete the channel or revoke the invite link in Telegram.
-3. Remove the DNS record.
-4. Delete <code>data/</code> and the backups if required.</p>
+<h3 id="6-have-an-exit-plan">6. Zorg voor een exitplan<a class="anchor" href="#6-have-an-exit-plan" title="Permanent link">#</a></h3>
+<p>Weet hoe je alles snel offline haalt:
+1. Stop de container: <code>docker rm -f story-shelf</code>.
+2. Verwijder het kanaal of trek de uitnodigingslink in Telegram in.
+3. Verwijder het DNS-record.
+4. Verwijder <code>data/</code> en de back-ups als dat nodig is.</p>
 <hr />
-<h2 id="hardening-checklist">Hardening checklist<a class="anchor" href="#hardening-checklist" title="Permanent link">#</a></h2>
+<h2 id="hardening-checklist">Checklist voor een veilige installatie<a class="anchor" href="#hardening-checklist" title="Permanent link">#</a></h2>
 <ul>
-<li>[ ] HTTPS only; HTTP redirects; app port not reachable from outside</li>
-<li>[ ] Proxy/CDN hides the origin IP; WHOIS privacy on</li>
-<li>[ ] <code>/admin</code> behind an extra login with 2FA at the proxy</li>
-<li>[ ] CrowdSec or fail2ban active on the proxy</li>
-<li>[ ] <code>SECRET_KEY</code> random and private; <code>SETUP_TOKEN</code> removed</li>
-<li>[ ] <code>.env</code> and <code>data/</code> are mode 600/700 and owned by uid 10001</li>
-<li>[ ] Separate Telegram identity for the channel; "Sign messages" off; bot with only <em>Post messages</em>; <code>/setjoingroups</code> disabled</li>
-<li>[ ] Encrypted, off-site, tested backups</li>
-<li>[ ] Monthly rebuild/updates; Dependabot PRs reviewed</li>
-<li>[ ] Only content you're allowed to share</li>
+<li>[ ] Alleen HTTPS; HTTP stuurt door; app-poort niet bereikbaar van buitenaf</li>
+<li>[ ] Proxy/CDN verbergt het IP van de server; WHOIS-privacy aan</li>
+<li>[ ] <code>/admin</code> achter een extra login met 2FA in de proxy</li>
+<li>[ ] CrowdSec of fail2ban actief op de proxy</li>
+<li>[ ] <code>SECRET_KEY</code> willekeurig en geheim; <code>SETUP_TOKEN</code> verwijderd</li>
+<li>[ ] <code>.env</code> en <code>data/</code> hebben modus 600/700 en zijn van uid 10001</li>
+<li>[ ] Aparte Telegram-identiteit voor het kanaal; "Sign messages" uit; bot met alleen <em>Post messages</em>; <code>/setjoingroups</code> uitgezet</li>
+<li>[ ] Versleutelde, externe, geteste back-ups</li>
+<li>[ ] Maandelijks opnieuw bouwen/bijwerken; Dependabot-PR's nagekeken</li>
+<li>[ ] Alleen inhoud die je mag delen</li>
 </ul>
-<h2 id="reporting-a-problem">Reporting a problem<a class="anchor" href="#reporting-a-problem" title="Permanent link">#</a></h2>
-<p>Found a security issue? Don't open a public issue. Contact the repository owner directly. See SECURITY.md.</p></div></article></div>
+<h2 id="reporting-a-problem">Een probleem melden<a class="anchor" href="#reporting-a-problem" title="Permanent link">#</a></h2>
+<p>Een beveiligingsprobleem gevonden? Open geen openbaar issue. Neem rechtstreeks contact op met de eigenaar van de repository. Zie SECURITY.md.</p></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · een besloten luisterboekenbibliotheek voor gezinnen</span>

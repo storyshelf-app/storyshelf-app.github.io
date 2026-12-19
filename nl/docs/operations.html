@@ -38,118 +38,118 @@
     <ul><li><a href="../../docs/operations.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/operations.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/operations.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/operations.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/operations.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/operations.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/operations.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/operations.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/operations.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/operations.html" hreflang="nl" lang="nl" aria-current=true>Nederlands</a></li><li><a href="../../pt/docs/operations.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/operations.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/operations.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/operations.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="Documentatie"><ul><li><a href="index.html">Overzicht</a></li></ul><h4>Voor leden</h4><ul><li><a href="help-start.html">Aan de slag</a></li><li><a href="help-yoto.html">Een boek op je Yoto zetten</a></li><li><a href="help-cards.html">Meerdere boeken op één kaart</a></li><li><a href="help-problems.html">Er werkt iets niet</a></li></ul><h4>Voor beheerders</h4><ul><li><a href="admin-guide.html">Beheerdershandleiding</a></li><li><a href="telegram.html">Telegram instellen</a></li><li><a href="configuration.html">Configuratie</a></li><li><a href="security.html">Beveiliging</a></li><li><a href="operations.html" aria-current=page>Onderhoud</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="operations">Operations</h1><p class="note" lang="nl">Deze pagina is nog niet vertaald en staat daarom in het Engels.</p><nav class="toc" aria-label="Op deze pagina">
+<div class="wrap docs"><aside aria-label="Documentatie"><ul><li><a href="index.html">Overzicht</a></li></ul><h4>Voor leden</h4><ul><li><a href="help-start.html">Aan de slag</a></li><li><a href="help-yoto.html">Een boek op je Yoto zetten</a></li><li><a href="help-cards.html">Meerdere boeken op één kaart</a></li><li><a href="help-problems.html">Er werkt iets niet</a></li></ul><h4>Voor beheerders</h4><ul><li><a href="admin-guide.html">Beheerdershandleiding</a></li><li><a href="telegram.html">Telegram instellen</a></li><li><a href="configuration.html">Configuratie</a></li><li><a href="security.html">Beveiliging</a></li><li><a href="operations.html" aria-current=page>Onderhoud</a></li></ul></aside><article class="doc"><h1 id="operations">Onderhoud</h1><nav class="toc" aria-label="Op deze pagina">
 <ul>
-<li><a href="#backups">Backups</a></li>
-<li><a href="#updating">Updating</a></li>
-<li><a href="#monitoring">Monitoring</a></li>
-<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#backups">Back-ups</a></li>
+<li><a href="#updating">Bijwerken</a></li>
+<li><a href="#monitoring">Bewaking</a></li>
+<li><a href="#troubleshooting">Problemen oplossen</a></li>
 </ul>
 </nav>
-<h2 id="backups">Backups<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
-<p>What matters:</p>
+<h2 id="backups">Back-ups<a class="anchor" href="#backups" title="Permanent link">#</a></h2>
+<p>Wat ertoe doet:</p>
 <table>
 <thead>
 <tr>
-<th>Path</th>
-<th>Why</th>
-<th>Rebuildable?</th>
+<th>Pad</th>
+<th>Waarom</th>
+<th>Opnieuw op te bouwen?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>data/library.db</code></td>
-<td>members, books (incl. manual edits), reviews, favourites</td>
-<td><strong>No, back it up</strong></td>
+<td>leden, boeken (incl. handmatige wijzigingen), recensies, favorieten</td>
+<td><strong>Nee, maak er een back-up van</strong></td>
 </tr>
 <tr>
 <td><code>data/telegram.session</code></td>
-<td>bot login</td>
-<td>Yes (log in again automatically)</td>
+<td>login van de bot</td>
+<td>Ja (logt vanzelf opnieuw in)</td>
 </tr>
 <tr>
 <td><code>data/media/</code></td>
-<td>covers &amp; previews</td>
-<td>Yes (<em>Process again</em>); uploaded covers are lost</td>
+<td>covers en voorproefjes</td>
+<td>Ja (<em>Opnieuw verwerken</em>); geüploade covers gaan verloren</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Nightly backup (any Docker host):</strong></p>
+<p><strong>Nachtelijke back-up (elke Docker-host):</strong></p>
 <pre><code class="language-bash">sudo crontab -e
 # 02:15 every night, keep 14 days
 15 2 * * * BASE=/opt/story-shelf /opt/story-shelf/src/deploy/backup.sh &gt;/dev/null
 </code></pre>
-<p>This writes <code>library-YYYY-MM-DD.db</code> with SQLite's online backup, so it is consistent even while the app runs. Then copy <code>/opt/story-shelf/backups</code> <strong>off-site and encrypted</strong>, for example with restic to S3-compatible storage. Backups contain personal data and password hashes.</p>
-<p>You can also download a backup any time from <strong>Admin → Maintenance</strong>.</p>
-<p><strong>Restore</strong></p>
+<p>Dit schrijft <code>library-YYYY-MM-DD.db</code> met de online back-up van SQLite, dus het bestand klopt ook terwijl de app draait. Kopieer daarna <code>/opt/story-shelf/backups</code> <strong>buiten de deur en versleuteld</strong>, bijvoorbeeld met restic naar S3-compatibele opslag. Back-ups bevatten persoonsgegevens en wachtwoord-hashes.</p>
+<p>Je kunt ook altijd een back-up downloaden via <strong>Beheer → Onderhoud</strong>.</p>
+<p><strong>Terugzetten</strong></p>
 <pre><code class="language-bash">docker stop story-shelf
 cp backups/library-2026-12-01.db data/library.db
 rm -f data/library.db-wal data/library.db-shm
 chown 10001:10001 data/library.db
 docker start story-shelf
 </code></pre>
-<h2 id="updating">Updating<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
-<p>Traefik script: run it again. It pulls, rebuilds (with fresh base-image security updates) and restarts:</p>
+<h2 id="updating">Bijwerken<a class="anchor" href="#updating" title="Permanent link">#</a></h2>
+<p>Traefik-script: draai het opnieuw. Het haalt de code op, bouwt opnieuw (met verse beveiligingsupdates van het basisimage) en herstart:</p>
 <pre><code class="language-bash">sudo bash /opt/story-shelf/src/deploy/traefik/run.sh
 </code></pre>
 <p>Docker Compose:</p>
 <pre><code class="language-bash">cd /opt/story-shelf/src &amp;&amp; git pull &amp;&amp; docker compose up -d --build
 </code></pre>
-<p>The database schema is created and upgraded automatically on start. Rebuild at least monthly, even without code changes, so the base image and ffmpeg get security patches. Dependabot opens pull requests for new Python packages, Docker base images and GitHub Actions.</p>
-<h2 id="monitoring">Monitoring<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
+<p>Het databaseschema wordt bij het starten vanzelf aangemaakt en bijgewerkt. Bouw minstens elke maand opnieuw, ook zonder codewijzigingen, zodat het basisimage en ffmpeg beveiligingspatches krijgen. Dependabot opent pull requests voor nieuwe Python-pakketten, Docker-basisimages en GitHub Actions.</p>
+<h2 id="monitoring">Bewaking<a class="anchor" href="#monitoring" title="Permanent link">#</a></h2>
 <ul>
-<li><code>GET /health</code> returns <code>{"ok": true}</code>. Point Uptime Kuma (or similar) at <code>https://HOST/health</code>.</li>
-<li>The container has a Docker <code>HEALTHCHECK</code>; <code>docker ps</code> shows <em>healthy</em>.</li>
-<li>Logs: <code>docker logs -f story-shelf</code>. Failed logins and account locks are logged as warnings.</li>
-<li><strong>Admin → Overview</strong> shows alerts for anything that needs attention.</li>
+<li><code>GET /health</code> geeft <code>{"ok": true}</code>. Laat Uptime Kuma (of iets vergelijkbaars) <code>https://HOST/health</code> controleren.</li>
+<li>De container heeft een Docker-<code>HEALTHCHECK</code>; <code>docker ps</code> toont <em>healthy</em>.</li>
+<li>Logs: <code>docker logs -f story-shelf</code>. Mislukte logins en geblokkeerde accounts worden als waarschuwing gelogd.</li>
+<li><strong>Beheer → Overzicht</strong> toont meldingen voor alles wat aandacht nodig heeft.</li>
 </ul>
-<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
+<h2 id="troubleshooting">Problemen oplossen<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Symptom</th>
-<th>Fix</th>
+<th>Symptoom</th>
+<th>Oplossing</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Container exits with <em>SECRET_KEY must be set</em></td>
-<td>Put a 32+ character <code>SECRET_KEY</code> in <code>.env</code>.</td>
+<td>Container stopt met <em>SECRET_KEY must be set</em></td>
+<td>Zet een <code>SECRET_KEY</code> van 32+ tekens in <code>.env</code>.</td>
 </tr>
 <tr>
-<td><em>Permission denied</em> on <code>/data</code></td>
+<td><em>Permission denied</em> op <code>/data</code></td>
 <td><code>sudo chown -R 10001:10001 data &amp;&amp; sudo chmod 700 data</code></td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
-<td>The bot is not an administrator of the channel, or <code>TG_CHANNEL</code> is wrong (must start with <code>-100</code>). With several channels, only the ones the bot cannot open are skipped; <em>Admin → Channel</em> lists them.</td>
+<td>Kanaal <em>Niet verbonden</em>: <code>ChannelPrivateError</code> / <code>ChannelInvalidError</code></td>
+<td>De bot is geen beheerder van het kanaal, of <code>TG_CHANNEL</code> klopt niet (moet met <code>-100</code> beginnen). Bij meerdere kanalen worden alleen de kanalen die de bot niet kan openen overgeslagen; <em>Beheer → Kanaal</em> toont welke.</td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>ApiIdInvalidError</code></td>
-<td>Wrong <code>TG_API_ID</code>/<code>TG_API_HASH</code>.</td>
+<td>Kanaal <em>Niet verbonden</em>: <code>ApiIdInvalidError</code></td>
+<td>Verkeerde <code>TG_API_ID</code>/<code>TG_API_HASH</code>.</td>
 </tr>
 <tr>
-<td>Channel <em>Not connected</em>: <code>AccessTokenInvalidError</code></td>
-<td>Wrong or revoked bot token.</td>
+<td>Kanaal <em>Niet verbonden</em>: <code>AccessTokenInvalidError</code></td>
+<td>Verkeerd of ingetrokken bottoken.</td>
 </tr>
 <tr>
-<td>New posts don't appear</td>
-<td>Check <em>Admin → Channel</em>. Is the queue stuck or the post failed? Click <em>Scan channel now</em>.</td>
+<td>Nieuwe berichten verschijnen niet</td>
+<td>Kijk bij <em>Beheer → Kanaal</em>. Zit de wachtrij vast of is het bericht mislukt? Klik op <em>Kanaal nu scannen</em>.</td>
 </tr>
 <tr>
-<td><em>Open in Telegram</em> says the post doesn't exist</td>
-<td>The member is not in the channel. Send them the invite link.</td>
+<td><em>Openen in Telegram</em> zegt dat het bericht niet bestaat</td>
+<td>Het lid zit niet in het kanaal. Stuur diegene de uitnodigingslink.</td>
 </tr>
 <tr>
-<td>Everyone was signed out</td>
-<td><code>SECRET_KEY</code> changed.</td>
+<td>Iedereen is uitgelogd</td>
+<td><code>SECRET_KEY</code> is veranderd.</td>
 </tr>
 <tr>
-<td>Locked out as only admin</td>
-<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>. Then sign in and change it.</td>
+<td>Buitengesloten als enige beheerder</td>
+<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>. Log daarna in en wijzig het wachtwoord.</td>
 </tr>
 </tbody>
-</table></div></article></div>
+</table></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · een besloten luisterboekenbibliotheek voor gezinnen</span>

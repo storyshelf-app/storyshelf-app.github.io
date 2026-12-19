@@ -38,222 +38,222 @@
     <ul><li><a href="../../docs/security.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/docs/security.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../bn/docs/security.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../../de/docs/security.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../es/docs/security.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/docs/security.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../../hi/docs/security.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../../id/docs/security.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../ja/docs/security.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../nl/docs/security.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../../pt/docs/security.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ru/docs/security.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../ur/docs/security.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../../zh/docs/security.html" hreflang="zh" lang="zh" aria-current=true>中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="文档"><ul><li><a href="index.html">概览</a></li></ul><h4>成员指南</h4><ul><li><a href="help-start.html">入门</a></li><li><a href="help-yoto.html">把一本书放到你的 Yoto 上</a></li><li><a href="help-cards.html">一张卡片放多本书</a></li><li><a href="help-problems.html">遇到问题</a></li></ul><h4>管理员指南</h4><ul><li><a href="admin-guide.html">管理指南</a></li><li><a href="telegram.html">设置 Telegram</a></li><li><a href="configuration.html">配置</a></li><li><a href="security.html" aria-current=page>安全</a></li><li><a href="operations.html">运维</a></li></ul></aside><article class="doc"><div lang="en" dir="ltr"><h1 id="security">Security</h1><p class="note" lang="zh">本页尚未翻译，因此以英文显示。</p><nav class="toc" aria-label="本页内容">
+<div class="wrap docs"><aside aria-label="文档"><ul><li><a href="index.html">概览</a></li></ul><h4>成员指南</h4><ul><li><a href="help-start.html">入门</a></li><li><a href="help-yoto.html">把一本书放到你的 Yoto 上</a></li><li><a href="help-cards.html">一张卡片放多本书</a></li><li><a href="help-problems.html">遇到问题</a></li></ul><h4>管理员指南</h4><ul><li><a href="admin-guide.html">管理指南</a></li><li><a href="telegram.html">设置 Telegram</a></li><li><a href="configuration.html">配置</a></li><li><a href="security.html" aria-current=page>安全</a></li><li><a href="operations.html">运维</a></li></ul></aside><article class="doc"><h1 id="security">安全</h1><nav class="toc" aria-label="本页内容">
 <ul>
-<li><a href="#what-the-app-does-to-protect-you">What the app does to protect you</a><ul>
-<li><a href="#accounts-and-sessions">Accounts and sessions</a></li>
-<li><a href="#web-hardening">Web hardening</a></li>
-<li><a href="#files-from-the-channel-untrusted-input">Files from the channel (untrusted input)</a></li>
-<li><a href="#downloading-from-the-site">Downloading from the site</a></li>
-<li><a href="#import-from-a-link">Import from a link</a></li>
-<li><a href="#outbound-requests">Outbound requests</a></li>
-<li><a href="#container">Container</a></li>
-<li><a href="#privacy-gdpr">Privacy (GDPR)</a></li>
+<li><a href="#what-the-app-does-to-protect-you">应用如何保护你</a><ul>
+<li><a href="#accounts-and-sessions">账户和会话</a></li>
+<li><a href="#web-hardening">网页加固</a></li>
+<li><a href="#files-from-the-channel-untrusted-input">来自频道的文件（不可信输入）</a></li>
+<li><a href="#downloading-from-the-site">从网站下载</a></li>
+<li><a href="#import-from-a-link">从链接导入</a></li>
+<li><a href="#outbound-requests">对外请求</a></li>
+<li><a href="#container">容器</a></li>
+<li><a href="#privacy-gdpr">隐私（GDPR）</a></li>
 </ul>
 </li>
-<li><a href="#threat-model">Threat model</a></li>
-<li><a href="#advice-for-the-person-hosting-the-site">Advice for the person hosting the site</a><ul>
-<li><a href="#1-content-and-copyright-you-are-responsible">1. Content and copyright: you are responsible</a></li>
-<li><a href="#2-keep-your-identity-separate">2. Keep your identity separate</a></li>
-<li><a href="#3-protect-your-network-and-server">3. Protect your network and server</a></li>
-<li><a href="#4-protect-the-data-you-hold-about-others">4. Protect the data you hold about others</a></li>
-<li><a href="#5-secrets">5. Secrets</a></li>
-<li><a href="#6-have-an-exit-plan">6. Have an exit plan</a></li>
+<li><a href="#threat-model">威胁模型</a></li>
+<li><a href="#advice-for-the-person-hosting-the-site">给网站托管者的建议</a><ul>
+<li><a href="#1-content-and-copyright-you-are-responsible">1. 内容与版权：责任在你</a></li>
+<li><a href="#2-keep-your-identity-separate">2. 把身份分开</a></li>
+<li><a href="#3-protect-your-network-and-server">3. 保护你的网络和服务器</a></li>
+<li><a href="#4-protect-the-data-you-hold-about-others">4. 保护你掌握的他人数据</a></li>
+<li><a href="#5-secrets">5. 密钥</a></li>
+<li><a href="#6-have-an-exit-plan">6. 准备好退出方案</a></li>
 </ul>
 </li>
-<li><a href="#hardening-checklist">Hardening checklist</a></li>
-<li><a href="#reporting-a-problem">Reporting a problem</a></li>
+<li><a href="#hardening-checklist">加固检查清单</a></li>
+<li><a href="#reporting-a-problem">报告问题</a></li>
 </ul>
 </nav>
-<p>Story Shelf is built to be safe by default for a small, private group. This page explains what is protected and how. It also gives practical advice for <strong>the person who hosts the site</strong>, who carries most of the risk.</p>
+<p>Story Shelf 的设计目标是：对一个小型私人群体来说，默认就是安全的。本页说明哪些内容受到保护以及如何保护。同时也为承担大部分风险的<strong>网站托管者</strong>提供实用建议。</p>
 <ul>
-<li><a href="#what-the-app-does-to-protect-you">What the app does to protect you</a></li>
-<li><a href="#threat-model">Threat model</a></li>
-<li><a href="#advice-for-the-person-hosting-the-site">Advice for the person hosting the site</a></li>
-<li><a href="#hardening-checklist">Hardening checklist</a></li>
-<li><a href="#reporting-a-problem">Reporting a problem</a></li>
+<li><a href="#what-the-app-does-to-protect-you">应用如何保护你</a></li>
+<li><a href="#threat-model">威胁模型</a></li>
+<li><a href="#advice-for-the-person-hosting-the-site">给网站托管者的建议</a></li>
+<li><a href="#hardening-checklist">加固检查清单</a></li>
+<li><a href="#reporting-a-problem">报告问题</a></li>
 </ul>
 <hr />
-<h2 id="what-the-app-does-to-protect-you">What the app does to protect you<a class="anchor" href="#what-the-app-does-to-protect-you" title="Permanent link">#</a></h2>
-<h3 id="accounts-and-sessions">Accounts and sessions<a class="anchor" href="#accounts-and-sessions" title="Permanent link">#</a></h3>
+<h2 id="what-the-app-does-to-protect-you">应用如何保护你<a class="anchor" href="#what-the-app-does-to-protect-you" title="Permanent link">#</a></h2>
+<h3 id="accounts-and-sessions">账户和会话<a class="anchor" href="#accounts-and-sessions" title="Permanent link">#</a></h3>
 <ul>
-<li><strong>Invite-only.</strong> Nobody gets in without an administrator approving the request. There is no public content at all; every page except sign-in/request-access requires an account, including covers and previews.</li>
-<li><strong>Passwords</strong> are hashed with <strong>scrypt</strong> (N=2¹⁵, r=8, p=1, random salt). Minimum length is 10 characters (12 for the first admin), and trivially guessable passwords are refused.</li>
-<li><strong>Brute-force protection</strong>: 20 attempts per IP per 15 minutes, and an account locks for 15 minutes after 8 wrong passwords. Unknown and known e-mail addresses take the same time and give the same answer, so attackers can't probe which accounts exist. Request-access doesn't reveal whether an address is already registered.</li>
-<li><strong>Sessions</strong> are signed, <code>HttpOnly</code>, <code>Secure</code> (on HTTPS) and <code>SameSite=Lax</code>. The session is regenerated at sign-in (no session fixation). Without "keep me signed in" it expires after 12 hours.</li>
-<li><strong>Session revocation</strong>: changing a password, resetting it, blocking or "sign out everywhere" invalidates every existing session of that member immediately.</li>
-<li><strong>CSRF</strong>: every state-changing request needs a per-session token.</li>
-<li><strong>Admin pages</strong> require an administrator account. Put an extra login with 2FA in front of <code>/admin</code> at your reverse proxy (see below); the Traefik script gives <code>/admin</code> its own router for that. Admins can't block, demote or delete themselves, and the last admin can't delete their account.</li>
-<li><strong>Audit log</strong> of every administrative action.</li>
+<li><strong>仅限邀请。</strong> 没有管理员批准申请，任何人都进不来。完全没有公开内容；除登录和申请访问之外，每个页面（包括封面和试听）都需要账户。</li>
+<li><strong>密码</strong>使用 <strong>scrypt</strong> 哈希（N=2¹⁵、r=8、p=1、随机盐）。最短 10 个字符（第一个管理员为 12 个），过于容易猜到的密码会被拒绝。</li>
+<li><strong>防暴力破解</strong>：每个 IP 每 15 分钟最多 20 次尝试，密码错误 8 次后账户锁定 15 分钟。已注册和未注册的邮箱地址耗时相同、回复相同，因此攻击者无法探测哪些账户存在。申请访问也不会透露某个地址是否已注册。</li>
+<li><strong>会话</strong>经过签名，带有 <code>HttpOnly</code>、<code>Secure</code>（HTTPS 下）和 <code>SameSite=Lax</code>。登录时会重新生成会话（防止会话固定）。不勾选“保持登录”时，会话在 12 小时后过期。</li>
+<li><strong>撤销会话</strong>：修改或重置密码、封禁，或“在所有设备上退出”，都会让该成员的所有现有会话立即失效。</li>
+<li><strong>CSRF</strong>：每个会改变状态的请求都需要每个会话独有的令牌。</li>
+<li><strong>管理页面</strong>需要管理员账户。请在反向代理中为 <code>/admin</code> 加一层带 2FA 的额外登录（见下文）；Traefik 脚本为此给 <code>/admin</code> 单独设置了路由。管理员不能封禁、降级或删除自己，最后一个管理员不能删除自己的账户。</li>
+<li>每个管理操作都会记入<strong>活动日志</strong>。</li>
 </ul>
-<h3 id="web-hardening">Web hardening<a class="anchor" href="#web-hardening" title="Permanent link">#</a></h3>
+<h3 id="web-hardening">网页加固<a class="anchor" href="#web-hardening" title="Permanent link">#</a></h3>
 <ul>
-<li>Strict <strong>Content-Security-Policy</strong>: only the site's own scripts, styles, images and media. No inline scripts, no third-party resources, no CDNs and no external fonts, so no tracking. <code>frame-ancestors 'none'</code> blocks click-jacking.</li>
-<li><code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: no-referrer</code> (Telegram and other sites never see which page a link came from), restrictive <code>Permissions-Policy</code>, <code>Cross-Origin-Opener/Resource-Policy</code>, HSTS on HTTPS.</li>
-<li><strong>Not indexed</strong>: <code>X-Robots-Tag: noindex, nofollow, noarchive</code> on every response, <code>robots.txt</code> disallows everything, and <code>&lt;meta name="robots"&gt;</code>. The site won't show up in search engines.</li>
-<li>HTML pages are sent with <code>Cache-Control: no-store</code>, so shared computers don't keep member pages in their cache.</li>
-<li>All output is escaped by Jinja auto-escaping. All SQL is parameterised; dynamic column names are checked against the schema.</li>
-<li>Open-redirect protection on <code>next=</code> links; no API documentation endpoints are exposed.</li>
+<li>严格的 <strong>Content-Security-Policy</strong>：只允许网站自己的脚本、样式、图片和媒体。没有内联脚本、没有第三方资源、没有 CDN、没有外部字体，因此也没有跟踪。<code>frame-ancestors 'none'</code> 阻止点击劫持。</li>
+<li><code>X-Content-Type-Options: nosniff</code>、<code>Referrer-Policy: no-referrer</code>（Telegram 和其他网站永远看不到链接来自哪个页面）、严格的 <code>Permissions-Policy</code>、<code>Cross-Origin-Opener/Resource-Policy</code>、HTTPS 下的 HSTS。</li>
+<li><strong>不被索引</strong>：每个响应都带 <code>X-Robots-Tag: noindex, nofollow, noarchive</code>，<code>robots.txt</code> 禁止一切，并有 <code>&lt;meta name="robots"&gt;</code>。网站不会出现在搜索引擎中。</li>
+<li>HTML 页面带 <code>Cache-Control: no-store</code> 发送，公用电脑不会在缓存中保留成员页面。</li>
+<li>所有输出都经过 Jinja 自动转义。所有 SQL 都是参数化的；动态列名会与数据库结构核对。</li>
+<li><code>next=</code> 链接有开放重定向防护；不暴露任何 API 文档端点。</li>
 </ul>
-<h3 id="files-from-the-channel-untrusted-input">Files from the channel (untrusted input)<a class="anchor" href="#files-from-the-channel-untrusted-input" title="Permanent link">#</a></h3>
-<p>Anything posted in the channel is treated as hostile:
-- Size limit before download (<code>MAX_FILE_MB</code>).
-- Archives: total unpacked size and file count are checked <strong>before</strong> extracting (zip-bomb protection). Entries that would escape the work folder (<code>../</code>, absolute paths) are skipped, symlinks are removed, and a lying ZIP header aborts extraction.
-- Images are decoded with a pixel limit (decompression-bomb protection) and <strong>re-encoded</strong> to a fresh JPEG. Metadata and anything hidden in the original are dropped.
-- Previews are re-encoded by ffmpeg with metadata stripped. Subprocesses have timeouts.
-- Work folders are deleted after each file. The actual audiobooks are <strong>never stored</strong> on the server, only metadata, a cover and a 30-second preview. Yoto ZIPs are built in the work folder and uploaded to the channel, then deleted (only local <em>test</em> imports keep theirs, in <code>yoto-local/</code>, until you remove the book).
-- The bot only needs the <em>Post messages</em> right: it can post and remove <strong>its own</strong> messages (the Yoto ZIPs and books uploaded on the site), never anyone else's. Its Yoto ZIPs are recognised and never processed as books.
-- <strong>Upload a book</strong> (admins only, CSRF-checked): only audio, book and archive files, names stripped of paths and unsafe characters, total size within <code>MAX_FILE_MB</code>, each piece at most 16 MB and appended only at the exact offset the server expects. Pieces go to <code>DATA_DIR/uploads/&lt;random id&gt;/</code> and are deleted once the bot has posted the file (unfinished uploads after 24 hours). The posted file then goes through the same checks as any channel post.</p>
-<h3 id="downloading-from-the-site">Downloading from the site<a class="anchor" href="#downloading-from-the-site" title="Permanent link">#</a></h3>
+<h3 id="files-from-the-channel-untrusted-input">来自频道的文件（不可信输入）<a class="anchor" href="#files-from-the-channel-untrusted-input" title="Permanent link">#</a></h3>
+<p>频道里发布的任何内容都被视为恶意的：
+- 下载前限制大小（<code>MAX_FILE_MB</code>）。
+- 压缩包：在解压<strong>之前</strong>检查解压后的总大小和文件数量（防 zip 炸弹）。会跳出工作目录的条目（<code>../</code>、绝对路径）会被跳过，符号链接会被删除，ZIP 头信息不实时会中止解压。
+- 图片解码时有像素上限（防解压炸弹），并<strong>重新编码</strong>为新的 JPEG。元数据和原图中隐藏的任何内容都会被丢弃。
+- 试听由 ffmpeg 去除元数据后重新编码。子进程有超时限制。
+- 每个文件处理完后都会删除工作目录。有声书本身<strong>从不保存</strong>在服务器上，只保存元数据、封面和 30 秒试听。Yoto ZIP 在工作目录中生成，上传到频道后即删除（只有本地<em>测试</em>导入会把它们保留在 <code>yoto-local/</code> 中，直到你删除这本书）。
+- 机器人只需要 <em>Post messages</em> 权限：它只能发布和删除<strong>自己的</strong>消息（Yoto ZIP 和在网站上传的书），绝不能动别人的。它的 Yoto ZIP 会被识别，不会被当成图书处理。
+- <strong><em>Upload a book</em></strong>（仅限管理员，有 CSRF 校验）：只允许音频、电子书和压缩包文件，文件名会去掉路径和不安全字符，总大小不超过 <code>MAX_FILE_MB</code>，每个分片最多 16 MB，并且只能追加在服务器预期的确切位置。分片存放在 <code>DATA_DIR/uploads/&lt;random id&gt;/</code>，机器人发布文件后即删除（未完成的上传在 24 小时后删除）。发布后的文件随后会和其他频道帖子一样经过同样的检查。</p>
+<h3 id="downloading-from-the-site">从网站下载<a class="anchor" href="#downloading-from-the-site" title="Permanent link">#</a></h3>
 <ul>
-<li>Off for every account until an admin turns it on per account (Admin → Members). Without it, <code>/book/&lt;id&gt;/download</code> answers 403.</li>
-<li>The file is read from the channel with the app's Telegram session and streamed to the browser as it arrives; nothing is written to disk. Only posts of the book itself (the original post and its Yoto ZIPs) can be fetched, never an arbitrary message.</li>
-<li>Every download is recorded (activity log, <code>book.download</code>); members can do 25 a day.</li>
+<li>所有账户默认关闭，需由管理员逐个账户开启（管理 → 成员）。未开启时，<code>/book/&lt;id&gt;/download</code> 返回 403。</li>
+<li>文件通过应用的 Telegram 会话从频道读取，边接收边传给浏览器，不写入磁盘。只能获取这本书自己的帖子（原帖及其 Yoto ZIP），绝不能获取任意消息。</li>
+<li>每次下载都会被记录（活动日志，<code>book.download</code>）；成员每天最多下载 25 次。</li>
 </ul>
-<h3 id="import-from-a-link">Import from a link<a class="anchor" href="#import-from-a-link" title="Permanent link">#</a></h3>
+<h3 id="import-from-a-link">从链接导入<a class="anchor" href="#import-from-a-link" title="Permanent link">#</a></h3>
 <ul>
-<li>Admins only (CSRF-checked). Store logins are encrypted with a key derived from <code>SECRET_KEY</code> (Fernet) and never sent to a page; for a download, only that store's login is written to a config file in a private work folder (<code>0700</code>/<code>0600</code>) that is deleted afterwards. The program's output is logged with the login values masked.</li>
-<li>For Storytel the app itself also signs in with that login, only to put the imported book on the bookshelf and take it off again afterwards (<code>app/store_shelf.py</code>); nothing else is read or changed.</li>
-<li>audiobook-dl runs as the app user in its own Python environment, with a minimal environment and a time limit. Its files go through the same channel import as any post, and are deleted once posted.</li>
+<li>仅限管理员（有 CSRF 校验）。商店登录信息用从 <code>SECRET_KEY</code> 派生的密钥加密（Fernet），从不发送到页面；下载时，只有该商店的登录信息会写入一个私有工作目录（<code>0700</code>/<code>0600</code>）中的配置文件，之后整个目录会被删除。程序输出会在隐去登录信息后记入日志。</li>
+<li>对 Storytel，应用本身也会用该登录信息登录，仅用于把导入的书放到书架上，之后再取下（<code>app/store_shelf.py</code>）；不会读取或更改其他任何内容。</li>
+<li>audiobook-dl 以应用用户身份在独立的 Python 环境中运行，环境变量最少，并有时间限制。它的文件和其他帖子一样经过频道导入，发布后即删除。</li>
 </ul>
-<h3 id="outbound-requests">Outbound requests<a class="anchor" href="#outbound-requests" title="Permanent link">#</a></h3>
+<h3 id="outbound-requests">对外请求<a class="anchor" href="#outbound-requests" title="Permanent link">#</a></h3>
 <ul>
-<li>The app only contacts Telegram and the metadata sources you enable (Storytel, BookBeat, Spotify, Apple, Muziekweb, LibriVox, Open Library; see <code>METADATA_SOURCES</code>). Lookups send <strong>only the title and author</strong> of a book, never anything about members, and are rate limited per source. Results are treated as untrusted: HTML is stripped, links are only kept for the sources' own websites, and covers are only downloaded from their known image hosts.</li>
-<li>Fetching any image (cover URL, metadata cover) refuses private, loopback, link-local and reserved addresses, also after redirects (SSRF protection), caps the size, and re-encodes the result. Cover previews in the admin area are fetched and re-encoded by the server, so the browser never loads outside images and the strict CSP stays intact.</li>
-<li>Notifications to the admin never contain e-mail addresses or passwords.</li>
-<li><strong>Put on my Yoto</strong> (only with <code>YOTO_CLIENT_ID</code>): members sign in at Yoto itself (OAuth authorization code with PKCE and a <code>state</code> check); the app never sees Yoto passwords. Tokens are stored <strong>encrypted</strong> (Fernet, key derived from <code>SECRET_KEY</code>), refreshed under a lock (Yoto refresh tokens are single-use) and deleted on <em>Disconnect Yoto</em>, on account deletion, or when Yoto refuses them. The server only calls <code>login.yotoplay.com</code> and <code>api.yotoplay.com</code> and <strong>never downloads or handles audio</strong>: the member's browser reads the Yoto ZIP from their own device and uploads the tracks straight to the one-time address Yoto hands out. The server only passes on addresses on Yoto's upload host (<code>YOTO_UPLOAD_ORIGIN</code>), which is also the only outside address the CSP lets the page connect to. Tokens never reach the browser. It only creates cards on the member's own account.</li>
-<li><strong>Track icons</strong> members upload are decoded with Pillow (max. 5 MB, decompression-bomb limit), re-encoded to a 16x16 PNG and stored under a hash name; the uploaded bytes are never kept or served. Every change is in the activity log.</li>
-<li><strong>Telegram in the member's browser</strong> (for <em>Put on my Yoto</em>): members sign in to Telegram with their own account, in their own browser, directly with Telegram's servers. The login code, password and session never reach the library's server; the session is stored in that browser's IndexedDB and used only to read the posts of books the member puts on Yoto. The app id (<code>TG_WEB_API_ID</code>/<code>TG_WEB_API_HASH</code>) is visible to signed-in members, which is how every Telegram web client works; it gives no access to the bot or any account. Because a script on the site can use that session, the strict CSP (<code>script-src 'self'</code>, no inline scripts) matters even more here; <code>'wasm-unsafe-eval'</code> only allows WebAssembly, not JavaScript <code>eval</code>.</li>
-<li><strong>Telegram for members</strong>: the bot links a private chat to an account only with a one-time code (valid 15 minutes, compared in constant time) from that member's own settings page. It answers nothing but <code>/start</code> and <code>/stop</code>.</li>
+<li>应用只联系 Telegram 和你启用的元数据来源（Storytel、BookBeat、Spotify、Apple、Muziekweb、LibriVox、Open Library；见 <code>METADATA_SOURCES</code>）。查询时<strong>只发送书名和作者</strong>，从不发送任何成员信息，并且对每个来源限速。结果被视为不可信：去除 HTML，只保留指向来源自己网站的链接，封面只从其已知的图片主机下载。</li>
+<li>获取任何图片（封面 URL、元数据封面）时，都会拒绝私有、回环、链路本地和保留地址，重定向之后也一样（防 SSRF），并限制大小、重新编码结果。管理区的封面预览由服务器获取并重新编码，因此浏览器从不加载外部图片，严格的 CSP 保持完整。</li>
+<li>发给管理员的通知从不包含邮箱地址或密码。</li>
+<li><strong>放到我的 Yoto</strong>（仅在设置了 <code>YOTO_CLIENT_ID</code> 时）：成员在 Yoto 自己的页面登录（带 PKCE 和 <code>state</code> 校验的 OAuth 授权码）；应用永远看不到 Yoto 密码。令牌<strong>加密</strong>保存（Fernet，密钥由 <code>SECRET_KEY</code> 派生），在锁保护下刷新（Yoto 的刷新令牌只能用一次），并在 <em>Disconnect Yoto</em>、删除账户或 Yoto 拒绝时删除。服务器只调用 <code>login.yotoplay.com</code> 和 <code>api.yotoplay.com</code>，<strong>从不下载或处理音频</strong>：成员的浏览器从自己的设备读取 Yoto ZIP，并把音轨直接上传到 Yoto 给出的一次性地址。服务器只转交 Yoto 上传主机（<code>YOTO_UPLOAD_ORIGIN</code>）上的地址，这也是 CSP 允许页面连接的唯一外部地址。令牌永远不会到达浏览器。它只在成员自己的账户中创建卡片。</li>
+<li>成员上传的<strong>音轨图标</strong>用 Pillow 解码（最大 5 MB，有防解压炸弹限制），重新编码为 16x16 PNG，并以哈希名保存；上传的原始字节从不保留或提供。每次更改都记入活动日志。</li>
+<li><strong>成员浏览器中的 Telegram</strong>（用于<em>放到我的 Yoto</em>）：成员用自己的账户、在自己的浏览器中、直接通过 Telegram 的服务器登录 Telegram。登录码、密码和会话永远不会到达图书馆的服务器；会话保存在该浏览器的 IndexedDB 中，只用于读取成员要放到 Yoto 上的图书的帖子。应用 ID（<code>TG_WEB_API_ID</code>/<code>TG_WEB_API_HASH</code>）对已登录成员可见，所有 Telegram 网页客户端都是这样；它不能访问机器人或任何账户。由于网站上的脚本可以使用这个会话，严格的 CSP（<code>script-src 'self'</code>，无内联脚本）在这里更加重要；<code>'wasm-unsafe-eval'</code> 只允许 WebAssembly，不允许 JavaScript 的 <code>eval</code>。</li>
+<li><strong>面向成员的 Telegram</strong>：机器人只有在获得成员自己设置页面上的一次性代码（15 分钟有效，以恒定时间比较）后，才会把私聊与账户关联。它只响应 <code>/start</code> 和 <code>/stop</code>。</li>
 </ul>
-<h3 id="container">Container<a class="anchor" href="#container" title="Permanent link">#</a></h3>
+<h3 id="container">容器<a class="anchor" href="#container" title="Permanent link">#</a></h3>
 <ul>
-<li>Runs as an unprivileged user (uid 10001), <strong>read-only root filesystem</strong>, <strong>all Linux capabilities dropped</strong>, <code>no-new-privileges</code>, memory and process limits, and <code>tini</code> as init.</li>
-<li>No Docker socket and no host paths besides its own data folder.</li>
-<li>The port is never published to the internet: Compose binds to <code>127.0.0.1</code>, the Traefik script uses the internal Docker network only.</li>
-<li><code>X-Forwarded-For</code> is only trusted from the reverse proxy's network (<code>FORWARDED_ALLOW_IPS</code>), so rate limits can't be bypassed by spoofing headers.</li>
+<li>以无特权用户（uid 10001）运行，<strong>根文件系统只读</strong>，<strong>移除所有 Linux capabilities</strong>，<code>no-new-privileges</code>，有内存和进程数限制，并以 <code>tini</code> 作为 init。</li>
+<li>没有 Docker 套接字，除了自己的数据目录外没有任何主机路径。</li>
+<li>端口从不公开到互联网：Compose 绑定到 <code>127.0.0.1</code>，Traefik 脚本只使用内部 Docker 网络。</li>
+<li>只信任来自反向代理网络（<code>FORWARDED_ALLOW_IPS</code>）的 <code>X-Forwarded-For</code>，因此无法通过伪造请求头绕过限速。</li>
 </ul>
-<h3 id="privacy-gdpr">Privacy (GDPR)<a class="anchor" href="#privacy-gdpr" title="Permanent link">#</a></h3>
+<h3 id="privacy-gdpr">隐私（GDPR）<a class="anchor" href="#privacy-gdpr" title="Permanent link">#</a></h3>
 <ul>
-<li>Data minimisation: name, e-mail, optional Telegram username, children's first names/nicknames, favourites, downloads, reviews, feedback. No tracking, no analytics, no third-party requests from the browser.</li>
-<li>Members can <strong>download all their data</strong> (JSON) and <strong>delete their account</strong> themselves.</li>
+<li>数据最小化：姓名、邮箱、可选的 Telegram 用户名、孩子的名字/昵称、收藏、下载、评价、反馈。没有跟踪，没有统计分析，浏览器不向第三方发送请求。</li>
+<li>成员可以自行<strong>下载自己的全部数据</strong>（JSON）并<strong>删除账户</strong>。</li>
 </ul>
 <hr />
-<h2 id="threat-model">Threat model<a class="anchor" href="#threat-model" title="Permanent link">#</a></h2>
+<h2 id="threat-model">威胁模型<a class="anchor" href="#threat-model" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Threat</th>
-<th>Mitigation</th>
+<th>威胁</th>
+<th>缓解措施</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Outsider guessing passwords</td>
-<td>Rate limits, account lock, strong hashing, invite-only, optional IP blocking at the proxy (CrowdSec, fail2ban)</td>
+<td>外人猜测密码</td>
+<td>限速、账户锁定、强哈希、仅限邀请、可选在代理处封禁 IP（CrowdSec、fail2ban）</td>
 </tr>
 <tr>
-<td>Stolen session cookie</td>
-<td>HttpOnly/Secure cookies, HTTPS only, "sign out everywhere", short sessions without "keep me signed in"</td>
+<td>会话 Cookie 被盗</td>
+<td>HttpOnly/Secure Cookie、仅 HTTPS、“在所有设备上退出”、不勾选“保持登录”时会话较短</td>
 </tr>
 <tr>
-<td>Malicious member (XSS via review, etc.)</td>
-<td>Auto-escaping + strict CSP without inline scripts</td>
+<td>恶意成员（通过评价等进行 XSS）</td>
+<td>自动转义 + 无内联脚本的严格 CSP</td>
 </tr>
 <tr>
-<td>Admin account compromise</td>
-<td>Extra login with 2FA in front of <code>/admin</code> at the proxy; audit log; few admins</td>
+<td>管理员账户被攻破</td>
+<td>在代理处为 <code>/admin</code> 加带 2FA 的额外登录；活动日志；管理员尽量少</td>
 </tr>
 <tr>
-<td>Malicious file posted in the channel</td>
-<td>Limits, safe extraction, re-encoding, unprivileged read-only container</td>
+<td>频道中发布了恶意文件</td>
+<td>限制、安全解压、重新编码、无特权只读容器</td>
 </tr>
 <tr>
-<td>Server compromise via the app</td>
-<td>Non-root, no capabilities, read-only FS, no Docker socket, isolated network</td>
+<td>通过应用攻陷服务器</td>
+<td>非 root、无 capabilities、只读文件系统、无 Docker 套接字、隔离网络</td>
 </tr>
 <tr>
-<td>Data leak through backups</td>
-<td>Backups contain hashes only; store them encrypted and off-site</td>
+<td>通过备份泄露数据</td>
+<td>备份中只有哈希；加密后异地保存</td>
 </tr>
 <tr>
-<td>Search engines / link previews exposing the site</td>
-<td>noindex everywhere, <code>no-referrer</code>, every page needs login</td>
+<td>搜索引擎 / 链接预览暴露网站</td>
+<td>处处 noindex、<code>no-referrer</code>、每个页面都要登录</td>
 </tr>
 <tr>
-<td>Your home IP being exposed</td>
-<td>Use a proxy/CDN and don't publish the server's IP</td>
+<td>你家的 IP 暴露</td>
+<td>使用代理/CDN，不要公开服务器 IP</td>
 </tr>
 </tbody>
 </table>
-<p>Out of scope: protecting the Telegram channel itself (Telegram's own security applies), and malicious administrators.</p>
+<p>不在范围内：保护 Telegram 频道本身（由 Telegram 自己的安全机制负责），以及恶意管理员。</p>
 <hr />
-<h2 id="advice-for-the-person-hosting-the-site">Advice for the person hosting the site<a class="anchor" href="#advice-for-the-person-hosting-the-site" title="Permanent link">#</a></h2>
-<p>You run the server, own the domain, administer the channel and hold everyone's data. That makes you the most exposed person, legally and technically. Take these points seriously.</p>
-<h3 id="1-content-and-copyright-you-are-responsible">1. Content and copyright: you are responsible<a class="anchor" href="#1-content-and-copyright-you-are-responsible" title="Permanent link">#</a></h3>
+<h2 id="advice-for-the-person-hosting-the-site">给网站托管者的建议<a class="anchor" href="#advice-for-the-person-hosting-the-site" title="Permanent link">#</a></h2>
+<p>服务器由你运行，域名归你所有，频道由你管理，大家的数据也在你手里。因此无论在法律上还是技术上，你都是风险最大的人。请认真对待以下几点。</p>
+<h3 id="1-content-and-copyright-you-are-responsible">1. 内容与版权：责任在你<a class="anchor" href="#1-content-and-copyright-you-are-responsible" title="Permanent link">#</a></h3>
 <ul>
-<li><strong>Only share audio you are allowed to share</strong>: your own recordings, public-domain works, or material whose licence permits sharing in your group. Commercial audiobooks and audio from children's audio players are usually copyrighted. Buying a copy rarely gives you the right to share it with other families, even privately.</li>
-<li>Sharing protected material can lead to takedown requests, losing your Telegram account or channel, claims from rights holders, and in some countries fines or criminal liability. "It was a closed group" is generally <strong>not</strong> a legal defence.</li>
-<li>The site doesn't host the files, but running the catalogue, the bot and the channel still makes you the person facilitating the sharing.</li>
-<li>Remove content promptly when asked, and keep the <em>Activity log</em> so you can show what you did.</li>
-<li>If you are unsure, ask a lawyer in your country before inviting people.</li>
+<li><strong>只分享你有权分享的音频</strong>：你自己的录音、公有领域作品，或许可证允许在你的群体内分享的材料。商业有声书和儿童音频播放器中的音频通常受版权保护。买了一份拷贝，很少意味着你有权与其他家庭分享，即使是私下分享。</li>
+<li>分享受保护的材料可能导致删除要求、失去 Telegram 账户或频道、权利人索赔，在某些国家还可能面临罚款或刑事责任。“这是个封闭群组”一般<strong>不能</strong>作为法律抗辩。</li>
+<li>网站本身不托管文件，但由于你在运行目录、机器人和频道，你仍然是促成分享的人。</li>
+<li>收到要求时及时删除内容，并保留<em>活动日志</em>，以便说明你做了什么。</li>
+<li>如有疑问，邀请他人之前先咨询你所在国家的律师。</li>
 </ul>
-<h3 id="2-keep-your-identity-separate">2. Keep your identity separate<a class="anchor" href="#2-keep-your-identity-separate" title="Permanent link">#</a></h3>
+<h3 id="2-keep-your-identity-separate">2. 把身份分开<a class="anchor" href="#2-keep-your-identity-separate" title="Permanent link">#</a></h3>
 <ul>
-<li>Consider a <strong>separate Telegram account</strong> (with its own phone number) to own the channel and create the API keys, rather than your personal account.</li>
-<li>In the channel, keep <strong>"Sign messages" off</strong>. Use a neutral channel name and description without your name.</li>
-<li>Use a domain/subdomain that doesn't contain your name. Enable <strong>WHOIS privacy</strong> at your registrar.</li>
-<li>Don't reuse your personal e-mail address for the admin account if you want separation.</li>
+<li>考虑用一个<strong>独立的 Telegram 账户</strong>（有自己的电话号码）来拥有频道并创建 API 密钥，而不是用你的个人账户。</li>
+<li>在频道中保持 <strong>“Sign messages” 关闭</strong>。频道名称和简介使用不带你名字的中性内容。</li>
+<li>使用不含你名字的域名/子域名。在注册商处开启 <strong>WHOIS 隐私保护</strong>。</li>
+<li>如果想要分开，不要把个人邮箱用作管理员账户。</li>
 </ul>
-<h3 id="3-protect-your-network-and-server">3. Protect your network and server<a class="anchor" href="#3-protect-your-network-and-server" title="Permanent link">#</a></h3>
+<h3 id="3-protect-your-network-and-server">3. 保护你的网络和服务器<a class="anchor" href="#3-protect-your-network-and-server" title="Permanent link">#</a></h3>
 <ul>
-<li><strong>Never expose the app port directly.</strong> Only your HTTPS reverse proxy should be reachable.</li>
-<li>Put a proxy/CDN in front (for example Cloudflare with proxying on). Visitors and anyone looking up the domain then see the CDN's IP, not your home IP. Don't publish the server's IP elsewhere either: no unproxied DNS records for the same host, and no direct links.</li>
-<li>On a home server, run the site on a machine/VM that doesn't hold your personal files. Ideally put it in a separate network segment (VLAN/DMZ).</li>
-<li>Keep the host OS, Docker and the image <strong>updated</strong> (rebuild monthly; Dependabot helps). Enable automatic security updates on the host.</li>
-<li>At the proxy: block abusive IPs (for example <strong>CrowdSec</strong> or <strong>fail2ban</strong>) and put a <strong>login with 2FA</strong> in front of <code>/admin</code> (for example Authelia or Authentik as forward-auth).</li>
-<li>Give the bot only <strong>Post messages</strong> in the channel (for the Yoto ZIPs) and disable "join groups" in @BotFather.</li>
+<li><strong>绝不要直接暴露应用端口。</strong> 只有你的 HTTPS 反向代理应当可以访问。</li>
+<li>在前面放一个代理/CDN（例如开启代理的 Cloudflare）。这样访客和查询域名的人看到的是 CDN 的 IP，而不是你家的 IP。也不要在其他地方公开服务器 IP：同一主机不要有未经代理的 DNS 记录，也不要有直接链接。</li>
+<li>如果是家用服务器，请在不存放个人文件的机器/虚拟机上运行网站。最好放在单独的网段（VLAN/DMZ）中。</li>
+<li>保持主机系统、Docker 和镜像<strong>及时更新</strong>（每月重新构建；Dependabot 会有帮助）。在主机上开启自动安全更新。</li>
+<li>在代理上：封禁滥用的 IP（例如使用 <strong>CrowdSec</strong> 或 <strong>fail2ban</strong>），并在 <code>/admin</code> 前加一层<strong>带 2FA 的登录</strong>（例如以 forward-auth 方式使用 Authelia 或 Authentik）。</li>
+<li>在频道中只给机器人 <strong>Post messages</strong> 权限（用于 Yoto ZIP），并在 @BotFather 中关闭 “join groups”。</li>
 </ul>
-<h3 id="4-protect-the-data-you-hold-about-others">4. Protect the data you hold about others<a class="anchor" href="#4-protect-the-data-you-hold-about-others" title="Permanent link">#</a></h3>
+<h3 id="4-protect-the-data-you-hold-about-others">4. 保护你掌握的他人数据<a class="anchor" href="#4-protect-the-data-you-hold-about-others" title="Permanent link">#</a></h3>
 <ul>
-<li>Under the GDPR you are the <strong>data controller</strong> for your members' data. Collect as little as possible (the app already does), tell members what you store (the Settings page does), and delete accounts on request.</li>
-<li><strong>Encrypt backups</strong> and keep them off-site. A stolen backup reveals names, e-mail addresses and what families listened to.</li>
-<li>Limit the number of administrators. Everyone with admin rights sees e-mail addresses and download history.</li>
-<li>Don't share screenshots of the admin area.</li>
+<li>根据 GDPR，你是成员数据的<strong>数据控制者</strong>。尽量少收集（应用已经这样做了），告诉成员你保存了什么（设置页面会说明），并在成员要求时删除账户。</li>
+<li><strong>加密备份</strong>并异地保存。被盗的备份会泄露姓名、邮箱地址以及各家听过什么。</li>
+<li>限制管理员人数。所有拥有管理员权限的人都能看到邮箱地址和下载记录。</li>
+<li>不要分享管理区的截图。</li>
 </ul>
-<h3 id="5-secrets">5. Secrets<a class="anchor" href="#5-secrets" title="Permanent link">#</a></h3>
+<h3 id="5-secrets">5. 密钥<a class="anchor" href="#5-secrets" title="Permanent link">#</a></h3>
 <ul>
-<li><code>.env</code> is <code>chmod 600</code>, never committed, never pasted in chats or issues.</li>
-<li>If a secret leaks:</li>
-<li><code>SECRET_KEY</code>: replace it. Everyone gets signed out.</li>
-<li><code>TG_BOT_TOKEN</code>: in @BotFather use <code>/revoke</code>, then update <code>.env</code>.</li>
-<li><code>TG_API_HASH</code>: at my.telegram.org, then update <code>.env</code>.</li>
-<li>In each case, also review the <em>Activity log</em>.</li>
-<li>Remove <code>SETUP_TOKEN</code> after creating the first admin.</li>
-<li>Use a password manager and a unique password for the admin account; enable 2FA on your proxy login, GitHub, your registrar, your DNS/CDN provider and Telegram (Two-Step Verification).</li>
+<li><code>.env</code> 设为 <code>chmod 600</code>，绝不提交到仓库，也绝不粘贴到聊天或 issue 中。</li>
+<li>如果密钥泄露：</li>
+<li><code>SECRET_KEY</code>：更换它。所有人都会被登出。</li>
+<li><code>TG_BOT_TOKEN</code>：在 @BotFather 中使用 <code>/revoke</code>，然后更新 <code>.env</code>。</li>
+<li><code>TG_API_HASH</code>：在 my.telegram.org 更换，然后更新 <code>.env</code>。</li>
+<li>无论哪种情况，都要检查<em>活动日志</em>。</li>
+<li>创建第一个管理员后，删除 <code>SETUP_TOKEN</code>。</li>
+<li>使用密码管理器，并为管理员账户设置唯一密码；在代理登录、GitHub、域名注册商、DNS/CDN 服务商和 Telegram（两步验证）上开启 2FA。</li>
 </ul>
-<h3 id="6-have-an-exit-plan">6. Have an exit plan<a class="anchor" href="#6-have-an-exit-plan" title="Permanent link">#</a></h3>
-<p>Know how to take everything down quickly:
-1. Stop the container: <code>docker rm -f story-shelf</code>.
-2. Delete the channel or revoke the invite link in Telegram.
-3. Remove the DNS record.
-4. Delete <code>data/</code> and the backups if required.</p>
+<h3 id="6-have-an-exit-plan">6. 准备好退出方案<a class="anchor" href="#6-have-an-exit-plan" title="Permanent link">#</a></h3>
+<p>知道如何迅速撤下一切：
+1. 停止容器：<code>docker rm -f story-shelf</code>。
+2. 在 Telegram 中删除频道或撤销邀请链接。
+3. 删除 DNS 记录。
+4. 如有需要，删除 <code>data/</code> 和备份。</p>
 <hr />
-<h2 id="hardening-checklist">Hardening checklist<a class="anchor" href="#hardening-checklist" title="Permanent link">#</a></h2>
+<h2 id="hardening-checklist">加固检查清单<a class="anchor" href="#hardening-checklist" title="Permanent link">#</a></h2>
 <ul>
-<li>[ ] HTTPS only; HTTP redirects; app port not reachable from outside</li>
-<li>[ ] Proxy/CDN hides the origin IP; WHOIS privacy on</li>
-<li>[ ] <code>/admin</code> behind an extra login with 2FA at the proxy</li>
-<li>[ ] CrowdSec or fail2ban active on the proxy</li>
-<li>[ ] <code>SECRET_KEY</code> random and private; <code>SETUP_TOKEN</code> removed</li>
-<li>[ ] <code>.env</code> and <code>data/</code> are mode 600/700 and owned by uid 10001</li>
-<li>[ ] Separate Telegram identity for the channel; "Sign messages" off; bot with only <em>Post messages</em>; <code>/setjoingroups</code> disabled</li>
-<li>[ ] Encrypted, off-site, tested backups</li>
-<li>[ ] Monthly rebuild/updates; Dependabot PRs reviewed</li>
-<li>[ ] Only content you're allowed to share</li>
+<li>[ ] 仅 HTTPS；HTTP 会重定向；应用端口无法从外部访问</li>
+<li>[ ] 代理/CDN 隐藏源站 IP；已开启 WHOIS 隐私保护</li>
+<li>[ ] <code>/admin</code> 位于代理处带 2FA 的额外登录之后</li>
+<li>[ ] 代理上运行着 CrowdSec 或 fail2ban</li>
+<li>[ ] <code>SECRET_KEY</code> 随机且保密；已删除 <code>SETUP_TOKEN</code></li>
+<li>[ ] <code>.env</code> 和 <code>data/</code> 权限为 600/700，属主为 uid 10001</li>
+<li>[ ] 频道使用独立的 Telegram 身份；“Sign messages” 关闭；机器人只有 <em>Post messages</em>；已禁用 <code>/setjoingroups</code></li>
+<li>[ ] 加密、异地并经过测试的备份</li>
+<li>[ ] 每月重新构建/更新；已审阅 Dependabot 的 PR</li>
+<li>[ ] 只分享你有权分享的内容</li>
 </ul>
-<h2 id="reporting-a-problem">Reporting a problem<a class="anchor" href="#reporting-a-problem" title="Permanent link">#</a></h2>
-<p>Found a security issue? Don't open a public issue. Contact the repository owner directly. See SECURITY.md.</p></div></article></div>
+<h2 id="reporting-a-problem">报告问题<a class="anchor" href="#reporting-a-problem" title="Permanent link">#</a></h2>
+<p>发现了安全问题？请不要公开提交 issue。请直接联系仓库所有者。参见 SECURITY.md。</p></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · 面向家庭的私人有声书图书馆</span>
