@@ -1,6 +1,7 @@
 """Build the Story Shelf website, in every language the app has: the product page and the documentation.
 
     python build.py
+    ONLY=en python build.py      # rebuild only these languages (comma-separated)
 
 English is at the root (/, /docs/...), every other language under its code (/de/, /de/docs/...). The
 languages and their writing direction come from the app's app/locales/*.json.
@@ -38,7 +39,7 @@ SITE = "https://storyshelf-app.github.io"
 I18N = HERE / "i18n"
 
 ADMIN_DOCS = ["admin-guide", "telegram", "configuration", "security", "operations"]
-HELP = ["start", "yoto", "cards", "problems"]
+HELP = ["start", "yoto", "cards", "labels", "podcasts", "offline", "problems"]   # not "roles": staff-only, per library
 DOC_SHOTS = {"admin.png": "doc-admin.webp", "admin-books.png": "doc-admin-books.webp",
              "admin-upload.png": "doc-admin-upload.webp", "admin-import.png": "doc-admin-import.webp"}
 
@@ -79,6 +80,13 @@ def out_dir(lang: str) -> Path:
     return HERE / prefix(lang)
 
 
+BUILDING: set[str] = set()      # languages this run builds: they get every page
+
+
+def has_page(code: str, path: str) -> bool:
+    return code in BUILDING or (HERE / prefix(code) / path).is_file()
+
+
 def page(lang: str, title: str, body: str, depth: int, path: str, current: str = "", desc: str = "") -> str:
     """path: the page's path inside a language ("index.html", "docs/telegram.html")."""
     root = "../" * (depth + (0 if lang == "en" else 1))           # to the site root (shared files)
@@ -89,10 +97,12 @@ def page(lang: str, title: str, body: str, depth: int, path: str, current: str =
            (t(lang, "nav_docs"), f"{home}docs/index.html", "docs", False)]
     links = "".join(f'<a href="{h}"{" class=opt" if opt else ""}{" aria-current=page" if k == current else ""}>{x}</a>'
                     for x, h, k, opt in nav)
-    switch = "".join(f'<li><a href="{root}{prefix(o["code"])}{path}" hreflang="{o["code"]}" lang="{o["code"]}"'
+    def there(code):   # this page in that language, or its documentation index when it has no such page yet
+        return path if has_page(code, path) else ("docs/index.html" if path.startswith("docs/") else "index.html")
+    switch = "".join(f'<li><a href="{root}{prefix(o["code"])}{there(o["code"])}" hreflang="{o["code"]}" lang="{o["code"]}"'
                      f'{" aria-current=true" if o["code"] == lang else ""}>{html.escape(o["name"])}</a></li>' for o in LANGS)
     alternates = "".join(f'<link rel="alternate" hreflang="{o["code"]}" href="{SITE}/{prefix(o["code"])}{path}">\n'
-                         for o in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}/{path}">\n'
+                         for o in LANGS if has_page(o["code"], path)) + f'<link rel="alternate" hreflang="x-default" href="{SITE}/{path}">\n'
     full = "Story Shelf" if title == "Story Shelf" else f"{title} · Story Shelf"
     desc = html.escape(desc or t(lang, "desc"))
     return f"""<!DOCTYPE html>
@@ -289,7 +299,9 @@ def build_home(lang: str):
 if __name__ == "__main__":
     shutil.copyfile(APP / "app" / "static" / "icon.svg", HERE / "img" / "icon.svg")
     shutil.copyfile(APP / "app" / "static" / "icon-192.png", HERE / "img" / "icon-192.png")
-    for lg in LANGS:
+    only = [c for c in os.environ.get("ONLY", "").split(",") if c]    # e.g. ONLY=en: rebuild just these languages
+    BUILDING.update(lg["code"] for lg in LANGS if not only or lg["code"] in only)
+    for lg in [lg for lg in LANGS if lg["code"] in BUILDING]:
         (out_dir(lg["code"]) / "docs").mkdir(parents=True, exist_ok=True)
         build_home(lg["code"])
         build_index(lg["code"])
@@ -297,5 +309,5 @@ if __name__ == "__main__":
         build_help(lg["code"])
     done = {lg["code"]: [k for k in ADMIN_DOCS if lg["code"] == "en" or (I18N / "docs" / lg["code"] / f"{k}.md").is_file()]
             for lg in LANGS}
-    print("built", len(LANGS), "languages;", "admin docs translated:",
+    print("built", len(BUILDING), "languages;", "admin docs translated:",
           ", ".join(f"{c} {len(v)}/{len(ADMIN_DOCS)}" for c, v in done.items()))

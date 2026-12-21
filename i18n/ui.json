@@ -18,7 +18,10 @@
   "doc_operations": "Operations", "doc_operations_desc": "Backups, updates and keeping an eye on things.",
   "help_start": "Getting started", "help_start_desc": "Your children, the app on your phone, favourites and asking for a book.",
   "help_yoto": "Putting a book on your Yoto", "help_yoto_desc": "From the library to a Yoto card in a few taps.",
-  "help_cards": "Several books on one card", "help_cards_desc": "A whole series, or a few short stories, on one card.",
+  "help_cards": "Making your own cards", "help_cards_desc": "A whole series, or a few short stories, on one card.",
+  "help_labels": "Labels for your cards", "help_labels_desc": "Print a label with the cover, so your child sees what is on a card.",
+  "help_podcasts": "Podcasts on your Yoto", "help_podcasts_desc": "Follow a podcast and play its newest episodes on the Yoto.",
+  "help_offline": "Listening without Wi-Fi", "help_offline_desc": "What plays in the car or on holiday, and what needs the internet.",
   "help_problems": "Something is not working", "help_problems_desc": "The most common questions, with what to do."
  },
  "nl": {

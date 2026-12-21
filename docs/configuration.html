@@ -38,7 +38,7 @@
     <ul><li><a href="../docs/configuration.html" hreflang="en" lang="en" aria-current=true>English</a></li><li><a href="../ar/docs/configuration.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../bn/docs/configuration.html" hreflang="bn" lang="bn">বাংলা</a></li><li><a href="../de/docs/configuration.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../es/docs/configuration.html" hreflang="es" lang="es">Español</a></li><li><a href="../fr/docs/configuration.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../hi/docs/configuration.html" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="../id/docs/configuration.html" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../ja/docs/configuration.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../nl/docs/configuration.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../pt/docs/configuration.html" hreflang="pt" lang="pt">Português</a></li><li><a href="../ru/docs/configuration.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../ur/docs/configuration.html" hreflang="ur" lang="ur">اردو</a></li><li><a href="../zh/docs/configuration.html" hreflang="zh" lang="zh">中文</a></li></ul></details>
 </div></header>
 <main id="main">
-<div class="wrap docs"><aside aria-label="Documentation"><ul><li><a href="index.html">Overview</a></li></ul><h4>For members</h4><ul><li><a href="help-start.html">Getting started</a></li><li><a href="help-yoto.html">Putting a book on your Yoto</a></li><li><a href="help-cards.html">Several books on one card</a></li><li><a href="help-problems.html">Something is not working</a></li></ul><h4>For administrators</h4><ul><li><a href="admin-guide.html">Admin guide</a></li><li><a href="telegram.html">Telegram setup</a></li><li><a href="configuration.html" aria-current=page>Configuration</a></li><li><a href="security.html">Security</a></li><li><a href="operations.html">Operations</a></li></ul></aside><article class="doc"><h1 id="configuration">Configuration</h1><nav class="toc" aria-label="On this page">
+<div class="wrap docs"><aside aria-label="Documentation"><ul><li><a href="index.html">Overview</a></li></ul><h4>For members</h4><ul><li><a href="help-start.html">Getting started</a></li><li><a href="help-yoto.html">Putting a book on your Yoto</a></li><li><a href="help-cards.html">Making your own cards</a></li><li><a href="help-labels.html">Labels for your cards</a></li><li><a href="help-podcasts.html">Podcasts on your Yoto</a></li><li><a href="help-offline.html">Listening without Wi-Fi</a></li><li><a href="help-problems.html">Something is not working</a></li></ul><h4>For administrators</h4><ul><li><a href="admin-guide.html">Admin guide</a></li><li><a href="telegram.html">Telegram setup</a></li><li><a href="configuration.html" aria-current=page>Configuration</a></li><li><a href="security.html">Security</a></li><li><a href="operations.html">Operations</a></li></ul></aside><article class="doc"><h1 id="configuration">Configuration</h1><nav class="toc" aria-label="On this page">
 <ul>
 <li><a href="#metadata-sources">Metadata sources</a><ul>
 <li><a href="#muziekweb">Muziekweb</a></li>
@@ -139,6 +139,18 @@
 <td></td>
 <td>–</td>
 <td>Your Telegram user id for notifications.</td>
+</tr>
+<tr>
+<td><code>SHARE_ALERT_DEVICES</code></td>
+<td></td>
+<td><code>5</code></td>
+<td>The admin chat gets a warning (at most once a week per member) when one account was used on more devices than this in the last 7 days. See <em>Members → a member → Devices</em>.</td>
+</tr>
+<tr>
+<td><code>SHARE_ALERT_NETWORKS</code></td>
+<td></td>
+<td><code>6</code></td>
+<td>The same, for the number of networks (IPv4 /24, IPv6 /48) the account was used from.</td>
 </tr>
 <tr>
 <td><code>AUDIOBOOK_DL</code></td>
