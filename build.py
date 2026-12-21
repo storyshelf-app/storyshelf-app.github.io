@@ -35,7 +35,7 @@ import markdown
 HERE = Path(__file__).parent
 APP = Path(os.environ.get("APP_DIR", HERE.parent / "audio-library"))
 DEMO = os.environ.get("DEMO", "http://127.0.0.1:8766")
-SITE = "https://storyshelf-app.github.io"
+SITE = "https://about.storyshelf.download"
 I18N = HERE / "i18n"
 
 ADMIN_DOCS = ["admin-guide", "telegram", "configuration", "security", "operations"]
