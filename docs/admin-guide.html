@@ -169,6 +169,10 @@
 library with all its episodes; members play them on that page straight from the podcast's own server (only
 <code>https</code> addresses; the page's Content-Security-Policy allows outside audio there and nowhere else). Where they
 stopped is remembered on their device.</p>
+<p><strong>Popular children's podcasts</strong>: at the bottom of the page administrators see Apple's charts of children's podcasts
+(<em>Stories</em> and <em>Learning</em>): the first ten in the library's language (<code>DEFAULT_LANGUAGE</code>) from the store of
+<code>METADATA_COUNTRY</code>. Podcasts you already have are marked; <strong>Add</strong> adds one by its feed. The charts are looked up once
+a day while Apple is on as a metadata source; nothing is added by itself.</p>
 <ul>
 <li>The feeds are read every hour. New episodes are added and members who pressed <strong>Follow podcast</strong> get a
   notification (and a "New episodes" shelf on the front page for two weeks).</li>
