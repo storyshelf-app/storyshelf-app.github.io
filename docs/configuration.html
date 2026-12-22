@@ -46,6 +46,7 @@
 <li><a href="#adding-your-own-sources">Adding your own sources</a></li>
 </ul>
 </li>
+<li><a href="#find-an-audiobook">Find an audiobook</a></li>
 <li><a href="#yoto-icon-pack">Yoto icon pack</a></li>
 <li><a href="#put-on-my-yoto">Put on my Yoto</a></li>
 <li><a href="#data-directory">Data directory</a></li>
@@ -219,6 +220,12 @@
 <td>BookBeat's name for its market in your country, such as <code>germany</code> or <code>sweden</code>. Without it BookBeat is skipped.</td>
 </tr>
 <tr>
+<td><code>STORE_SEARCH_LINKS</code></td>
+<td></td>
+<td>–</td>
+<td>Stores that <em>Find an audiobook</em> only links to, with the title filled in: <code>Name=https://shop.example/search?q={q}, Other=https://…</code>. Only https.</td>
+</tr>
+<tr>
 <td><code>PREVIEW_SECONDS</code></td>
 <td></td>
 <td><code>30</code></td>
@@ -386,7 +393,7 @@
   "tracks": [{"link": "podcasts\\.example\\.org/show/(?P&lt;id&gt;\\d+)", "url": "https://api.example.org/shows/{id}/episodes",
               "items": "episodes", "next": "next", "sort": "date",
               "fields": {"title": "name", "duration": {"path": "length_ms", "divide": 1000}, "date": "published"}}]</code>
-- <strong>Fields</strong>: <code>id</code>, <code>title</code>, <code>author</code>, <code>narrator</code>, <code>description</code>, <code>series</code>, <code>series_part</code>, <code>publisher</code>, <code>isbn</code>, <code>language</code> (a code, a language name or a MARC code), <code>year</code>, <code>cover_url</code>, <code>url</code>, <code>category</code>, <code>tracks</code>, <code>duration</code> (seconds), plus <code>age_groups</code> and <code>subjects</code> (lists: ages such as <code>2-4</code>, and subjects or tags that become themes, a category and an age). A field is
+- <strong>Fields</strong>: <code>id</code>, <code>title</code>, <code>author</code>, <code>narrator</code>, <code>description</code>, <code>series</code>, <code>series_part</code>, <code>publisher</code>, <code>isbn</code>, <code>language</code> (a code, a language name or a MARC code), <code>year</code>, <code>cover_url</code>, <code>url</code>, <code>category</code>, <code>tracks</code>, <code>duration</code> (seconds), <code>audio</code> and <code>ebook</code> (see <a href="#find-an-audiobook">Find an audiobook</a>), plus <code>age_groups</code> and <code>subjects</code> (lists: ages such as <code>2-4</code>, and subjects or tags that become themes, a category and an age). A field is
   - a regular expression (HTML; the first group, or the whole match),
   - a path (JSON): <code>name</code>, <code>authors[].name</code>, <code>people[role=author].name</code> (only list items whose <code>role</code> is, or contains, <code>author</code>),
   - <code>{"after_label": "Age"}</code> (HTML): the lines of text after that label on the page, up to the next of the <code>labels</code>; a list of labels reads them all,
@@ -394,6 +401,10 @@
 <p>A field written as an object can also have: <code>pattern</code> (keep only what matches; its first group if it has one), <code>before</code> (cut at a character), <code>replace</code> (a list of <code>[pattern, replacement]</code>), <code>format</code> (<code>"https://example.org{}"</code>, or <code>"{first_name} {last_name}"</code> for an object), <code>join</code> (<code>true</code> for <code>", "</code>, or a separator), <code>limit</code> (the first few values), <code>single</code> (only when there is exactly one value), <code>largest</code> + <code>take</code> (the object with the largest value of a key, then one of its keys: the largest image), <code>divide</code> (milliseconds to seconds) and <code>json</code> (the text is a JSON list).
 - <strong><code>auth</code></strong> (optional) for APIs that need a key: <code>{"type": "client_credentials", "token_url": "https://…", "id_env": "EXAMPLE_ID", "secret_env": "EXAMPLE_SECRET"}</code>; the key and secret are read from those settings, never from the file.</p>
 <p>The files in <code>app/metadata_sources/</code> show every option in use, and ready-made files for some countries are in <code>examples/sources/</code>. Ages, themes and category are derived the same way for every source. Read a site's terms before you add it, and keep <code>interval</code> friendly.</p>
+<h2 id="find-an-audiobook">Find an audiobook<a class="anchor" href="#find-an-audiobook" title="Permanent link">#</a></h2>
+<p><em>Admin → Find an audiobook</em> searches the sources you enabled that say whether a book is an audiobook (their file has an <code>audio</code> field: Storytel, BookBeat, LibriVox, Spotify and Apple), plus the sources that are only for this page: <code>audible</code> (Audible's public catalogue in Germany, which has many languages) and any file of your own in <code>DATA_DIR/sources/</code> with <code>"availability_only": true</code>. Those never fill in details of a book and need not be in <code>METADATA_SOURCES</code>. With no metadata sources enabled, nothing is searched.</p>
+<p>In a source file, <code>audio</code> and <code>ebook</code> are <code>yes</code> or <code>no</code>. <code>"flag": true</code> turns "is it there?" into that: <code>{"path": "abook", "flag": true}</code> (JSON) or <code>{"pattern": "class=\"audiobook\"", "flag": true}</code> (HTML); a source with only audiobooks uses <code>{"value": "yes"}</code>.</p>
+<p>Stores that don't want to be searched automatically can be linked to with <code>STORE_SEARCH_LINKS</code>; the link opens in the browser of whoever clicks it.</p>
 <h2 id="yoto-icon-pack">Yoto icon pack<a class="anchor" href="#yoto-icon-pack" title="Permanent link">#</a></h2>
 <p>Track icons for the Yoto ZIPs come from Yoto's public icon library (about 500 pixel icons of animals, vehicles, the moon…). The server does not need a Yoto account: you download the pack once on any computer and copy it to the data directory.</p>
 <pre><code class="language-bash"># any Yoto API access token, e.g. from a Yoto MYO tool you already use; it is not stored
