@@ -79,7 +79,7 @@
 <ul>
 <li><strong>Invite-only.</strong> Nobody gets in without an administrator approving the request. There is no public content at all; every page except sign-in/request-access requires an account, including covers and previews.</li>
 <li><strong>Passwords</strong> are hashed with <strong>scrypt</strong> (N=2¹⁵, r=8, p=1, random salt). Minimum length is 10 characters (12 for the first admin), and trivially guessable passwords are refused.</li>
-<li><strong>Brute-force protection</strong>: 20 attempts per IP per 15 minutes, and an account locks for 15 minutes after 8 wrong passwords. Unknown and known e-mail addresses take the same time and give the same answer, so attackers can't probe which accounts exist. Request-access doesn't reveal whether an address is already registered.</li>
+<li><strong>Brute-force protection</strong>: 20 attempts per IP per 15 minutes, and an account locks for 15 minutes after 8 wrong passwords. Unknown and known usernames take the same time and give the same answer, so attackers can't probe which accounts exist. The request form does say when a username is taken; it only opens with a valid invitation and takes 10 tries per IP per hour.</li>
 <li><strong>Sessions</strong> are signed, <code>HttpOnly</code>, <code>Secure</code> (on HTTPS) and <code>SameSite=Lax</code>. The session is regenerated at sign-in (no session fixation). Without "keep me signed in" it expires after 12 hours.</li>
 <li><strong>Session revocation</strong>: changing a password, resetting it, blocking or "sign out everywhere" invalidates every existing session of that member immediately.</li>
 <li><strong>Signed-in devices</strong>: every sign-in is kept as a session on the server, so members (<em>Settings → Signed-in devices</em>) and administrators (the member's page) can see where an account is signed in and sign one device out. Only a short device description ("Safari · iPhone") and the network (IPv4 /24, IPv6 /48, never the full address) are stored. Unused sessions are removed after 60 days, networks after 30 days, and everything when the account is deleted; both are part of <em>Download my data</em>. When one account is used on more devices or networks than <code>SHARE_ALERT_DEVICES</code> / <code>SHARE_ALERT_NETWORKS</code> in a week, the admin chat gets a warning; nothing is blocked automatically.</li>
@@ -121,7 +121,7 @@
 <ul>
 <li>The app only contacts Telegram and the metadata sources you enable (Storytel, BookBeat, Spotify, Apple, Muziekweb, LibriVox, Open Library; see <code>METADATA_SOURCES</code>). Lookups send <strong>only the title and author</strong> of a book, never anything about members, and are rate limited per source. Results are treated as untrusted: HTML is stripped, links are only kept for the sources' own websites, and covers are only downloaded from their known image hosts.</li>
 <li>Fetching any image (cover URL, metadata cover) refuses private, loopback, link-local and reserved addresses, also after redirects (SSRF protection), caps the size, and re-encodes the result. Cover previews in the admin area are fetched and re-encoded by the server, so the browser never loads outside images and the strict CSP stays intact.</li>
-<li>Notifications to the admin never contain e-mail addresses or passwords.</li>
+<li>Notifications to the admin never contain usernames, e-mail addresses or passwords.</li>
 <li><strong>Put on my Yoto</strong> (only with <code>YOTO_CLIENT_ID</code>): members sign in at Yoto itself (OAuth authorization code with PKCE and a <code>state</code> check); the app never sees Yoto passwords. Tokens are stored <strong>encrypted</strong> (Fernet, key derived from <code>SECRET_KEY</code>), refreshed under a lock (Yoto refresh tokens are single-use) and deleted on <em>Disconnect Yoto</em>, on account deletion, or when Yoto refuses them. The server only calls <code>login.yotoplay.com</code> and <code>api.yotoplay.com</code> and <strong>never downloads or handles audio</strong>: the member's browser reads the Yoto ZIP from their own device and uploads the tracks straight to the one-time address Yoto hands out. The server only passes on addresses on Yoto's upload host (<code>YOTO_UPLOAD_ORIGIN</code>), which is also the only outside address the CSP lets the page connect to. Tokens never reach the browser. It only creates cards on the member's own account.</li>
 <li><strong>Track icons</strong> members upload are decoded with Pillow (max. 5 MB, decompression-bomb limit), re-encoded to a 16x16 PNG and stored under a hash name; the uploaded bytes are never kept or served. Every change is in the activity log.</li>
 <li><strong>Telegram in the member's browser</strong> (for <em>Put on my Yoto</em>): members sign in to Telegram with their own account, in their own browser, directly with Telegram's servers. The login code, password and session never reach the library's server; the session is stored in that browser's IndexedDB and used only to read the posts of books the member puts on Yoto. The app id (<code>TG_WEB_API_ID</code>/<code>TG_WEB_API_HASH</code>) is visible to signed-in members, which is how every Telegram web client works; it gives no access to the bot or any account. Because a script on the site can use that session, the strict CSP (<code>script-src 'self'</code>, no inline scripts) matters even more here; <code>'wasm-unsafe-eval'</code> only allows WebAssembly, not JavaScript <code>eval</code>.</li>
@@ -136,7 +136,7 @@
 </ul>
 <h3 id="privacy-gdpr">Privacy (GDPR)<a class="anchor" href="#privacy-gdpr" title="Permanent link">#</a></h3>
 <ul>
-<li>Data minimisation: name, e-mail, optional Telegram username, children's first names/nicknames, favourites, downloads, reviews, feedback. No tracking, no analytics, no third-party requests from the browser.</li>
+<li>Data minimisation: name, username (no e-mail address; accounts from before usernames keep theirs until the member chooses a username), optional Telegram username, children's first names/nicknames, favourites, downloads, reviews, feedback. No tracking, no analytics, no third-party requests from the browser.</li>
 <li>Members can <strong>download all their data</strong> (JSON) and <strong>delete their account</strong> themselves.</li>
 </ul>
 <hr />
@@ -204,7 +204,7 @@
 <li>Consider a <strong>separate Telegram account</strong> (with its own phone number) to own the channel and create the API keys, rather than your personal account.</li>
 <li>In the channel, keep <strong>"Sign messages" off</strong>. Use a neutral channel name and description without your name.</li>
 <li>Use a domain/subdomain that doesn't contain your name. Enable <strong>WHOIS privacy</strong> at your registrar.</li>
-<li>Don't reuse your personal e-mail address for the admin account if you want separation.</li>
+<li>Don't use your own name as the administrator's username if you want separation.</li>
 </ul>
 <h3 id="3-protect-your-network-and-server">3. Protect your network and server<a class="anchor" href="#3-protect-your-network-and-server" title="Permanent link">#</a></h3>
 <ul>
@@ -218,8 +218,8 @@
 <h3 id="4-protect-the-data-you-hold-about-others">4. Protect the data you hold about others<a class="anchor" href="#4-protect-the-data-you-hold-about-others" title="Permanent link">#</a></h3>
 <ul>
 <li>Under the GDPR you are the <strong>data controller</strong> for your members' data. Collect as little as possible (the app already does), tell members what you store (the Settings page does), and delete accounts on request.</li>
-<li><strong>Encrypt backups</strong> and keep them off-site. A stolen backup reveals names, e-mail addresses and what families listened to.</li>
-<li>Limit the number of administrators. Everyone with admin rights sees e-mail addresses and download history.</li>
+<li><strong>Encrypt backups</strong> and keep them off-site. A stolen backup reveals names, usernames and what families listened to.</li>
+<li>Limit the number of administrators. Everyone with admin rights sees usernames and download history.</li>
 <li>Don't share screenshots of the admin area.</li>
 </ul>
 <h3 id="5-secrets">5. Secrets<a class="anchor" href="#5-secrets" title="Permanent link">#</a></h3>

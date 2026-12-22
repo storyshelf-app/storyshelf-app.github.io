@@ -16,7 +16,7 @@ The member help pages are taken from the app itself, in each language, so they s
 see. Run the demo first (in the app's folder):
 
     DEV_MODE=1 DATA_DIR=./sitedata python tools/demo_data.py --help-states
-    DEV_MODE=1 DATA_DIR=./sitedata YOTO_CLIENT_ID=demo YOTO_UPLOAD_ORIGIN=https://upload.example.com \
+    DEV_MODE=1 DEMO_BOT=ShelfBot DATA_DIR=./sitedata YOTO_CLIENT_ID=demo YOTO_UPLOAD_ORIGIN=https://upload.example.com \
       TG_WEB_API_ID=1 TG_WEB_API_HASH=demo uvicorn app.main:app --port 8766
 
 Only documentation for using and running a library is published; installing, development and translating
@@ -237,7 +237,7 @@ def demo() -> httpx.Client:
         _client = httpx.Client(base_url=DEMO, timeout=20)
         r = _client.get("/login")
         tok = re.search(r'name="csrf" value="([^"]+)"', r.text).group(1)
-        _client.post("/login", data={"csrf": tok, "email": "demo@example.com", "password": "demo-password-123"})
+        _client.post("/login", data={"csrf": tok, "username": "demo", "password": "demo-password-123"})
     return _client
 
 

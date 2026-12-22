@@ -146,7 +146,7 @@ docker start story-shelf
 </tr>
 <tr>
 <td>Locked out as only admin</td>
-<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE email=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'you@example.com')"</code>. Then sign in and change it.</td>
+<td><code>docker exec -it story-shelf python -c "from app import db,auth; db.init(); db.run(\"UPDATE users SET pw_hash=?, locked_until=0, failed_logins=0 WHERE username=?\", auth.hash_pw('NEW-LONG-PASSWORD'), 'your-username')"</code>. Then sign in and change it.</td>
 </tr>
 </tbody>
 </table></article></div>
