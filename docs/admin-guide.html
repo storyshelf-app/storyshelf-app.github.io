@@ -183,6 +183,11 @@ a day while Apple is on as a metadata source; nothing is added by itself.</p>
   podcast is added to their Yoto library the way my.yotoplay.com/podcasts does it (<code>GET /podcasts/convert</code>, then
   <code>POST /content</code>), with the newest episodes as stream tracks that Yoto keeps up to date. They link it to a card in
   the Yoto app. The page also shows how to add the feed at Yoto by hand.</li>
+<li><strong>Offline on a Yoto:</strong> when episodes are kept in the channel (see <em>Archive in the channel</em>), members can choose
+  episodes for a card that plays without Wi-Fi. Their browser gets the episodes from the channel with their own
+  Telegram account and uploads them to Yoto, as for books; the server never handles the audio. One card holds at most
+  100 episodes, 5 hours and 500 MB (an episode at most 60 minutes and 100 MB). Changing the choice later uploads only
+  the new episodes and updates the same card. Needs the Telegram sign-in for the browser (<code>TG_WEB_API_ID</code>).</li>
 <li>A member request with a feed link in it gets an <strong>Add as podcast</strong> button.</li>
 <li>Title, age, themes and so on are edited like a book's (<strong>Edit details</strong>).</li>
 </ul>
