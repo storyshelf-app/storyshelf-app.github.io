@@ -50,6 +50,7 @@
 <li><a href="#yoto-icon-pack">Yoto icon pack</a></li>
 <li><a href="#put-on-my-yoto">Put on my Yoto</a></li>
 <li><a href="#data-directory">Data directory</a></li>
+<li><a href="#occasions">Occasions</a></li>
 </ul>
 </nav>
 <p>All settings are environment variables, normally in <code>.env</code> (see <code>.env.example</code>). Restart the container after changing them.</p>
@@ -441,7 +442,33 @@ scp -r yoto-icons server:/opt/story-shelf/data/      # → DATA_DIR/yoto-icons/i
 ├── yoto-local/           Yoto ZIPs of local test imports (not in the channel)
 └── tmp/                  Working folder while processing (emptied automatically)
 </code></pre>
-<p>Owned by uid/gid <code>10001</code>, mode <code>700</code>.</p></article></div>
+<p>Owned by uid/gid <code>10001</code>, mode <code>700</code>.</p>
+<h2 id="occasions">Occasions<a class="anchor" href="#occasions" title="Permanent link">#</a></h2>
+<p>On holidays the site is decorated: something small falls behind the page, the logo wears a hat, and a shelf with fitting books comes first on the front page. Built in are Valentine's Day, Easter, Mother's and Father's Day (second Sunday of May, third Sunday of June), World Animal Day, Halloween, Christmas and New Year. They start and stop by themselves, on the server's clock (<code>TZ</code>). <em>Admin → Occasions</em> lists them with their dates and a preview.</p>
+<p>Add the holidays of your own country with a JSON file <code>DATA_DIR/occasions/&lt;name&gt;.json</code>, or replace a built-in one with a file of the same name: <code>christmas</code>, <code>new-years-eve</code>, <code>new-year</code>, <code>valentines-day</code>, <code>easter</code>, <code>mothers-day</code>, <code>fathers-day</code>, <code>animal-day</code>, <code>halloween</code>. <code>{"off": true}</code> leaves a built-in one out. The files are read on start; a file with a mistake is skipped, logged and named on the admin page. <code>examples/occasions/</code> has one to start from.</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: {&quot;en&quot;: &quot;Harbour Festival&quot;, &quot;fr&quot;: &quot;Fête du port&quot;},
+  &quot;from&quot;: &quot;1st sunday 07&quot;, &quot;to&quot;: &quot;07-10&quot;,
+  &quot;fall&quot;: &quot;confetti&quot;, &quot;hat&quot;: &quot;party&quot;, &quot;edge&quot;: &quot;bunting&quot;,
+  &quot;themes&quot;: [&quot;sea&quot;, &quot;pirates&quot;],
+  &quot;shelf&quot;: {&quot;en&quot;: &quot;Stories from the sea&quot;, &quot;fr&quot;: &quot;Histoires de la mer&quot;}
+}
+</code></pre>
+<ul>
+<li><strong><code>from</code></strong> and <strong><code>to</code></strong> are the first and last day: <code>"07-10"</code> (month-day; <code>"12-31 18:00"</code> starts at that time), <code>"easter-49"</code> (days before or after Easter Sunday) or <code>"2nd sunday 05"</code>. With <strong><code>not_sunday</code></strong> a day that falls on a Sunday moves to the Saturday before.</li>
+<li><strong><code>fall</code></strong>: <code>snow</code>, <code>fireworks</code>, <code>hearts</code>, <code>eggs</code>, <code>flowers</code>, <code>paws</code>, <code>bats</code>, <code>confetti</code>, <code>lanterns</code>, <code>cookies</code> or <code>books</code>. <strong><code>hat</code></strong>: <code>santa</code>, <code>ears</code>, <code>cat</code>, <code>crown</code>, <code>mitre</code>, <code>pumpkin</code>, <code>party</code>, <code>flower</code>, <code>heart</code> or <code>lantern</code>. <strong><code>edge</code></strong> (along the menu): <code>snow</code> or <code>bunting</code>. <strong><code>colour</code></strong>: <code>orange</code>. All optional.</li>
+<li><strong><code>themes</code></strong> and <strong><code>shelf</code></strong>: the themes of the books on the shelf, and its title. <strong><code>best</code></strong> shows the best rated books when fewer than four have those themes. <strong><code>greeting</code></strong>: a line at the top of the front page.</li>
+<li>Texts are one text, or a text per language (English when a language is missing).</li>
+</ul>
+<p>An event that is on other days every year can be looked up once a day: leave out <code>from</code> and <code>to</code>, and say with <strong><code>read</code></strong> where the days are announced.</p>
+<pre><code class="language-json">&quot;read&quot;: {
+  &quot;dates&quot;: {&quot;url&quot;: &quot;https://festival.example.org/&quot;, &quot;pattern&quot;: &quot;From (?P&lt;d1&gt;\\d+) (?P&lt;m1&gt;[a-z]+) to (?P&lt;d2&gt;\\d+) (?P&lt;m2&gt;[a-z]+) (?P&lt;y&gt;\\d{4})&quot;},
+  &quot;months&quot;: [&quot;january&quot;, &quot;february&quot;, &quot;march&quot;, &quot;april&quot;, &quot;may&quot;, &quot;june&quot;, &quot;july&quot;, &quot;august&quot;, &quot;september&quot;, &quot;october&quot;, &quot;november&quot;, &quot;december&quot;],
+  &quot;theme&quot;: {&quot;url&quot;: &quot;https://festival.example.org/theme&quot;, &quot;pattern&quot;: &quot;Theme {year}: (?P&lt;motto&gt;[^.]+)\\.(?P&lt;about&gt;[^.]*)&quot;},
+  &quot;warn&quot;: &quot;06-01&quot;
+}
+</code></pre>
+<p>The patterns are regular expressions on the text of the page. <strong><code>theme</code></strong> is optional: <code>{motto}</code> in <code>shelf</code> becomes the motto, and the words of the motto and <code>about</code> choose the themes. When this year's days are still unknown on <strong><code>warn</code></strong>, the admin chat gets a message; when a page can't be read, the last known days stay. Respect a site's robots.txt.</p></article></div>
 </main>
 <footer><div class="wrap">
   <span>Story Shelf · a private audiobook library for families</span>
